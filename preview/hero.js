@@ -210,12 +210,13 @@
   /* ---------------- Wall ---------------- */
   var tilesByIcon = {};
   var NEED = ORDER.length + 2;            /* every connector once, the Swiss tile and the «+» tile */
-  /* phones, and the simple mode from 761 to 1179 px wide: there the wall cannot frame the
+  /* phones, and the simple mode from 761 to 1359 px wide (on windows under 720 px tall up
+     to 1599 px; at 1290 x 690 the Swiss tile was cut off at the right edge): there the wall cannot frame the
      window without crowding it (it came out tight at 900 to 1100 px), so tablets and small
      laptops get the phone-upright layout, larger (hero-m3.css, end of file). One width
      rule, the same as in the CSS, so script and styles never disagree. */
-  var STACKED = '(max-width: 1179.98px), (max-height: 500px) and (orientation: landscape)';
-  var SIMPLE = '(min-width: 761px) and (max-width: 1179.98px)';
+  var STACKED = '(max-width: 1359.98px), (max-width: 1599.98px) and (max-height: 719.98px), (max-height: 500px) and (orientation: landscape)';
+  var SIMPLE = '(min-width: 761px) and (max-width: 1359.98px), (min-width: 761px) and (max-width: 1599.98px) and (min-height: 501px) and (max-height: 719.98px)';
   var inner = hero.querySelector('.hero__inner');
 
   function rng(seed) { return function () { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }; }
