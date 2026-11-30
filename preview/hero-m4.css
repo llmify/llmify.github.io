@@ -1,0 +1,33 @@
+/* Variant m4, phones upright: the page reads as the Kontexus app itself. No card around
+   the chat; the example runs on the page background, without a label.
+   No input field: it looked as if one could type into it.
+   Text and chat share one width. Loaded after hero.css by page-m4.html and page-v6.html
+   (the preview). */
+@media (max-width: 760px) and (min-height: 501px) {
+  body #usecases .hero.is-stack .hero__inner { padding: 24px 20px 36px; }
+  body #usecases .hero.is-stack .logo { width: 220px; margin-bottom: 22px; }
+  body #usecases .hero.is-stack .tagline { font-size: clamp(2rem, 9.6vw, 2.6rem); line-height: 1.04; margin: 0 0 14px; }
+  body #usecases .hero.is-stack .sub { max-width: none; font-size: 1.0625rem; line-height: 1.5; }
+  /* one button at its own width, centred; «So arbeitet Kontexus» is left out on phones */
+  body #usecases .hero.is-stack .ctas { margin-top: 24px; justify-content: center; }
+  body #usecases .hero.is-stack .h-btn--primary { flex: 0 0 auto; min-height: 48px; padding: 12px 28px; font-size: 1rem; border-radius: 14px; }
+  body #usecases .hero.is-stack .h-btn--ghost { display: none; }
+
+  /* the chat without its card */
+  body #usecases .hero.is-stack .screen { margin-top: 36px; padding-top: 0; border-top: 0; }
+  body #usecases .hero.is-stack .mcard { background: none; border: 0; border-radius: 0; box-shadow: none; }
+  body #usecases .hero.is-stack .mc { padding: 0 0 8px; }
+  body #usecases .hero.is-stack .mc__prompt { max-width: 86%; }
+  /* more room for the example: the steps and the answer spaced as in the app */
+  body #usecases .hero.is-stack .mc__list { margin-top: 18px; gap: 10px; --rg: 10px; }
+  body #usecases .hero.is-stack .mc__ans { padding-top: 14px; }
+  body #usecases .hero.is-stack .mc__ph { top: 24px; }
+  body #usecases .hero.is-stack .mc__result { line-height: 1.5; }
+
+  /* no «Beispiel» label: the bubble and the steps with app logos say what it is */
+  body #usecases .hero.is-stack .origin { margin-top: 22px; }
+}
+@media (max-width: 760px) and (min-height: 501px) and (max-height: 700px) {
+  body #usecases .hero.is-stack .logo { width: 190px; margin-bottom: 14px; }
+  body #usecases .hero.is-stack .screen { margin-top: 22px; }
+}

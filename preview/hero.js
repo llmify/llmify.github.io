@@ -56,6 +56,14 @@
         ['mailchimp','Liste in Mailchimp abgeglichen','Liste «Newsletter»: 5 der 34 sind bereits eingetragen'],
         ['mailchimp','Kontakte in Mailchimp vorbereitet','29 neue Kontakte als «pending» mit Bestätigungsmail, wartet auf Freigabe']],
       result:'29 neue Mitglieder fehlen noch im Newsletter, 3 haben keine E-Mail-Adresse in Webling. Die 29 erhalten eine Bestätigungsmail, bevor sie eingetragen sind. Soll ich sie hinzufügen?' },
+    { id:'projekt-meistertask', title:'Projekte', featured:true,
+      prompt:'Legen Sie für Lukas die Aufgabe zur Location aus dem Protokoll in MeisterTask an.',
+      connectors:['microsoft_files','meistertask'],
+      steps:[
+        ['microsoft_files','Protokoll in OneDrive gelesen','Sitzung Kundenanlass vom 26. November: 3 Pendenzen für Lukas'],
+        ['meistertask','Projekt in MeisterTask gelesen','Projekt «Kundenanlass 2027», Abschnitt «Offen»'],
+        ['meistertask','Aufgabe in MeisterTask vorbereitet','«Location buchen» mit Checkliste, wartet auf Freigabe']],
+      result:'Die Aufgabe «Location buchen» für Lukas ist vorbereitet, mit den 3 Pendenzen als Checkliste. Soll ich sie in MeisterTask anlegen?' },
     { id:'handelsregister-neukunde', title:'KMU', featured:false,
       prompt:'Prüfen Sie die Meier AG im Handelsregister, bevor wir den Vertrag senden.',
       connectors:['zefix','mwst','microsoft_mail'],
@@ -129,6 +137,7 @@
     fedlex:['Fedlex','Kontexus beantwortet Rechtsfragen mit belegten Normen aus dem Bundesrecht und prüft Gesetzeszitate.'],
     fundraiso:['Fundraiso','Kontexus sucht Stiftungen nach Zweck, Region und Grösse und zeigt, wen sie finanzieren.'],
     hubspot:['HubSpot','Kontexus liest und bearbeitet mit Ihrem HubSpot-Konto Kontakte, Firmen, Deals und Tickets.'],
+    meistertask:['MeisterTask','Kontexus liest Projekte, Aufgaben und erfasste Zeit und legt Aufgaben an, verschiebt, erledigt und kommentiert sie.'],
     mailchimp:['Mailchimp','Kontexus pflegt Ihre Kontakte und legt Newsletter als Entwurf an.'],
     microsoft_calendar:['Outlook Kalender','Kontexus sucht freie Zeiten und legt Termine an.'],
     microsoft_directory:['Microsoft Verzeichnis','Kontexus schlägt Personen, Gruppen und Kontakte in Ihrem Microsoft 365 nach.'],
@@ -164,7 +173,9 @@
     'vertrieb-teams':['Antwort in Teams posten','Kanal «Vertrieb», Antwort an Sandra'],
     'vertrieb-leads':['9 Firmen in HubSpot ergänzen','Branche und Website, je mit Quelle'],
     'kommunikation-audio':['Aktion in Zapier ausführen','«LinkedIn-Beitrag planen»'],
-    'anlass-gaeste':['15 Gäste in Airtable anlegen','Basis «Anlässe», Tabelle «Gäste»']
+    'anlass-gaeste':['15 Gäste in Airtable anlegen','Basis «Anlässe», Tabelle «Gäste»'],
+    'projekt-meistertask':['Aufgabe in MeisterTask anlegen','«Location buchen», für Lukas, fällig 18. Dezember',
+      ['Drei Offerten einholen','Besichtigung vereinbaren','Vertrag prüfen lassen']]
   };
 
   /* Swiss flag (Wappenschutzgesetz): square red field, free-standing white cross,
@@ -274,7 +285,7 @@
   /* phones show the applications people recognise by their logo; generic tools (Word,
      charts, PDF, CAD, MWST, Fedlex, the register, web search) appear only as steps in the card */
   var MOBILE_ICONS = ['microsoft_mail', 'bexio', 'microsoft_teams', 'salesforce', 'microsoft_files', 'hubspot', 'microsoft_calendar',
-    'mailchimp', 'notion', 'fundraiso', 'airtable', 'webling', 'zapier'].filter(function (k) { return ORDER.indexOf(k) >= 0; });
+    'mailchimp', 'meistertask', 'notion', 'fundraiso', 'airtable', 'webling', 'zapier'].filter(function (k) { return ORDER.indexOf(k) >= 0; });
   function isStacked() { return window.matchMedia(STACKED).matches; }
   /* face, label and modifier of a tile button: the Swiss tile, the «+» tile or a connector */
   function dressTile(b, icon) {
@@ -515,16 +526,20 @@
     var rects = cells.map(function (el) { return el.getBoundingClientRect(); });
     /* cells wholly inside the hero: only these may ever hold a tile */
     var inside = [];
+    /* desktop at its normal height: the hero may run under the bottom of the window (the
+       sticky bar takes its height off the top), so the last row must also end in view */
+    var bottom = hr.bottom;
+    if (!mobile && !hero.style.height) bottom = Math.min(bottom, window.innerHeight - window.scrollY);
     rects.forEach(function (rc, i) {
-      if (rc.left >= hr.left + 6 && rc.right <= hr.right - 6 && rc.top >= hr.top + 6 && rc.bottom <= hr.bottom - (mobile ? 10 : 14)) inside.push(i);
+      if (rc.left >= hr.left + 6 && rc.right <= hr.right - 6 && rc.top >= hr.top + 6 && rc.bottom <= bottom - (mobile ? 10 : 14)) inside.push(i);
     });
     return { cells: cells, rects: rects, inside: inside, cols: cols, pitch: pitch, hr: hr, cr: cr, sr: sr, mobile: mobile };
   }
 
   /* Choose the cells: the Swiss tile right of the screen (desktop) or top right (mobile);
      the connector tiles around text and screen, nearest first, with a little randomness
-     and an occasional empty cell, and a clear zone around the text. Nothing right of the
-     screen but the flag. */
+     and an occasional empty cell, and a clear zone around the text. Right of the screen
+     the flag, and on wide windows other tiles too, never next to the flag. */
   function place(P, mobile, o) {
     var rects = P.rects, cr = P.cr, sr = P.sr, hr = P.hr, pitch = P.pitch;
     function cx(i) { return (rects[i].left + rects[i].right) / 2; }
@@ -532,7 +547,9 @@
     var open = P.inside.filter(function (i) {
       /* phones: only the bands above the text and below the screen, nothing beside them */
       if (mobile) return rects[i].bottom <= cr.top - o.copyPad || rects[i].top >= sr.bottom + o.screenPad;
-      if (hit(rects[i], sr, o.screenPad) || hit(rects[i], cr, o.copyPad)) return false;
+      /* the row above the screen may come closer to it than the sides (it is the top row of the wall) */
+      if (rects[i].bottom <= sr.top ? hit(rects[i], sr, 6) : hit(rects[i], sr, o.screenPad)) return false;
+      if (hit(rects[i], cr, o.copyPad)) return false;
       /* the gap between text and screen may hold tiles too (the user's own layout had them there) */
       return true;
     });
@@ -585,6 +602,18 @@
          fixed per-cell jitter (TUNE.skip) so it never
          turns into a strict pattern. Big windows get wider spacing, small ones tighter. */
       var cand = main.filter(function (i) { return i !== swissIdx; });
+      /* wide windows: the free cells right of the screen take tiles too, but none of the
+         eight cells around the Swiss tile, so the flag keeps room of its own */
+      if (swissIdx >= 0 && (hr.right - sr.right) / pitch >= 1.4) {
+        var sR = P.cells[swissIdx]._r, sC = P.cells[swissIdx]._c;
+        open.forEach(function (i) {
+          if (i === swissIdx || main.indexOf(i) >= 0) return;
+          if (Math.abs(P.cells[i]._r - sR) <= 1 && Math.abs(P.cells[i]._c - sC) <= 1) return;
+          /* a checkerboard there, so the tiles on the narrow right side never stack up */
+          if ((P.cells[i]._r + P.cells[i]._c + sR + sC) % 2) return;
+          cand.push(i);
+        });
+      }
       /* TUNE.checker: only every other cell, so tiles touch at most at a corner */
       if (TUNE.checker) {
         var even = cand.filter(function (i) { return (P.cells[i]._r + P.cells[i]._c) % 2 === 0; });
@@ -660,6 +689,9 @@
          sit close to text and screen; the others fill the outer cells */
       chosen = picked.map(function (j) { return cand[j]; }).sort(function (x, y) {
         var dx = Math.min(rectDist(cx(x), cy(x), cr), rectDist(cx(x), cy(x), sr)), dy = Math.min(rectDist(cx(y), cy(y), cr), rectDist(cx(y), cy(y), sr));
+        /* right of the screen only the flag stands out: the loop's tiles go elsewhere */
+        if (rects[x].left > sr.right) dx += 1e4;
+        if (rects[y].left > sr.right) dy += 1e4;
         return dx - dy;
       });
     }
@@ -804,6 +836,8 @@
       var ic = c.steps[c.steps.length - 1][0];
       card = '<div class="h-ask"><div class="h-ask__head"><img class="h-ask__ic' + (SQUARE.indexOf(ic) < 0 ? ' gl' : '') + '" src="' + src(ic) + '" alt="">' +
         '<div><div class="h-ask__q">' + esc(ask[0]) + '</div><div class="h-ask__h">' + esc(ask[1]) + '</div></div></div>' +
+        /* a checklist, as the app draws one on the card (MeisterTask): a line and an empty box per point */
+        (ask[2] ? '<div class="h-ask__cl"><div class="h-ask__lb">Checkliste</div><ul>' + ask[2].map(function (t) { return '<li><i></i>' + esc(t) + '</li>'; }).join('') + '</ul></div>' : '') +
         '<div class="h-ask__foot"><span class="h-pb h-pb--ghost">Ablehnen</span><span class="sp"></span><span class="h-pb h-pb--dark">Zulassen</span></div></div>';
     }
     return '<div class="layer__top">Beispiel</div>' +
@@ -846,7 +880,8 @@
     'architektur-grundriss': 'Erstellen Sie den Grundriss nach dem Raumprogramm in Excel.',
     'kommunikation-audio': 'Vertonen Sie die Mitteilung und planen Sie einen LinkedIn-Beitrag.',
     'anlass-gaeste': 'Tragen Sie die Anmeldungen aus der Mail in Airtable ein.',
-    'formular-lieferant': 'Füllen Sie das Formular mit unseren Registerdaten aus.'
+    'formular-lieferant': 'Füllen Sie das Formular mit unseren Registerdaten aus.',
+    'projekt-meistertask': 'Legen Sie die Aufgabe aus dem Protokoll in MeisterTask an.'
   };
   /* phones: a short answer per case, from the figures of the full answer */
   var ANSWER = {
@@ -862,7 +897,8 @@
     'architektur-grundriss': 'Grundriss mit allen 14 Räumen erstellt.',
     'kommunikation-audio': 'Audio 2:40 Minuten, Beitrag ist vorbereitet.',
     'anlass-gaeste': '15 neue Gäste sind vorbereitet.',
-    'formular-lieferant': '14 von 18 Feldern sind ausgefüllt.'
+    'formular-lieferant': '14 von 18 Feldern sind ausgefüllt.',
+    'projekt-meistertask': 'Die Aufgabe mit 3 Punkten ist vorbereitet.'
   };
   /* variant m3, phones upright: a fuller card. A small label, the request as a bubble,
      every step as a line of text that runs and checks off, the answer pinned to the
@@ -877,7 +913,8 @@
     'finanzen-vr': 'Umsatz Q3 CHF 2.41 Mio., 6 % über Vorjahr. Die Präsentation hat 6 Folien.',
     'termin-projektteam': 'Alle 5 sind am Dienstag, 1. Dezember, 14:00–15:00 frei. Soll ich die Einladung senden?',
     'npo-stiftungen': '6 von 18 passenden Stiftungen sind vorbereitet. Soll ich sie in Notion anlegen?',
-    'npo-newsletter': '29 neue Mitglieder fehlen im Newsletter. Soll ich sie hinzufügen?'
+    'npo-newsletter': '29 neue Mitglieder fehlen im Newsletter. Soll ich sie hinzufügen?',
+    'projekt-meistertask': '«Location buchen» mit 3 Punkten ist vorbereitet. Soll ich die Aufgabe anlegen?'
   };
   function cardHTMLv3(c) {
     var rows = c.steps.map(function (st) {
@@ -886,10 +923,13 @@
       var gl = st[0] !== 'websearch' && SQUARE.indexOf(st[0]) < 0 ? ' gl' : '';
       return '<li class="mc__row"><span class="mc__st mc__lg' + gl + '">' + rowIcon(st[0]) + '<span class="spin">' + SPIN + '</span></span><span class="mc__rt">' + esc(st[1]) + '</span></li>';
     }).join('');
-    return '<div class="mc__prompt">' + esc(TASK3[c.id] || TASK[c.id] || c.prompt) + '</div>' +
+    /* lab variant m4 (page-m4.html, body.m4): no card around the chat, so the request and
+       the answer are shown in full, as on the desktop */
+    var full = document.body.classList.contains('m4');
+    return '<div class="mc__prompt">' + esc(full ? c.prompt : TASK3[c.id] || TASK[c.id] || c.prompt) + '</div>' +
       '<ol class="mc__list">' + rows + '</ol>' +
       '<div class="mc__ans"><span class="mc__ph" aria-hidden="true"><i></i><i></i></span>' +
-      '<p class="mc__result">' + bold(ANSWER3[c.id] || ANSWER[c.id] || firstSentence(c.result)) + '</p></div>';
+      '<p class="mc__result">' + bold(full ? c.result : ANSWER3[c.id] || ANSWER[c.id] || firstSentence(c.result)) + '</p></div>';
   }
   function cardHTML(c) {
     if (isPortrait()) return cardHTMLv3(c);
@@ -922,7 +962,7 @@
     });
     mcard.style.height = Math.ceil(h) + 'px';
   }
-  var CARD_FIRST = 450, CARD_GAP = 520, CARD_CHECK = 320, CARD_HOLD = 2600;
+  var CARD_FIRST = 450, CARD_GAP = 520, CARD_CHECK = 320, CARD_HOLD = 2000;
   function playCard(c) {
     mcard.querySelectorAll('.mc:not(.is-probe)').forEach(function (o) { o.classList.remove('is-in'); setTimeout(function () { o.remove(); }, 420); });
     var L = document.createElement('div'); L.className = 'mc'; L.innerHTML = cardHTML(c);
@@ -963,7 +1003,7 @@
   }
 
   var current = null, featIdx = -1, hoverScreen = false, waitingNext = false;
-  var FIRST = 700, STEP_GAP = 1100, STEP_RUN = 850, HOLD = 4600;
+  var FIRST = 700, STEP_GAP = 1100, STEP_RUN = 850, HOLD = 3400;
 
   function play(c) {
     current = c;

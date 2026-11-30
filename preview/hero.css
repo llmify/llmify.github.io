@@ -216,6 +216,12 @@
 #usecases .h-ask__h { font-size: 12px; color: var(--k-mut); margin-top: 1px; }
 #usecases .h-ask__foot { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-top: 1px solid var(--k-line); }
 #usecases .h-ask__foot .sp { flex: 1; }
+/* the checklist on the card, as in the app: label, then one line per point with an empty box */
+#usecases .h-ask__cl { padding: 0 14px 10px 55px; }
+#usecases .h-ask__lb { font-size: 11px; color: var(--k-mut); margin-bottom: 4px; }
+#usecases .h-ask__cl ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+#usecases .h-ask__cl li { display: flex; align-items: center; gap: 8px; font-size: 12.5px; line-height: 1.35; }
+#usecases .h-ask__cl i { width: 12px; height: 12px; flex: none; border: 1px solid var(--k-line); border-radius: 3.5px; }
 #usecases .h-pb { display: inline-flex; align-items: center; height: 30px; padding: 0 14px; border-radius: 999px; font-size: 13px; font-weight: 500; }
 #usecases .h-pb--ghost { color: var(--k-mut); }
 #usecases .h-pb--dark { background: var(--k-ink); color: #fff; }
@@ -680,3 +686,20 @@
 #usecases .hero.is-stack:not(.is-land) .wall { display: none; }
 #usecases .hero.is-stack .screen { padding-bottom: 0; }
 #usecases .hero.is-stack .mc { padding-bottom: 18px; }
+
+/* stacked hero: the hairline between the step icons, as on the desktop and in the app
+   (TimelineRow). It runs from below one icon to the top of the next and grows only once
+   the next step is there. --rg is the gap between the rows (hero-m4.css widens it). */
+#usecases .hero.is-stack .mc__list { --rg: 9px; --ic: 22px; }
+#usecases .hero.is-stack .mc__row { position: relative; }
+#usecases .hero.is-stack .mc__row:not(:last-child)::before { content: ""; position: absolute; left: calc(var(--ic) / 2 - .5px);
+  top: calc(50% + var(--ic) / 2 + 2px); height: calc(var(--rg) - 4px); width: 1px; background: var(--k-line, #e5e5e5);
+  transform: scaleY(0); transform-origin: top; transition: transform .35s ease; }
+#usecases .hero.is-stack .mc__row.on:has(+ .mc__row.on)::before, #usecases .hero.is-stack .mc.is-probe .mc__row::before { transform: none; }
+@media (min-width: 761px) { #usecases .hero.is-stack .mc__list { --ic: 24px; --rg: 12px; } }
+
+/* stacked hero, as in the app: no placeholder bars for the answer; the answer streams in
+   right under the last step, the free room of the fixed-height card stays below it */
+#usecases .hero.is-stack .mc__ph { display: none; }
+#usecases .hero.is-stack .mc__ans { margin-top: 0; padding-top: 10px; }
+@media (min-width: 761px) { #usecases .hero.is-stack .mc__ans { padding-top: 14px; } }

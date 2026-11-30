@@ -12,6 +12,8 @@
 <link rel="preload" href="fonts/Manrope-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="page.css">
 <link rel="stylesheet" href="hero.css">
+<link rel="stylesheet" href="hero-m4.css">
+<link rel="stylesheet" href="v6.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -87,7 +89,7 @@
 }
 </script>
 </head>
-<body>
+<body class="m4">
 
 <!-- ======================= NAV ======================= -->
 <!-- Hidden while the hero is in view (page.js sets .is-shown once it has scrolled away). -->
@@ -188,28 +190,63 @@
   <!-- ======================= SO ARBEITET KONTEXUS ======================= -->
   <section class="section" data-wall id="produkt">
     <div class="wrap">
-      <div class="section__head">
+
+
+      <!-- v6: the Kontexus X as a wheel; it turns as the page scrolls, and each time an
+           arm points to the right, one of the three points comes out of its tip -->
+      <div class="spin" id="spin">
+        <div class="spin__stage">
+          <div class="spin__wheel" id="wheelSlot" aria-hidden="true"><svg class="spin__x" viewBox="-36 -36 72 72"><defs><linearGradient id="kxgrad-wheel" gradientUnits="userSpaceOnUse" x1="-36" y1="-36" x2="36" y2="36"><stop offset="0" stop-color="#6B9FFF"/><stop offset="1" stop-color="#6BA5F2"/></linearGradient></defs><g stroke="url(#kxgrad-wheel)" stroke-width="9.67" stroke-linecap="round" fill="none"><line x1="15.322" y1="-15.322" x2="27.542" y2="-27.542"/><line x1="15.322" y1="15.322" x2="27.542" y2="27.542"/><line x1="-15.322" y1="15.322" x2="-27.542" y2="27.542"/><line x1="-15.322" y1="-15.322" x2="-27.542" y2="-27.542"/></g><circle r="8.954" fill="url(#kxgrad-wheel)"/></svg></div>
+          <div class="spin__main">
+            <div class="section__head">
         <p class="overline">Mehr als ein Chat</p>
         <h2 class="section__title">Kontexus arbeitet direkt <span class="grad">in Ihren Anwendungen.</span></h2>
       </div>
-
-      <div class="cards">
+      <div class="cards spin__panels">
         <article class="ptile card--sq" id="agent" data-tilt>
-          <div class="card__vis"><ul class="miniwall"><li class="tile tile--sq hint" tabindex="0" data-hint-t="Word" data-hint="Kontexus erstellt und bearbeitet Briefe, Berichte und Verträge im Firmendesign." aria-label="Word"><span class="tile__face"><img src="icons-hd/docx.svg" alt=""></span></li><li class="tile tile--empty" aria-hidden="true"><span class="tile__face"></span></li><li class="tile tile--sq hint" tabindex="0" data-hint-t="bexio" data-hint="Kontexus erfasst Lieferantenrechnungen und Spesen, erstellt Offerten und Rechnungen und wertet die Buchhaltung aus." aria-label="bexio"><span class="tile__face"><img src="icons-hd/bexio.svg" alt=""></span></li><li class="tile hint" tabindex="0" data-hint-t="Outlook Mail" data-hint="Kontexus liest Ihre Mails und Anhänge und legt Antworten als Entwurf an." aria-label="Outlook Mail"><span class="tile__face"><img src="icons-hd/microsoft_mail.svg" alt=""></span></li><li class="tile tile--empty" aria-hidden="true"><span class="tile__face"></span></li><li class="tile tile--sq hint" tabindex="0" data-hint-t="Excel" data-hint="Kontexus erstellt Arbeitsmappen mit Formeln und rechnet mit den Zahlen Ihrer Tabellen." aria-label="Excel"><span class="tile__face"><img src="icons-hd/xlsx.svg" alt=""></span></li><li class="tile tile--empty" aria-hidden="true"><span class="tile__face"></span></li><li class="tile hint" tabindex="0" data-hint-t="Microsoft Teams" data-hint="Kontexus liest Kanal- und Chatnachrichten und beantwortet sie." aria-label="Microsoft Teams"><span class="tile__face"><img src="icons-hd/microsoft_teams.svg" alt=""></span></li></ul></div>
+          <div class="card__vis"><ul class="miniwall miniwall--15"><li class="tile tile--sq hint" tabindex="0" data-hint-t="Word" data-hint="Kontexus erstellt und bearbeitet Briefe, Berichte und Verträge im Firmendesign." aria-label="Word"><span class="tile__face"><img src="icons-hd/docx.svg" alt=""></span></li><li class="tile hint" tabindex="0" data-hint-t="OneDrive & SharePoint" data-hint="Kontexus durchsucht und liest Dateien in OneDrive und auf SharePoint." aria-label="OneDrive & SharePoint"><span class="tile__face"><img src="icons-hd/microsoft_files.svg" alt=""></span></li><li class="tile tile--sq hint" tabindex="0" data-hint-t="bexio" data-hint="Kontexus erfasst Lieferantenrechnungen und Spesen, erstellt Offerten und Rechnungen und wertet die Buchhaltung aus." aria-label="bexio"><span class="tile__face"><img src="icons-hd/bexio.svg" alt=""></span></li><li class="tile hint" tabindex="0" data-hint-t="Outlook Mail" data-hint="Kontexus liest Ihre Mails und Anhänge und legt Antworten als Entwurf an." aria-label="Outlook Mail"><span class="tile__face"><img src="icons-hd/microsoft_mail.svg" alt=""></span></li><li class="tile hint" tabindex="0" data-hint-t="Salesforce" data-hint="Kontexus liest mit Ihrem Salesforce-Konto Accounts, Kontakte und Opportunities, ohne sie zu ändern." aria-label="Salesforce"><span class="tile__face"><img src="icons-hd/salesforce.svg" alt=""></span></li><li class="tile tile--sq hint" tabindex="0" data-hint-t="Excel" data-hint="Kontexus erstellt Arbeitsmappen mit Formeln und rechnet mit den Zahlen Ihrer Tabellen." aria-label="Excel"><span class="tile__face"><img src="icons-hd/xlsx.svg" alt=""></span></li><li class="tile hint" tabindex="0" data-hint-t="Outlook Kalender" data-hint="Kontexus sucht freie Zeiten und legt Termine an." aria-label="Outlook Kalender"><span class="tile__face"><img src="icons-hd/microsoft_calendar.svg" alt=""></span></li><li class="tile hint" tabindex="0" data-hint-t="Microsoft Teams" data-hint="Kontexus liest Kanal- und Chatnachrichten und beantwortet sie." aria-label="Microsoft Teams"><span class="tile__face"><img src="icons-hd/microsoft_teams.svg" alt=""></span></li><li class="tile tile--sq hint" tabindex="0" data-hint-t="HubSpot" data-hint="Kontexus liest und bearbeitet mit Ihrem HubSpot-Konto Kontakte, Firmen, Deals und Tickets." aria-label="HubSpot"><span class="tile__face"><img src="icons-hd/hubspot.svg" alt=""></span></li><li class="tile hint" tabindex="0" data-hint-t="Notion" data-hint="Kontexus liest mit Ihrem Notion-Konto Seiten und Datenbanken und legt neue an." aria-label="Notion"><span class="tile__face"><img src="icons-hd/notion.svg" alt=""></span></li><li class="tile hint" tabindex="0" data-hint-t="MeisterTask" data-hint="Kontexus liest Projekte, Aufgaben und erfasste Zeit und legt Aufgaben an, verschiebt, erledigt und kommentiert sie." aria-label="MeisterTask"><span class="tile__face"><img src="icons-hd/meistertask.png" alt=""></span></li><li class="tile tile--sq hint" tabindex="0" data-hint-t="Mailchimp" data-hint="Kontexus pflegt Ihre Kontakte und legt Newsletter als Entwurf an." aria-label="Mailchimp"><span class="tile__face"><img src="icons-hd/mailchimp.svg" alt=""></span></li><li class="tile tile--sq hint" tabindex="0" data-hint-t="Zapier" data-hint="Kontexus führt die Aktionen aus, die Sie in Zapier für KI-Assistenten freigegeben haben." aria-label="Zapier"><span class="tile__face"><img src="icons-hd/zapier.svg" alt=""></span></li><li class="tile tile--sq hint" tabindex="0" data-hint-t="Webling" data-hint="Kontexus liest Mitglieder, Rechnungen und Buchungen Ihres Vereins und pflegt Mitglieder." aria-label="Webling"><span class="tile__face"><img src="icons-hd/webling.png" alt=""></span></li><li class="tile hint" tabindex="0" data-hint-t="Fundraiso" data-hint="Kontexus sucht Stiftungen nach Zweck, Region und Grösse und zeigt, wen sie finanzieren." aria-label="Fundraiso"><span class="tile__face"><img src="icons-hd/fundraiso.svg" alt=""></span></li></ul></div>
           <div class="card__txt">
             <h3>Dateien und Anbindungen</h3>
-            <p>Liest Ordner, erstellt Word, Excel und PDF. In Ihren Anwendungen wie bexio, Outlook oder Teams liest und schreibt Kontexus mit Ihrer Freigabe.</p>
+            <p>Kontexus liest Ordner und erstellt Word, Excel und PDF. In bexio, Outlook, Teams und weiteren Anwendungen liest und schreibt es mit Ihrer Freigabe. Ein Auftrag kann dabei mehrere Anwendungen verbinden, etwa Rechnungen aus Outlook in bexio erfassen.</p>
+          </div>
+        </article>
+
+        <article class="ptile card--sq" id="rechte" data-tilt>
+          <div class="card__vis">
+<!-- v6: the permissions of one connector, as in the app (Customize/ConnectorToolsPanel:
+                 groups «Lesen» and «Ändern», each with Aus / Nachfragen / Erlaubt) -->
+            <div class="perm" aria-hidden="true">
+              <div class="perm__hd"><img src="icons-hd/microsoft_calendar.svg" alt=""><b>Outlook Kalender</b></div>
+              <div class="perm__row"><div class="perm__l"><b>Lesen</b><span>Tools, die nur Daten abrufen.</span></div><div class="seg" data-to="2"><i class="seg__th"></i><span>Aus</span><span>Nachfragen</span><span>Erlaubt</span></div></div>
+              <div class="perm__row"><div class="perm__l"><b>Ändern</b><span>Tools, die Daten anlegen, ändern oder versenden.</span></div><div class="seg" data-to="1"><i class="seg__th"></i><span>Aus</span><span>Nachfragen</span><span>Erlaubt</span></div></div>
+            </div>
+            <div class="perm perm--2" aria-hidden="true">
+              <div class="perm__hd"><img src="icons-hd/bexio.svg" alt=""><b>bexio</b></div>
+              <div class="perm__row"><div class="perm__l"><b>Lesen</b><span>Tools, die nur Daten abrufen.</span></div><div class="seg" data-to="2"><i class="seg__th"></i><span>Aus</span><span>Nachfragen</span><span>Erlaubt</span></div></div>
+              <div class="perm__row"><div class="perm__l"><b>Ändern</b><span>Tools, die Daten anlegen, ändern oder versenden.</span></div><div class="seg" data-to="0"><i class="seg__th"></i><span>Aus</span><span>Nachfragen</span><span>Erlaubt</span></div></div>
+            </div>
+          </div>
+          <div class="card__txt">
+            <!-- DRAFT text, needs approval -->
+            <h3>Sie bestimmen, was Kontexus darf</h3>
+            <p>Pro Anwendung stellen Sie ein, was Kontexus ohne Rückfrage darf, was es zuerst fragt und was gesperrt bleibt.</p>
           </div>
         </article>
 
         <article class="ptile card--sq" id="freigabe" data-tilt>
           <div class="card__vis">
+            <!-- v6: the approval card in its chat, as in the app: the request, a step, then the card -->
+            <div class="chatx" aria-hidden="true">
+              <div class="chatx__b">Finden Sie einen Termin mit dem Projektteam Meier AG.</div>
+              <div class="chatx__st"><img src="icons-hd/microsoft_directory.svg" alt="">Gruppe im Verzeichnis nachgeschlagen</div>
+              <div class="chatx__st"><img src="icons-hd/microsoft_calendar.svg" alt="">Freie Zeiten in Outlook gesucht</div>
+            </div>
             <div class="ask">
               <div class="ask__head hint" tabindex="0" data-hint-t="Freigabe" data-hint="Lesen geht ohne Rückfrage. Was in eine Anwendung schreibt oder etwas versendet, wartet auf Sie.">
                 <span class="tile"><span class="tile__face"><img src="icons-hd/microsoft_calendar.svg" alt=""></span></span>
                 <div><div class="ask__q">Einladung in Outlook senden</div><div class="ask__h">Dienstag, 14:00–15:00, an 5 Personen</div></div>
               </div>
-              <div class="ask__foot"><span class="pb pb--ghost">Ablehnen</span><span class="pb pb--dark">Zulassen</span></div>
+              <div class="ask__foot"><span class="pb pb--ghost">Ablehnen</span><span class="pb pb--ghost pb--mid">Immer in diesem Chat</span><span class="pb pb--dark">Zulassen</span></div>
             </div>
           </div>
           <div class="card__txt">
@@ -222,11 +259,13 @@
           <div class="card__vis"><ul class="miniwall"><li class="tile tile--empty" aria-hidden="true"><span class="tile__face"></span></li><li class="tile tile--empty" aria-hidden="true"><span class="tile__face"></span></li><li class="tile tile--empty" aria-hidden="true"><span class="tile__face"></span></li><li class="tile tile--empty" aria-hidden="true"><span class="tile__face"></span></li><li class="tile tile--leaf hint" tabindex="0" data-hint-t="100 % erneuerbarer Strom" data-hint="Die Rechenzentren von Kontexus laufen nur mit erneuerbarem Strom." aria-label="100 % erneuerbarer Strom"><span class="tile__face leaf"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19c0-8 5-13 14-14-.5 9-5.5 14-13 14"/><path d="M5 19c3-4 6-7 10-9" fill="none"/></svg><span>100&nbsp;%</span></span></li><li class="tile tile--empty" aria-hidden="true"><span class="tile__face"></span></li><li class="tile tile--flag is-active hint" tabindex="0" data-hint-t="Betrieben in der Schweiz" data-hint="Standardmässig nutzt Kontexus nur das Modell in der Schweiz. Ein globales Modell kommt nur zum Einsatz, wenn Ihre Organisation es freigibt." aria-label="Betrieben in der Schweiz"><span class="tile__face"><svg class="flag" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#FF0000"/><path fill="#fff" d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z"/></svg></span></li><li class="tile tile--empty" aria-hidden="true"><span class="tile__face"></span></li></ul></div>
           <div class="card__txt">
             <h3>Gespeichert und gerechnet in der Schweiz</h3>
-            <p>Plattform und Standard-Sprachmodell laufen in Schweizer Rechenzentren. Keine Inhalte im Modelltraining, jede Instanz technisch abgeschottet.</p>
+            <p>Plattform und Standard-Sprachmodell laufen in Schweizer Rechenzentren. Keine Inhalte im Modelltraining, jede Instanz technisch abgeschottet. Die Rechenzentren laufen mit 100 % erneuerbarem Strom.</p>
           </div>
         </article>
       </div>
-      <p class="cards__note">Angebundene Dienste wie Salesforce oder HubSpot laufen bei ihrem eigenen Anbieter.</p>
+        </div>
+          </div>
+      </div>
     </div>
   </section>
 
@@ -411,5 +450,6 @@
 
 <script src="hero.js"></script>
 <script src="page.js"></script>
+<script src="v6.js"></script>
 </body>
 </html>
