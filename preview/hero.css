@@ -273,10 +273,10 @@
    The hero is exactly the visible height: the text, a small symbolic example card in
    place of the chat window, and under it one band of tiles (two rows; landscape: one
    row across both columns), only the connectors of the featured cases plus the Swiss
-   tile. Everything here applies to phones, and up to 1179 px wide also to the
+   tile. Everything here applies to phones, and up to the STACKED limits also to the
    simple mode (end of file), which uses the phone-upright layout. */
 #usecases .mcard { display: none; }
-@media (max-width: 1179.98px), (max-height: 500px) and (orientation: landscape) {
+@media (max-width: 1359.98px), (max-width: 1599.98px) and (max-height: 719.98px), (max-height: 500px) and (orientation: landscape) {
   #usecases { --t: 38px; --gap: 10px; }
   #usecases .hero { height: 100vh; height: 100svh; min-height: 540px; max-height: none; }
   #usecases .hero__inner { display: flex; flex-direction: column; justify-content: center; align-items: stretch; gap: clamp(14px, 3.4svh, 34px);
@@ -330,7 +330,7 @@
    the example card lies over its upper rows (hero.js, buildStackWall). The card is
    never empty: the step icons of a case show as faint placeholders from its start
    and fill in one by one. */
-@media (max-width: 1179.98px), (max-height: 500px) and (orientation: landscape) {
+@media (max-width: 1359.98px), (max-width: 1599.98px) and (max-height: 719.98px), (max-height: 500px) and (orientation: landscape) {
   #usecases .ctas { display: none; }
   #usecases .sub { margin-bottom: 0; }
   #usecases .mc__step { opacity: .28; filter: grayscale(1); transform: scale(.9); transition: opacity .3s ease, filter .3s ease, transform .3s cubic-bezier(.2,.7,.2,1); }
@@ -394,7 +394,7 @@
 
 /* touch phones: a tapped tile keeps :hover until the next tap; it must not look lit
    (or unfaded) after the example has moved on. Keyboard focus still shows. */
-@media (hover: none) and (max-width: 1179.98px), (hover: none) and (max-height: 500px) and (orientation: landscape) {
+@media (hover: none) and (max-width: 1359.98px), (hover: none) and (max-width: 1599.98px) and (max-height: 719.98px), (hover: none) and (max-height: 500px) and (orientation: landscape) {
   #usecases .h-tile:hover:not(.is-case):not(:focus-visible) { --y: 0px; --z: 0px; }
   #usecases .h-tile:hover:not(.is-case):not(:focus-visible)::before { opacity: 0; }
   #usecases .wall.is-running .h-tile:not(.is-case):not(.h-tile--flag):not(.h-tile--plus):hover:not(:focus-visible) .h-tile__face { opacity: var(--fade-o, .15); filter: grayscale(var(--fade-g, 1)); }
@@ -430,7 +430,7 @@
 
 /* phones: the card looks like the app (its main background, the bubble, plain answer text),
    and its texts are short enough that nothing is cut */
-@media (max-width: 1179.98px), (max-height: 500px) and (orientation: landscape) {
+@media (max-width: 1359.98px), (max-width: 1599.98px) and (max-height: 719.98px), (max-height: 500px) and (orientation: landscape) {
   #usecases .hero.is-stack .mcard { background: var(--k-main); }
   #usecases .is-stack .mc__result { -webkit-line-clamp: unset; line-clamp: none; display: block; font-size: 13.5px; }
 }
@@ -444,7 +444,7 @@
 
 /* phones: the request fades in first, then the steps, then the answer streams in word by
    word; a little more room at the top of the card */
-@media (max-width: 1179.98px), (max-height: 500px) and (orientation: landscape) {
+@media (max-width: 1359.98px), (max-width: 1599.98px) and (max-height: 719.98px), (max-height: 500px) and (orientation: landscape) {
   #usecases .is-stack .mc { padding-top: 13px; }
   #usecases .is-stack .mc__prompt { opacity: 0; transform: translateY(4px); transition: opacity .35s ease, transform .35s cubic-bezier(.2,.7,.2,1); }
   #usecases .is-stack .mc.p-on .mc__prompt { opacity: 1; transform: none; }
@@ -460,7 +460,7 @@
 }
 /* phones: the free height of the card is shared evenly above, between and below the
    request, the steps and the answer, instead of collecting at the top and bottom */
-@media (max-width: 1179.98px), (max-height: 500px) and (orientation: landscape) {
+@media (max-width: 1359.98px), (max-width: 1599.98px) and (max-height: 719.98px), (max-height: 500px) and (orientation: landscape) {
   #usecases .is-stack .mc { justify-content: space-evenly; gap: 4px; padding-top: 6px; padding-bottom: 6px; }
 }
 /* the Salesforce cloud is wide and flat: give it more of the tile than the other glyphs */
@@ -488,7 +488,7 @@
 #usecases .wall.is-running .h-tile--sq:not(.is-case):not(.h-tile--flag):not(.h-tile--plus) .h-tile__face { opacity: .15; filter: grayscale(1) brightness(var(--pk, 1)); }
 #usecases .wall.is-running .h-tile--sq:not(.is-case):not(.h-tile--flag):not(.h-tile--plus):hover .h-tile__face,
 #usecases .wall.is-running .h-tile--sq:not(.is-case):not(.h-tile--flag):not(.h-tile--plus):focus-visible .h-tile__face { opacity: 1; filter: none; }
-@media (max-width: 1179.98px), (max-height: 500px) and (orientation: landscape) {
+@media (max-width: 1359.98px), (max-width: 1599.98px) and (max-height: 719.98px), (max-height: 500px) and (orientation: landscape) {
   #usecases .wall.is-running .h-tile--sq:not(.is-case):not(.h-tile--flag):not(.h-tile--plus):hover:not(:focus-visible) .h-tile__face { opacity: .15; filter: grayscale(1) brightness(var(--pk, 1)); }
 }
 /* the text block is wider than its text: clicks pass through it to tiles beside the text,
@@ -503,7 +503,7 @@
    example card as the main visual with a row of the running case's tiles
    (and the Swiss tile) over its bottom edge. Landscape phones and desktop
    are unchanged: every rule here is behind .is-stack or the portrait condition.
-   The block below runs up to 1179.98 px, so the simple mode (end of file) uses it too.
+   The block below runs up to the STACKED limits, so the simple mode (end of file) uses it too.
    ====================================================================== */
 @media (max-width: 760px) and (min-height: 501px) {
   .nav__inner { gap: 12px; }
@@ -514,7 +514,7 @@
   .nav .langsw { display: none; }
 }
 
-@media (max-width: 1179.98px) {
+@media (max-width: 1359.98px), (max-width: 1599.98px) and (max-height: 719.98px) {
   body #usecases .hero.is-stack { height: auto; min-height: 0; max-height: none; }
   body #usecases .hero.is-stack .hero__inner { display: flex; flex-direction: column; justify-content: flex-start; gap: 0;
     height: auto; max-width: 520px; padding: 28px 16px 44px; }
@@ -603,13 +603,14 @@
 }
 
 /* ======================================================================
-   Simple mode: tablets and small laptops, 761 to 1179 px wide (not landscape
-   phones). Here the wall cannot frame the window without crowding it, so the
-   hero takes the layout of phones upright (hero-m3.js uses the same width in
-   STACKED; the phone rules above run up to 1179.98 px for this). This block
+   Simple mode: tablets and laptops, 761 to 1359 px wide, and short windows (under
+   720 px tall) up to 1599 px (not landscape phones). There the wall cannot frame the
+   window without crowding it or pushing the Swiss tile off the edge, so the hero takes
+   the layout of phones upright (hero.js uses the same rule in STACKED and SIMPLE; the
+   phone rules above run up to the same limits). This block
    only makes it larger and centres it; the desktop nav stays as it is.
    ====================================================================== */
-@media (min-width: 761px) and (max-width: 1179.98px) {
+@media (min-width: 761px) and (max-width: 1359.98px), (min-width: 761px) and (max-width: 1599.98px) and (min-height: 501px) and (max-height: 719.98px) {
   body #usecases .hero.is-stack .hero__inner { max-width: 640px; padding: 64px 32px 80px; }
   #usecases .hero.is-stack .copy { text-align: center; }
   #usecases .hero.is-stack .logo { width: 220px; margin: 0 auto 24px; }
@@ -633,7 +634,7 @@
   #usecases .hero.is-stack .origin .flag { width: 15px; height: 15px; }
 }
 
-/* stacked hero (phones, 761–1179 px): the tiles under the card are not clickable */
+/* stacked hero (phones and the simple mode): the tiles under the card are not clickable */
 #usecases .crow .h-tile { pointer-events: none; cursor: default; }
 
 /* stacked hero: «Betrieben in der Schweiz» stands in the line with the flag under the card,
