@@ -242,3 +242,18 @@
 @media (max-width: 760px) {
   .nav__links a[href="#preise"].is-current { color: var(--accent, #3674d9); border-color: rgba(54,116,217,.45); }
 }
+
+/* the language as a small menu in the bar (the footer keeps the row of all four) */
+.langdd { position: relative; }
+.langdd > summary { list-style: none; display: inline-flex; align-items: center; gap: 4px; cursor: pointer; padding: 6px 6px 6px 8px; border-radius: 8px;
+  font-size: .75rem; font-weight: 600; letter-spacing: .04em; color: var(--accent, #3674d9); }
+.langdd > summary::-webkit-details-marker { display: none; }
+.langdd > summary svg { width: 12px; height: 12px; transition: transform .2s ease; }
+.langdd[open] > summary svg { transform: rotate(180deg); }
+.langdd > summary:hover { background: rgba(20,24,34,.05); }
+.langdd__menu { position: absolute; right: 0; top: calc(100% + 6px); min-width: 140px; padding: 6px; background: #fff; border: 1px solid rgba(20,24,34,.09);
+  border-radius: 12px; box-shadow: 0 12px 32px -12px rgba(20,24,34,.28); display: flex; flex-direction: column; z-index: 60; }
+.langdd__menu a { padding: 7px 10px; border-radius: 8px; font-size: .875rem; color: var(--text, #1c1e24); }
+.langdd__menu a:hover { background: rgba(20,24,34,.05); }
+.langdd__menu a.is-active { color: var(--accent, #3674d9); }
+@media (max-width: 760px) { .nav .langdd { display: none; } }   /* phones: the footer carries the language */

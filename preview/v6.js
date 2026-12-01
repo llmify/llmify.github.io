@@ -308,3 +308,10 @@
   window.addEventListener('resize', kick);
   update();
 })();
+
+/* the language menu closes on a click outside it or on Escape */
+(function () {
+  var dd = document.querySelector('.langdd'); if (!dd) return;
+  document.addEventListener('click', function (e) { if (dd.open && !dd.contains(e.target)) dd.open = false; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && dd.open) { dd.open = false; dd.querySelector('summary').focus(); } });
+})();
