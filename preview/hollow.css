@@ -5,13 +5,16 @@
    (--hb = 0.99 / (1 - plate grey); logos with a light plate, Mailchimp and Webling, are not
    inverted, only brightened). Lit, hovered or focused: their own colours again. */
 #usecases .wall.is-running .h-tile--sq:not(.is-case):not(.h-tile--flag):not(.h-tile--plus) .h-tile__face {
-  opacity: var(--fade-o, .15); filter: grayscale(1); background: #fff; border: 1px solid rgba(20,24,34,.09); }
+  opacity: var(--fade-o, .15); filter: grayscale(1); background: #fff;
+  /* the hairline as a ring outside the box, not a border: a border took 1 px of the box,
+     and when the tile lit up a thin light ring stayed around the logo's plate */
+  box-shadow: 0 0 0 1px rgba(20,24,34,.09), 0 1px 2px rgba(20,24,34,.05), 0 8px 18px -12px rgba(20,24,34,.3); }
 #usecases .h-tile--sq .h-tile__face img { transition: filter .6s ease; }
 #usecases .wall.is-running .h-tile--sq:not(.is-case):not(.h-tile--flag):not(.h-tile--plus) .h-tile__face img {
   filter: grayscale(1) invert(var(--hinv, 1)) brightness(var(--hb, 1)); }
 #usecases .wall.is-running .h-tile--sq:not(.is-case):not(.h-tile--flag):not(.h-tile--plus):hover .h-tile__face,
 #usecases .wall.is-running .h-tile--sq:not(.is-case):not(.h-tile--flag):not(.h-tile--plus):focus-visible .h-tile__face {
-  opacity: 1; filter: none; background: transparent; border-color: transparent; }
+  opacity: 1; filter: none; background: transparent; }
 #usecases .wall.is-running .h-tile--sq:not(.is-case):not(.h-tile--flag):not(.h-tile--plus):hover .h-tile__face img,
 #usecases .wall.is-running .h-tile--sq:not(.is-case):not(.h-tile--flag):not(.h-tile--plus):focus-visible .h-tile__face img { filter: grayscale(0) invert(0) brightness(1); }
 #usecases .h-tile[data-icon="bexio"] { --hinv: 1; --hb: 1.28; }
