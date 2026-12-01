@@ -704,3 +704,25 @@
 #usecases .hero.is-stack .mc__ph { display: none; }
 #usecases .hero.is-stack .mc__ans { margin-top: 0; padding-top: 10px; }
 @media (min-width: 761px) { #usecases .hero.is-stack .mc__ans { padding-top: 14px; } }
+
+/* the blinking cursor of the input field while the request is typed (desktop) */
+@keyframes tblink { 50% { opacity: 0; } }
+
+/* desktop: the request typed into the input field, then sent (hero.js typeInComposer).
+   While it is typed, a second surface lies over the field, anchored at its bottom edge: it
+   wraps the text and grows upwards into the still empty chat, so the window keeps its size.
+   The + and the send arrow stay on top of it, on the bottom line. */
+#usecases .composer { position: relative; }
+#usecases .composer__btn { position: relative; z-index: 2; }
+#usecases .composer__typed { display: none; position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; min-height: 100%;
+  padding: 12px 48px 12px 46px; background: #fff; border: .5px solid rgba(13,13,13,.09); border-radius: 23px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.03), 0 4px 14px rgba(0,0,0,.045);
+  font-size: 14px; line-height: 1.5; color: var(--k-ink); white-space: normal; overflow-wrap: break-word; }
+#usecases .composer.is-typing .composer__typed { display: block; }
+#usecases .composer.is-typing .composer__ph { visibility: hidden; }
+#usecases .composer.is-typing .composer__typed::after { content: ""; display: inline-block; width: 2px; height: 1.05em; margin-left: 1px; vertical-align: -0.16em; background: currentColor; animation: tblink 1s steps(1) infinite; }
+#usecases .composer__send { transition: background-color .15s ease, color .15s ease; }
+#usecases .composer.is-typing .composer__send svg { opacity: .9; }
+#usecases .composer.is-send .composer__send { background: var(--k-ink, #0d0d0d); color: #fff; }
+#usecases .prompt { transition: opacity .3s ease, transform .35s cubic-bezier(.2,.7,.2,1); }
+#usecases .prompt.is-wait { opacity: 0; transform: translateY(10px); }

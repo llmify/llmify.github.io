@@ -18,6 +18,9 @@
   body #usecases .hero.is-stack .mcard { background: none; border: 0; border-radius: 0; box-shadow: none; }
   body #usecases .hero.is-stack .mc { padding: 0 0 8px; }
   body #usecases .hero.is-stack .mc__prompt { max-width: 86%; }
+  /* the request arrives as if just sent: it rises a little and fades in */
+  body #usecases .hero.is-stack .mc .mc__prompt { transform: translateY(14px); transition: opacity .4s ease, transform .5s cubic-bezier(.2,.8,.2,1); }
+  body #usecases .hero.is-stack .mc.p-on .mc__prompt { transform: none; }
   /* the steps close together, the answer right under them, as in the app */
   body #usecases .hero.is-stack .mc__list { margin-top: 18px; gap: 10px; --rg: 10px; }
   body #usecases .hero.is-stack .mc__ans { padding-top: 14px; }

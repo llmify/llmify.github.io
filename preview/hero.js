@@ -979,11 +979,14 @@
       L.classList.add('p-on', 's-on', 'show-result');
       ev.push({ at: 5000, fn: advance });
     } else {
-      /* first the request, then the steps, then the answer streams in */
-      ev.push({ at: 150, fn: function () { L.classList.add('p-on'); } });
-      ev.push({ at: 750, fn: function () { L.classList.add('s-on'); } });
+      /* first the request arrives as if just sent (whole, rising a little), a short pause to
+         read it, then the steps, then the answer streams in. Typing it into the bubble looked
+         odd on phones: in a chat a message appears whole when it is sent. */
+      ev.push({ at: 250, fn: function () { L.classList.add('p-on'); } });
+      var sh = 900;
+      ev.push({ at: 750 + sh, fn: function () { L.classList.add('s-on'); } });
       /* m3: the text lines need a little longer to read than the icons */
-      var gap = v3 ? 900 : CARD_GAP, chk = v3 ? 700 : CARD_CHECK, at = v3 ? 850 : 1000;
+      var gap = v3 ? 900 : CARD_GAP, chk = v3 ? 700 : CARD_CHECK, at = (v3 ? 850 : 1000) + sh;
       steps.forEach(function (st, i) {
         var a = at;
         ev.push({ at: a, fn: function () { if (i && links[i - 1]) links[i - 1].classList.add('on'); st.classList.add('on'); } });
@@ -1027,7 +1030,8 @@
       L.classList.add('show-result', 'show-ask');
       ev.push({ at: 8000, fn: advance });
     } else {
-      var at = FIRST;
+      var typedEnd = typeInComposer(L.querySelector('.prompt'), ev, 380);
+      var at = typedEnd + FIRST - 300;
       steps.forEach(function (s) {
         var a = at;
         ev.push({ at: a, fn: function () { s.classList.add('on', 'running'); } });
@@ -1048,6 +1052,28 @@
       ev.push({ at: t + HOLD, fn: advance });
     }
     clockRun(ev);
+  }
+
+  /* desktop: the request is typed into the window's input field, the send arrow lights up,
+     the field empties and the request appears as a bubble; then the steps start. One
+     character every 30 ms whatever the length; a long request wraps and the field grows
+     upwards into the still empty chat, as in the app (hero.css). Returns when sent. */
+  var comp = screen.querySelector('.composer'), compTyped = null;
+  function typeInComposer(pr, ev, start) {
+    if (!comp || !pr) return start;
+    if (!compTyped) { compTyped = document.createElement('span'); compTyped.className = 'composer__typed'; comp.insertBefore(compTyped, comp.querySelector('.composer__ph')); }
+    var full = pr.textContent, per = 1, dt = 30, k = 0, t = start;
+    comp.classList.remove('is-typing', 'is-send'); compTyped.textContent = '';
+    pr.classList.add('is-wait');
+    ev.push({ at: start - 1, fn: function () { comp.classList.add('is-typing'); compTyped.textContent = ''; } });
+    while (k < full.length) {
+      k = Math.min(full.length, k + per);
+      ev.push({ at: t, fn: (function (n) { return function () { compTyped.textContent = full.slice(0, n); }; })(k) });
+      t += dt;
+    }
+    ev.push({ at: t + 250, fn: function () { comp.classList.add('is-send'); } });
+    ev.push({ at: t + 420, fn: function () { comp.classList.remove('is-typing', 'is-send'); compTyped.textContent = ''; pr.classList.remove('is-wait'); } });
+    return t + 420;
   }
 
   /* wraps each word of the answer in a span, keeping the bold figures intact */
