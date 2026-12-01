@@ -10,11 +10,11 @@
 <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16.png">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="preload" href="fonts/Manrope-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="page.css?v=20261201u">
-<link rel="stylesheet" href="hero.css?v=20261201u">
-<link rel="stylesheet" href="hero-m4.css?v=20261201u">
-<link rel="stylesheet" href="hollow.css?v=20261201u">
-<link rel="stylesheet" href="v6.css?v=20261201u">
+<link rel="stylesheet" href="page.css?v=20261201x">
+<link rel="stylesheet" href="hero.css?v=20261201x">
+<link rel="stylesheet" href="hero-m4.css?v=20261201x">
+<link rel="stylesheet" href="hollow.css?v=20261201x">
+<link rel="stylesheet" href="v6.css?v=20261201x">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -107,7 +107,16 @@
       <a href="#faq">Fragen</a>
     </nav>
     <a href="https://kontexus.ch" class="nav__login">Anmelden</a>
-    <div class="langsw" aria-label="Sprache"><a href="./" class="is-active" aria-current="true">DE</a><a href="../fr/" lang="fr">FR</a><a href="../it/" lang="it">IT</a><a href="../en/" lang="en">EN</a></div>
+    <!-- the language as a small menu: only the current one shows -->
+    <details class="langdd">
+      <summary aria-label="Sprache: Deutsch">DE<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <div class="langdd__menu" role="menu">
+        <a href="./" class="is-active" aria-current="true" role="menuitem" lang="de">Deutsch</a>
+        <a href="fr/" role="menuitem" lang="fr">Français</a>
+        <a href="it/" role="menuitem" lang="it">Italiano</a>
+        <a href="en/" role="menuitem" lang="en">English</a>
+      </div>
+    </details>
   </div>
 </header>
 
@@ -377,7 +386,7 @@
         <a href="#impressum" data-legal="impressum">Impressum</a>
         <a href="#datenschutz" data-legal="datenschutz">Datenschutz</a>
       </span>
-      <span class="langsw"><a href="./" class="is-active" aria-current="true">DE</a><a href="../fr/" lang="fr">FR</a><a href="../it/" lang="it">IT</a><a href="../en/" lang="en">EN</a></span>
+      <span class="langsw"><a href="./" class="is-active" aria-current="true">DE</a><a href="fr/" lang="fr">FR</a><a href="it/" lang="it">IT</a><a href="en/" lang="en">EN</a></span>
     </div>
   </div>
 </footer>
@@ -451,9 +460,9 @@
     </div>
   </dialog>
 
-<script src="hero.js?v=20261201u"></script>
-<script src="stackbg.js?v=20261201u"></script>
-<script src="page.js?v=20261201u"></script>
-<script src="v6.js?v=20261201u"></script>
+<script src="hero.js?v=20261201x"></script>
+<script src="stackbg.js?v=20261201x"></script>
+<script src="page.js?v=20261201x"></script>
+<script src="v6.js?v=20261201x"></script>
 </body>
 </html>

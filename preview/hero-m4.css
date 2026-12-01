@@ -5,8 +5,8 @@
    stacked width; the desktop wall is the other. All rules are scoped to .is-stack, so they
    never touch the wall. Loaded after hero.css by page-v6.html (the preview) and page-m4.html. */
 
-/* every stacked width (not landscape phones, which have their own band) */
-@media (min-height: 501px) {
+/* every stacked width, flat windows included */
+@media all {
   /* no buttons: «Preise» is in the bar right above, and the section below follows directly */
   body #usecases .hero.is-stack .ctas { display: none; }
   /* no subtitle either: the example right below shows what it says, and the title leads
@@ -29,7 +29,7 @@
 }
 
 /* phones: text and chat share one width; title and logo sized to the screen */
-@media (max-width: 760px) and (min-height: 501px) {
+@media (max-width: 760px) {
   /* on first load the hero fills the screen below the bar, its content in the middle */
   body #usecases .hero.is-stack { min-height: calc(100vh - var(--nav-h)); min-height: calc(100svh - var(--nav-h)); display: flex; }
   body #usecases .hero.is-stack .hero__inner { flex: 1; justify-content: center; }
@@ -43,13 +43,13 @@
   body #usecases .hero.is-stack .tagline { font-size: clamp(2rem, 9.6vw, 2.6rem); line-height: 1.04; margin: 0 0 14px; }
   body #usecases .hero.is-stack .sub { max-width: none; font-size: 1.0625rem; line-height: 1.5; }
 }
-@media (max-width: 760px) and (min-height: 501px) and (max-height: 700px) {
+@media (max-width: 760px) and (max-height: 700px) {
   body #usecases .hero.is-stack .logo { width: 190px; margin-bottom: 14px; }
   body #usecases .hero.is-stack .screen { margin-top: 22px; }
 }
 
 /* tablets and laptops in the stacked layout: the same design, a little more air */
-@media (min-width: 761px) and (min-height: 501px) {
+@media (min-width: 761px) {
   body #usecases .hero.is-stack .screen { margin-top: 48px; }
   body #usecases .hero.is-stack .mc__prompt { max-width: 78%; }
 }

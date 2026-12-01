@@ -6,6 +6,19 @@
 (function () {
   'use strict';
 
+  /* ---------------- Language ----------------
+     The texts below are German. A translated page sets window.HERO_I18N, a table from each
+     German text to its translation (written by i18n_v7.py); tr() looks a text up, and before
+     the hero starts every table below is translated in place. */
+  var I18N = window.HERO_I18N || null;
+  function tr(s) { return I18N && typeof s === 'string' && Object.prototype.hasOwnProperty.call(I18N, s) ? I18N[s] : s; }
+  function trDeep(o) {
+    if (typeof o === 'string') return tr(o);
+    if (Array.isArray(o)) { for (var i = 0; i < o.length; i++) o[i] = trDeep(o[i]); return o; }
+    if (o && typeof o === 'object') { Object.keys(o).forEach(function (k) { if (k !== 'id' && k !== 'connectors') o[k] = trDeep(o[k]); }); return o; }
+    return o;
+  }
+
   /* ---------------- Content ---------------- */
   var CASES = [
     { id:'treuhand-kreditoren', title:'Treuhand', featured:true,
@@ -202,7 +215,8 @@
   var hero = $('hero'), wall = $('wall'), grid = $('grid'), copy = $('copy'), screen = $('screen');
   var mcard = $('mcard');
   var body = $('stagebody'), picker = $('picker'), tip = $('tip');
-  function src(icon) { return 'icons-hd/' + icon + (SVG.indexOf(icon) >= 0 ? '.svg' : '.png'); }
+  /* a translated page lives one folder down (preview/fr/ …): window.HERO_BASE is then '../' */
+  function src(icon) { return (window.HERO_BASE || '') + 'icons-hd/' + icon + (SVG.indexOf(icon) >= 0 ? '.svg' : '.png'); }
   function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function bold(s) { return esc(s).replace(/CHF [\d'.]+(?: Mio\.)?/g, function (m) { return '<b>' + m.replace(/\.$/, '') + '</b>' + (/\.$/.test(m) && !/Mio\.$/.test(m) ? '.' : ''); }); }
   function casesFor(icon) { return CASES.filter(function (c) { return c.connectors.indexOf(icon) >= 0; }); }
@@ -300,7 +314,7 @@
       b.innerHTML = '<span class="h-tile__face">' + PLUS_SVG + '</span>';
     } else {
       if (SQUARE.indexOf(icon) >= 0) b.classList.add('h-tile--sq');
-      b.setAttribute('aria-label', TIPS[icon][0] + (casesFor(icon).length ? ': Beispiel zeigen' : ''));
+      b.setAttribute('aria-label', TIPS[icon][0] + (casesFor(icon).length ? tr(': Beispiel zeigen') : ''));
       b.innerHTML = '<span class="h-tile__face"><img src="' + src(icon) + '" alt="" draggable="false"><span class="h-gloss"></span></span>';
     }
   }
@@ -315,7 +329,9 @@
     return b;
   }
 
-  var LAND = '(max-height: 500px) and (orientation: landscape)';
+  /* the landscape band (one row of tiles under text and card) is switched off: flat windows
+     get the same stacked design as phones and tablets, so there are only two designs */
+  var LAND = 'not all';
   /* the other connectors: only as a quiet wall behind the card on phones */
   var OTHER_ICONS = ORDER.filter(function (k) { return MOBILE_ICONS.indexOf(k) < 0; });
 
@@ -838,10 +854,10 @@
       card = '<div class="h-ask"><div class="h-ask__head"><img class="h-ask__ic' + (SQUARE.indexOf(ic) < 0 ? ' gl' : '') + '" src="' + src(ic) + '" alt="">' +
         '<div><div class="h-ask__q">' + esc(ask[0]) + '</div><div class="h-ask__h">' + esc(ask[1]) + '</div></div></div>' +
         /* a checklist, as the app draws one on the card (MeisterTask): a line and an empty box per point */
-        (ask[2] ? '<div class="h-ask__cl"><div class="h-ask__lb">Checkliste</div><ul>' + ask[2].map(function (t) { return '<li><i></i>' + esc(t) + '</li>'; }).join('') + '</ul></div>' : '') +
-        '<div class="h-ask__foot"><span class="h-pb h-pb--ghost">Ablehnen</span><span class="sp"></span><span class="h-pb h-pb--dark">Zulassen</span></div></div>';
+        (ask[2] ? '<div class="h-ask__cl"><div class="h-ask__lb">' + esc(tr('Checkliste')) + '</div><ul>' + ask[2].map(function (t) { return '<li><i></i>' + esc(t) + '</li>'; }).join('') + '</ul></div>' : '') +
+        '<div class="h-ask__foot"><span class="h-pb h-pb--ghost">' + esc(tr('Ablehnen')) + '</span><span class="sp"></span><span class="h-pb h-pb--dark">' + esc(tr('Zulassen')) + '</span></div></div>';
     }
-    return '<div class="layer__top">Beispiel</div>' +
+    return '<div class="layer__top">' + esc(tr('Beispiel')) + '</div>' +
       '<div class="prompt">' + esc(c.prompt) + '</div>' +
       '<ol class="steps">' + steps + '</ol><p class="result">' + bold(c.result) + '</p>' + card;
   }
@@ -1143,7 +1159,7 @@
     var icon = b.dataset.icon, t = icon === 'swiss' ? SWISS : icon === 'plus' ? PLUS : TIPS[icon];
     $('tipTitle').innerHTML = (icon === 'swiss' ? FLAG : icon === 'plus' ? PLUS_SVG : '<img src="' + src(icon) + '" alt="">') + '<span>' + esc(t[0]) + '</span>';
     $('tipText').textContent = t[1];
-    $('tipHint').textContent = icon === 'plus' ? PLUS[2] : icon !== 'swiss' && casesFor(icon).length ? 'Ein Klick auf die Kachel zeigt ein Beispiel.' : '';
+    $('tipHint').textContent = icon === 'plus' ? PLUS[2] : icon !== 'swiss' && casesFor(icon).length ? tr('Ein Klick auf die Kachel zeigt ein Beispiel.') : '';
     var r = b.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight, vw = document.documentElement.clientWidth, vh = window.innerHeight;
     var x = Math.min(Math.max(12, r.left + r.width / 2 - tw / 2), vw - tw - 12);
     var y = r.top - th - 12;
@@ -1238,6 +1254,15 @@
   }
   window.addEventListener('resize', onResize);
 
+  /* for the translation tool: ?i18ndump lists every German text of the tables */
+  if (/[?&]i18ndump\b/.test(location.search)) {
+    var dump = [], add = function (o) { if (typeof o === 'string') { if (/[a-zäöü]/i.test(o) && dump.indexOf(o) < 0) dump.push(o); } else if (Array.isArray(o)) o.forEach(add); else if (o && typeof o === 'object') Object.keys(o).forEach(function (k) { if (k !== 'id' && k !== 'connectors') add(o[k]); }); };
+    [CASES, TIPS, PLUS, SWISS, ASK, TASK, TASK3, ANSWER, ANSWER3].forEach(add);
+    [': Beispiel zeigen', 'Checkliste', 'Ablehnen', 'Zulassen', 'Beispiel', 'Ein Klick auf die Kachel zeigt ein Beispiel.'].forEach(add);
+    window.__heroText = dump;
+  }
+  /* translated page: every text table in the reader's language before the hero starts */
+  if (I18N) [CASES, TIPS, PLUS, SWISS, ASK, TASK, TASK3, ANSWER, ANSWER3].forEach(trDeep);
   applyFade();
   remember();
   sizeBody();

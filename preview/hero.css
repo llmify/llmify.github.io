@@ -505,7 +505,7 @@
    are unchanged: every rule here is behind .is-stack or the portrait condition.
    The block below runs up to the STACKED limits, so the simple mode (end of file) uses it too.
    ====================================================================== */
-@media (max-width: 760px) and (min-height: 501px) {
+@media (max-width: 760px) {
   .nav__inner { gap: 12px; }
   .nav__links { margin-inline: auto 0; gap: 0; }
   .nav__links a:not([href="#preise"]) { display: none; }
@@ -598,7 +598,7 @@
 #usecases .hero:not(.is-stack) .origin { display: none; }
 /* phones upright: the company logo in the bar is small, the product logo in the hero
    is the large one, so the two read as maker and product */
-@media (max-width: 760px) and (min-height: 501px) {
+@media (max-width: 760px) {
   .nav__logo img { height: 18px; }
 }
 
@@ -642,13 +642,13 @@
 #usecases .hero.is-stack .sub__ch { display: none; }
 
 /* phones upright: logo, title, subtitle and buttons centred */
-@media (max-width: 760px) and (min-height: 501px) {
+@media (max-width: 760px) {
   body #usecases .hero.is-stack .copy { text-align: center; }
   body #usecases .hero.is-stack .logo { width: 240px; margin-left: auto !important; margin-right: auto !important; }
   body #usecases .hero.is-stack .sub { margin-left: auto; margin-right: auto; text-wrap: balance; }
   body #usecases .hero.is-stack .ctas { justify-content: center; }
 }
-@media (max-width: 760px) and (min-height: 501px) and (max-height: 700px) {
+@media (max-width: 760px) and (max-height: 700px) {
   body #usecases .hero.is-stack .logo { width: 200px; }
 }
 

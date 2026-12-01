@@ -73,7 +73,7 @@
       var icon = ICONS[k++], el = document.createElement('span');
       el.className = 'sbg__t' + (SQUARE[icon] ? ' sbg__t--sq' : '');
       el.style.left = f.x + 'px'; el.style.top = f.y + 'px'; el.style.width = el.style.height = t + 'px';
-      el.innerHTML = '<img src="icons-hd/' + icon + (PNG[icon] ? '.png' : '.svg') + '" alt="">';
+      el.innerHTML = '<img src="' + (window.HERO_BASE || '') + 'icons-hd/' + icon + (PNG[icon] ? '.png' : '.svg') + '" alt="">';
       layer.appendChild(el); tiles[icon] = el;
     });
     light();
