@@ -28,11 +28,13 @@
 /* the shaft: the line the X travels down */
 .spin__shaft { display: none; }
 .spin.is-on .spin__shaft { display: block; position: absolute; left: 50%; width: 2px; margin-left: -1px; z-index: -1; pointer-events: none;
-  background: #c3d6fb; border-radius: 2px;
+  /* light at the top, stronger towards the X */
+  background: linear-gradient(180deg, #dbe6fd, #c3d6fb 45%, #8fb2f7); border-radius: 2px;
   -webkit-mask-image: linear-gradient(180deg, transparent, #000 60px); mask-image: linear-gradient(180deg, transparent, #000 60px); }
 /* the X at work, as in the app: arms flare, core pulses */
-.spin__wheel.is-busy .kxa { animation: kxFlare .85s cubic-bezier(.65,0,.35,1) infinite; }
-.spin__wheel.is-busy .kxc { transform-box: fill-box; transform-origin: center; animation: kxCore .85s cubic-bezier(.65,0,.35,1) infinite; }
+/* slower than the app's .85 s: on the page it reads as a calm pulse, not a blink */
+.spin__wheel.is-busy .kxa { animation: kxFlare 1.6s cubic-bezier(.65,0,.35,1) infinite; }
+.spin__wheel.is-busy .kxc { transform-box: fill-box; transform-origin: center; animation: kxCore 1.6s cubic-bezier(.65,0,.35,1) infinite; }
 /* the steps left on the line: only a gap in the line, no mark (a small logo looked like a fault) */
 .spin.is-on .spin__node { display: none !important; }
 .spin__node { position: absolute; z-index: 2; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 7px; background: #fff; border: 1px solid #e3e5e8;
@@ -189,18 +191,34 @@
 .spin__wheel { transition: opacity .3s ease; }
 .spin__wheel.is-gone { opacity: 0; pointer-events: none; }
 
-/* phones: the X is fixed at the middle of the window and starts lower, in the bottom left
-   corner. As the section comes in it rises once to the middle and stays there; scrolling
-   back up takes it back down. The browser moves it from the scroll position (scroll-driven
-   animation on the section's view timeline), so it keeps pace with the scrolling; without
-   that support v6.js moves it. */
-@keyframes v6rise { from { transform: translateY(calc(50svh - var(--nav-h) / 2 - 40px)); } to { transform: none; } }
+/* phones: no blur behind the bar (it costs a lot while scrolling on Android), an almost
+   opaque background instead */
 @media (max-width: 760px) {
-  .spin.is-on { view-timeline-name: --spin; }
-  .spin.is-on .spin__wheel { position: fixed; left: var(--gutter, 16px); top: calc(50svh + var(--nav-h) / 2 - 18px); width: 36px; }
+  .nav { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: rgba(251,251,250,.97) !important; }
 }
-@supports (animation-timeline: view()) {
-  @media (max-width: 760px) {
-    .spin.is-on .spin__wheel { animation: v6rise linear both; animation-timeline: --spin; animation-range: entry 0% entry 60svh; }
-  }
+
+/* the X on its own layer: when it turns, the graphics chip rotates the finished image
+   instead of the browser painting the SVG again every frame (costly on phone screens) */
+.spin.is-on .spin__x { will-change: transform; transform: translateZ(0); }
+/* phones: no flaring arms or pulsing core while a block is built (they repaint the SVG on
+   every frame); the X only turns */
+@media (max-width: 760px) {
+  .spin__wheel.is-busy .kxa, .spin__wheel.is-busy .kxc { animation: none; }
+}
+
+/* phones: the large pieces (windows, the request, the steps, the approval card) fade in
+   from a little below instead of flying out of the X: across the width of a phone their
+   flight and spring made the screen seem to jump. The small ones (app tiles, map dots)
+   still come out of the X. Nothing overshoots on phones. */
+@media (max-width: 760px) {
+  .spin.is-on .pop { transition: transform .5s cubic-bezier(.2,.8,.2,1), opacity .25s ease; }
+  .spin.is-on .perm.pop, .spin.is-on .ask.pop, .spin.is-on .chatx__b.pop, .spin.is-on .chatx__st.pop { transform: translateY(14px); transition: transform .45s cubic-bezier(.2,.8,.2,1), opacity .35s ease; }
+  .spin.is-on .perm.pop.is-on, .spin.is-on .ask.pop.is-on, .spin.is-on .chatx__b.pop.is-on, .spin.is-on .chatx__st.pop.is-on { transform: none; }
+  .spin.is-on #freigabe .ask.pop:not(.is-on) { transform: translateY(14px); }
+}
+
+/* phones: the map's dots fade in at their place instead of flying out of the X (some 300
+   dots in flight at once made the turning X stutter) */
+@media (max-width: 760px) {
+  .spin.is-on .chdot.pop { transform: none; transition: opacity .4s ease; }
 }
