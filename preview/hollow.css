@@ -29,9 +29,3 @@
 #usecases .h-tile[data-icon="xlsx"] { --hinv: 1; --hb: 1.57; }
 #usecases .h-tile[data-icon="zapier"] { --hinv: 1; --hb: 1.75; }
 #usecases .h-tile[data-icon="zefix"] { --hinv: 1; --hb: 1.58; }
-/* glyph logos in a light colour (the Salesforce cloud, the OneDrive cloud) all but vanish in
-   grey: darkened a little while faded, so they keep about the contrast of the others */
-#usecases .wall.is-running .h-tile[data-icon="salesforce"]:not(.is-case) .h-tile__face img,
-#usecases .wall.is-running .h-tile[data-icon="microsoft_files"]:not(.is-case) .h-tile__face img { filter: brightness(.62) contrast(1.3); transition: filter .6s ease; }
-#usecases .wall.is-running .h-tile[data-icon="salesforce"]:not(.is-case):hover .h-tile__face img,
-#usecases .wall.is-running .h-tile[data-icon="microsoft_files"]:not(.is-case):hover .h-tile__face img { filter: brightness(1) contrast(1); }

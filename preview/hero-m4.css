@@ -30,6 +30,11 @@
   /* on first load the hero fills the screen below the bar, its content in the middle */
   body #usecases .hero.is-stack { min-height: calc(100vh - var(--nav-h)); min-height: calc(100svh - var(--nav-h)); display: flex; }
   body #usecases .hero.is-stack .hero__inner { flex: 1; justify-content: center; }
+  /* «Betrieben in der Schweiz» at the bottom edge of the first screen, not right under the
+     example: the example keeps room for the longest answer, and that room read as a gap
+     above the line */
+  body #usecases .hero.is-stack .hero__inner { position: relative; padding-bottom: 72px; }
+  body #usecases .hero.is-stack .origin { position: absolute; left: 0; right: 0; bottom: 28px; margin: 0; }
   body #usecases .hero.is-stack .hero__inner { padding: 24px 20px 36px; }
   body #usecases .hero.is-stack .logo { width: 220px; margin-bottom: 22px; }
   body #usecases .hero.is-stack .tagline { font-size: clamp(2rem, 9.6vw, 2.6rem); line-height: 1.04; margin: 0 0 14px; }
