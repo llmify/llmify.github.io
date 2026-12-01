@@ -1,0 +1,37 @@
+/* The faded tiles all look alike (page-v6.html, the preview; page-v7-hollow.html was the test). Logos with their own coloured
+   plate (bexio, Word, Excel …) are drawn like the logos on a white plate while they are
+   faded: a white tile with a grey symbol. Their image is inverted (dark plate light, light
+   symbol dark) and brightened per logo so its plate lands on the white of the other tiles
+   (--hb = 0.99 / (1 - plate grey); logos with a light plate, Mailchimp and Webling, are not
+   inverted, only brightened). Lit, hovered or focused: their own colours again. */
+#usecases .wall.is-running .h-tile--sq:not(.is-case):not(.h-tile--flag):not(.h-tile--plus) .h-tile__face {
+  opacity: var(--fade-o, .15); filter: grayscale(1); background: #fff; border: 1px solid rgba(20,24,34,.09); }
+#usecases .h-tile--sq .h-tile__face img { transition: filter .6s ease; }
+#usecases .wall.is-running .h-tile--sq:not(.is-case):not(.h-tile--flag):not(.h-tile--plus) .h-tile__face img {
+  filter: grayscale(1) invert(var(--hinv, 1)) brightness(var(--hb, 1)); }
+#usecases .wall.is-running .h-tile--sq:not(.is-case):not(.h-tile--flag):not(.h-tile--plus):hover .h-tile__face,
+#usecases .wall.is-running .h-tile--sq:not(.is-case):not(.h-tile--flag):not(.h-tile--plus):focus-visible .h-tile__face {
+  opacity: 1; filter: none; background: transparent; border-color: transparent; }
+#usecases .wall.is-running .h-tile--sq:not(.is-case):not(.h-tile--flag):not(.h-tile--plus):hover .h-tile__face img,
+#usecases .wall.is-running .h-tile--sq:not(.is-case):not(.h-tile--flag):not(.h-tile--plus):focus-visible .h-tile__face img { filter: grayscale(0) invert(0) brightness(1); }
+#usecases .h-tile[data-icon="bexio"] { --hinv: 1; --hb: 1.28; }
+#usecases .h-tile[data-icon="cad"] { --hinv: 1; --hb: 1.64; }
+#usecases .h-tile[data-icon="charts"] { --hinv: 1; --hb: 1.34; }
+#usecases .h-tile[data-icon="docx"] { --hinv: 1; --hb: 1.78; }
+#usecases .h-tile[data-icon="fedlex"] { --hinv: 1; --hb: 1.34; }
+#usecases .h-tile[data-icon="hubspot"] { --hinv: 1; --hb: 1.69; }
+#usecases .h-tile[data-icon="mailchimp"] { --hinv: 0; --hb: 1.17; }
+#usecases .h-tile[data-icon="mwst"] { --hinv: 1; --hb: 1.65; }
+#usecases .h-tile[data-icon="pdf"] { --hinv: 1; --hb: 1.82; }
+#usecases .h-tile[data-icon="pptx"] { --hinv: 1; --hb: 1.61; }
+#usecases .h-tile[data-icon="webling"] { --hinv: 0; --hb: 1.36; }
+#usecases .h-tile[data-icon="websearch"] { --hinv: 1; --hb: 1.09; }
+#usecases .h-tile[data-icon="xlsx"] { --hinv: 1; --hb: 1.57; }
+#usecases .h-tile[data-icon="zapier"] { --hinv: 1; --hb: 1.75; }
+#usecases .h-tile[data-icon="zefix"] { --hinv: 1; --hb: 1.58; }
+/* glyph logos in a light colour (the Salesforce cloud, the OneDrive cloud) all but vanish in
+   grey: darkened a little while faded, so they keep about the contrast of the others */
+#usecases .wall.is-running .h-tile[data-icon="salesforce"]:not(.is-case) .h-tile__face img,
+#usecases .wall.is-running .h-tile[data-icon="microsoft_files"]:not(.is-case) .h-tile__face img { filter: brightness(.62) contrast(1.3); transition: filter .6s ease; }
+#usecases .wall.is-running .h-tile[data-icon="salesforce"]:not(.is-case):hover .h-tile__face img,
+#usecases .wall.is-running .h-tile[data-icon="microsoft_files"]:not(.is-case):hover .h-tile__face img { filter: brightness(1) contrast(1); }
