@@ -281,3 +281,30 @@
   window.addEventListener('resize', function () { var k = window.innerWidth + 'x' + vhNow(); if (k !== placedFor) { placedFor = k; placeBlocks(); } kick(); });
   kick();
 })();
+
+/* the bar shows where one is: the link of the section that crosses the line at 40 % of the
+   window height is marked (.is-current). The FAQ and the footer have no link, so there none is. */
+(function () {
+  'use strict';
+  var links = [].slice.call(document.querySelectorAll('.nav__links a[href^="#"]'));
+  if (!links.length) return;
+  var ids = ['usecases', 'produkt', 'preise', 'faq'];
+  var secs = ids.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+  var cur = null, raf = 0;
+  function update() {
+    raf = 0;
+    var line = window.innerHeight * 0.4, id = null;
+    secs.forEach(function (s) { var r = s.getBoundingClientRect(); if (r.top <= line && r.bottom > line) id = s.id; });
+    if (id === cur) return;
+    cur = id;
+    links.forEach(function (a) {
+      var on = a.getAttribute('href') === '#' + id;
+      a.classList.toggle('is-current', on);
+      if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+    });
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(update); }
+  window.addEventListener('scroll', kick, { passive: true });
+  window.addEventListener('resize', kick);
+  update();
+})();

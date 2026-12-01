@@ -222,3 +222,23 @@
 @media (max-width: 760px) {
   .spin.is-on .chdot.pop { transform: none; transition: opacity .4s ease; }
 }
+
+/* «Anmelden» (to the app, for existing customers): in the bar before the language switch;
+   on phones, where the bar only has room for «Preise», in the footer's bottom line */
+/* like the other links in the bar: same type, grey, darker on hover, no background */
+.nav__login { font-size: .9375rem; font-weight: 500; color: var(--muted, #5b6270); padding: 0 4px; transition: color .15s ease; }
+.nav__login:hover { color: var(--text, #1c1e24); }
+.footer__login { display: none; }
+@media (max-width: 760px) {
+  .nav__login { display: none; }
+  .footer__login { display: inline; }
+}
+
+/* the bar: the link of the section in view in blue, no background; the active language
+   the same way, so the two read alike */
+.nav__links a { transition: color .2s ease, border-color .2s ease; }
+.nav__links a.is-current { color: var(--accent, #3674d9); }
+.langsw a.is-active { color: var(--accent, #3674d9); background: none; }
+@media (max-width: 760px) {
+  .nav__links a[href="#preise"].is-current { color: var(--accent, #3674d9); border-color: rgba(54,116,217,.45); }
+}
