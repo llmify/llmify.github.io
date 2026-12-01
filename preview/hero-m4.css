@@ -71,7 +71,7 @@
 /* phones: the mask is drawn by stackbg.js from the real positions (grid everywhere except
    behind the logo, the example and the Swiss line) */
 @media (max-width: 760px) {
-  #usecases .hero.is-stack:not(.is-land) .sbg { opacity: 1; -webkit-mask-composite: source-over; mask-composite: add; }
+  #usecases .hero.is-stack:not(.is-land) .sbg { opacity: .6; -webkit-mask-composite: source-over; mask-composite: add; }
 }
 body #usecases .hero.is-stack:not(.is-land) .hero__inner { position: relative; z-index: 1; }
 .sbg__t { position: absolute; border-radius: 22%; background: #fff; border: 1px solid rgba(20,24,34,.08); display: grid; place-items: center; overflow: hidden;
@@ -93,7 +93,9 @@ body #usecases .hero.is-stack .sub-short { display: block; order: 0; margin: 12p
    with the same grid as the tiles, stackbg.js sets its size and place), the gaps stay
    plain. The gradient moves inside the masked element (background-position), so the tile
    shapes stay put. Shares the layer's mask; none with reduced motion. */
-#usecases .sbg__wave { position: absolute; inset: 0; pointer-events: none;
+/* (switched off: only the discreet grid stays) */
+#usecases .sbg__wave { display: none; }
+#usecases .sbg__wave-off { position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(105deg, transparent 38%, rgba(107,159,255,.28) 46%, rgba(54,116,217,.36) 50%, rgba(107,159,255,.28) 54%, transparent 62%);
   background-size: 300% 100%; background-position: 100% 0; background-repeat: no-repeat;
   -webkit-mask-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><rect x='0.5' y='0.5' width='79' height='79' rx='17.6' fill='%23000'/></svg>");
