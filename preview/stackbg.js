@@ -92,7 +92,9 @@
   function later() { clearTimeout(tb); tb = setTimeout(build, 120); }
   new MutationObserver(function () { light(); }).observe(mcard, { childList: true });
   /* the hero lays itself out after load and after each resize: rebuild once it has settled */
-  window.addEventListener('resize', later);
+  /* only when the width changes: on phones the address bar changes the height while scrolling */
+  var lastW = window.innerWidth;
+  window.addEventListener('resize', function () { if (window.innerWidth !== lastW) { lastW = window.innerWidth; later(); } });
   window.addEventListener('load', later);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(later);
   new MutationObserver(later).observe(hero, { attributes: true, attributeFilter: ['class'] });

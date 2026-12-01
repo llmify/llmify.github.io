@@ -22,11 +22,14 @@
   body #usecases .hero.is-stack .mc__list { margin-top: 18px; gap: 10px; --rg: 10px; }
   body #usecases .hero.is-stack .mc__ans { padding-top: 14px; }
   body #usecases .hero.is-stack .mc__result { line-height: 1.5; }
-  body #usecases .hero.is-stack .origin { margin-top: 22px; }
+  body #usecases .hero.is-stack .origin { margin-top: 40px; }
 }
 
 /* phones: text and chat share one width; title and logo sized to the screen */
 @media (max-width: 760px) and (min-height: 501px) {
+  /* on first load the hero fills the screen below the bar, its content in the middle */
+  body #usecases .hero.is-stack { min-height: calc(100vh - var(--nav-h)); min-height: calc(100svh - var(--nav-h)); display: flex; }
+  body #usecases .hero.is-stack .hero__inner { flex: 1; justify-content: center; }
   body #usecases .hero.is-stack .hero__inner { padding: 24px 20px 36px; }
   body #usecases .hero.is-stack .logo { width: 220px; margin-bottom: 22px; }
   body #usecases .hero.is-stack .tagline { font-size: clamp(2rem, 9.6vw, 2.6rem); line-height: 1.04; margin: 0 0 14px; }

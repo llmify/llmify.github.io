@@ -18,6 +18,15 @@
   var N = panels.length;
 
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  var SCROLL_ANIM = window.CSS && CSS.supports && CSS.supports('animation-timeline: view()');
+  /* a steady window height: on phones the browser's address bar comes and goes while
+     scrolling and changes the height by up to ~120 px; following that made the X and the
+     blocks jump. The height is only taken anew when the width changes or it changes a lot. */
+  var VH = window.innerHeight, VW = window.innerWidth;
+  function vhNow() {
+    if (window.innerWidth !== VW || Math.abs(window.innerHeight - VH) > 160) { VW = window.innerWidth; VH = window.innerHeight; }
+    return VH;
+  }
   function q1(el, s) { return el.querySelector(s); }
 
   /* text pieces: the title of a card, and its paragraph cut into sentences */
@@ -126,29 +135,50 @@
   spin.insertBefore(tiles, spin.firstChild);
   function cssNum(el, name, fb) { var v = parseFloat(getComputedStyle(el).getPropertyValue(name)); return isNaN(v) ? fb : v; }
   var shown = steps.map(function () { return -1; });
+  /* measured once and again only when a block changes size (placeBlocks), not every frame:
+     on phones every layout read during scrolling costs */
+  var heights = units.map(function () { return 0; }), padTop = 0, lastMaskT = '', lastMaskS = '', lastT = 0;
   var raf = 0, rot = null;
-  function frame() {
+  function frame(now) {
     raf = 0;
+    /* phones: the X is fixed (v6.css). It starts in the bottom left corner and rises once to
+       the middle as the section comes in; the browser moves it from the scroll position
+       (scroll-driven animation), so it does not lag behind. Where that is not supported, the
+       script moves it. Once the section has passed, the X and its line go. */
+    var phoneX = window.innerWidth <= 760;
+    var sr0 = stageEl.getBoundingClientRect(), vh0 = vhNow();
+    if (phoneX && !SCROLL_ANIM) {
+      var navB = nav ? nav.getBoundingClientRect().bottom : 56;
+      var rise = clamp((vh0 - spin.getBoundingClientRect().top) / (vh0 * 0.6), 0, 1);
+      var off = (vh0 / 2 - navB / 2 - 40) * (1 - rise);
+      slot.style.transform = 'translateY(' + off.toFixed(1) + 'px)';
+    } else if (slot.style.transform) slot.style.transform = '';
+    slot.classList.toggle('is-gone', sr0.bottom < (phoneX ? (vh0 + (nav ? nav.getBoundingClientRect().bottom : 56)) / 2 + 40 : -1e9));
     var wr = slot.getBoundingClientRect(), wy = wr.top + wr.height / 2;
+    /* where the blocks are held: at the X's height, or on phones (X in the corner) in the
+       middle of the window */
+    var refY = phoneX ? (vhNow() + (nav ? nav.getBoundingClientRect().bottom : 56)) / 2 : wy;
     /* the X turns with every pixel of scroll, like a winch: while a block is held, it
        builds it; between the blocks, it takes the page down */
     /* each block is held for its floor: the first 55 % build it, the rest is a pause to
        read, during which the X makes exactly one more full turn before the page moves on */
     var extra = 0, pausePx = 0;
     floors.forEach(function (f, i) {
-      var hh = units[i].offsetHeight, fr = f.getBoundingClientRect(), L = Math.max(1, fr.height - hh);
-      var dp = clamp((wy - fr.top - hh / 2 - 0.55 * L) / (0.45 * L), 0, 1);
+      var hh = heights[i], fr = f.getBoundingClientRect(), L = Math.max(1, fr.height - hh);
+      var dp = clamp((refY - fr.top - hh / 2 - 0.55 * L) / (0.45 * L), 0, 1);
       extra += 360 * dp; pausePx += dp * 0.45 * L;
     });
     var target = (window.scrollY - pausePx) * 0.3 + extra;
     if (rot === null) rot = target;
-    rot += (target - rot) * 0.2;
+    /* smoothing by time, not by frame: a dropped frame on a phone does not make it jump */
+    var dt = lastT && now ? Math.min(100, now - lastT) : 16; lastT = now || 0;
+    rot += (target - rot) * (1 - Math.exp(-dt / 70));
     x.style.transform = 'rotate(' + rot.toFixed(2) + 'deg)';
 
 
     /* the shaft's dashes run with every pixel of scroll, also while a block is held: the
        X keeps working and the line keeps the motion (standing still took the life out of it) */
-    var vh = window.innerHeight, navH = nav ? nav.getBoundingClientRect().bottom : 60;
+    var vh = vhNow(), navH = nav ? nav.getBoundingClientRect().bottom : 60;
     var travel = window.scrollY;
     /* the line: only the path behind the X, from the start of the section down to it */
     var st = stageEl.getBoundingClientRect(), yA = Math.max(st.top, navH - 40);
@@ -160,19 +190,19 @@
     var busy = false;
 
     steps.forEach(function (list, i) {
-      var fr = floors[i].getBoundingClientRect(), h = units[i].offsetHeight;
+      var fr = floors[i].getBoundingClientRect(), h = heights[i];
       var held = Math.max(1, fr.height - h);
       /* it starts once it is in view (its top at 80 % of the window) and builds evenly from
          there until 55 % of its hold: the floor's top moves one pixel per pixel of scroll, so
          the pieces come out at an even pace */
-      var startTop = window.innerHeight * 0.8, holdTop = wy - h / 2;
+      var startTop = vh * 0.8, holdTop = refY - h / 2;
       var local = clamp((startTop - fr.top) / Math.max(1, (startTop - holdTop) + held * 0.55), 0, 1);
       if (local > 0 && local < 1) busy = true;
       /* its step on the line: where the X stands when the block lets go; shown once the X is past it */
       var ny = fr.bottom - h / 2 - st.top;
       nodes[i].style.top = ny.toFixed(1) + 'px';
       nodes[i].style.left = (wr.left + wr.width / 2 - st.left).toFixed(1) + 'px';
-      var nodeOn = wy >= fr.bottom - h / 2 - 1;
+      var nodeOn = refY >= fr.bottom - h / 2 - 1;
       nodes[i].classList.toggle('is-on', nodeOn);
       /* and short of each step mark: the line leaves a gap above and below it */
       if (nodeOn) gaps.push(st.top + ny - yA);
@@ -189,8 +219,11 @@
     });
     slot.classList.toggle('is-busy', busy);
     /* the tile layer: the content's own travel (scroll minus the held stretches) */
+    var phoneW = window.innerWidth <= 760;
+    tiles.style.display = phoneW ? 'none' : '';
+    if (!phoneW) {
     var heldPx = 0, rects = units.map(function (el) { return el.getBoundingClientRect(); });
-    floors.forEach(function (f, i) { var fr = f.getBoundingClientRect(), hh = units[i].offsetHeight; heldPx += clamp((wy - hh / 2) - fr.top, 0, Math.max(0, fr.height - hh)); });
+    floors.forEach(function (f, i) { var fr = f.getBoundingClientRect(), hh = heights[i]; heldPx += clamp((refY - hh / 2) - fr.top, 0, Math.max(0, fr.height - hh)); });
     var virt = window.scrollY - heldPx;
     var phone = window.innerWidth <= 760, P = phone ? 56 : cssNum(document.documentElement, '--wall-p', 80);
     var X0 = phone ? 0 : cssNum(document.documentElement, '--wall-x', 0);
@@ -207,23 +240,29 @@
       spots.push('radial-gradient(ellipse ' + Math.round(window.innerWidth * 0.36) + 'px ' + Math.round(hgt) + 'px at ' + Math.round(cx) + 'px ' + Math.round(y) + 'px, #000 0%, transparent 100%)');
     }
     var mk = spots.length ? spots.join(', ') : 'linear-gradient(transparent, transparent)';
-    tiles.style.webkitMaskImage = mk; tiles.style.maskImage = mk;
+    if (mk !== lastMaskT) { lastMaskT = mk; tiles.style.webkitMaskImage = mk; tiles.style.maskImage = mk; }
+    }
     /* the gaps as a mask on the line: faded in at the top, cut out around each step mark */
     var g = ['transparent 0', '#000 60px'];
     gaps.sort(function (a, b) { return a - b; }).forEach(function (c) {
-      var a = (c - 10).toFixed(1), b = (c + 10).toFixed(1);
+      var a = Math.round(c - 10), b = Math.round(c + 10);
       g.push('#000 ' + a + 'px', 'transparent ' + a + 'px', 'transparent ' + b + 'px', '#000 ' + b + 'px');
     });
     var m = 'linear-gradient(180deg, ' + g.join(', ') + ')';
-    shaft.style.webkitMaskImage = m; shaft.style.maskImage = m;
-    if (Math.abs(target - rot) > 0.05) raf = requestAnimationFrame(frame);
+    if (m !== lastMaskS) { lastMaskS = m; shaft.style.webkitMaskImage = m; shaft.style.maskImage = m; }
+    if (Math.abs(target - rot) > 0.05) raf = requestAnimationFrame(frame); else lastT = 0;
   }
   /* each block sticks with its middle at the X's height: top = middle of the window minus
      half its own height (no transform, so before it is held it stays in its place) */
   function placeBlocks() {
-    var navH = nav ? nav.getBoundingClientRect().height : 60, vh = window.innerHeight;
+    var navH = nav ? nav.getBoundingClientRect().height : 60, vh = vhNow();
+    padTop = parseFloat(getComputedStyle(stageEl).paddingTop) || 0;
     units.forEach(function (el, i) {
-      el.style.top = 'calc(50vh + ' + (navH / 2).toFixed(1) + 'px - ' + (el.offsetHeight / 2).toFixed(1) + 'px)';
+      heights[i] = el.offsetHeight;
+      el.style.top = Math.round(vh / 2 + navH / 2 - el.offsetHeight / 2) + 'px';
+      /* the X's place in the middle, in the same steady pixels (desktop and tablet; phones
+         set it in frame()) */
+      if (window.innerWidth > 760) slot.style.top = Math.round(vh / 2 + navH / 2 - slot.offsetWidth / 2) + 'px';
       /* the same hold for every block, whatever its height: the floor is the block plus the
          hold (a little shorter for the permissions, which the approval follows closely) */
       var hold = vh * (el.id === 'rechte' ? 0.85 : 1.1);
@@ -234,6 +273,8 @@
   if (window.ResizeObserver) { var ro = new ResizeObserver(function () { placeBlocks(); kick(); }); units.forEach(function (el) { ro.observe(el); }); }
   function kick() { if (!raf) raf = requestAnimationFrame(frame); }
   window.addEventListener('scroll', kick, { passive: true });
-  window.addEventListener('resize', function () { placeBlocks(); kick(); });
+  /* re-place only when the steady height or the width really changed */
+  var placedFor = '';
+  window.addEventListener('resize', function () { var k = window.innerWidth + 'x' + vhNow(); if (k !== placedFor) { placedFor = k; placeBlocks(); } kick(); });
   kick();
 })();

@@ -184,3 +184,23 @@
 .spin.is-on .spin__tiles { display: block; position: fixed; left: 0; right: 0; z-index: -1; pointer-events: none;
   background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><rect x='0.5' y='0.5' width='79' height='79' rx='17.6' fill='%23ffffff' fill-opacity='.5' stroke='%23141822' stroke-opacity='.07' vector-effect='non-scaling-stroke'/></svg>");
   background-repeat: repeat; }
+
+/* the X goes once the section has passed (v6.js sets .is-gone) */
+.spin__wheel { transition: opacity .3s ease; }
+.spin__wheel.is-gone { opacity: 0; pointer-events: none; }
+
+/* phones: the X is fixed at the middle of the window and starts lower, in the bottom left
+   corner. As the section comes in it rises once to the middle and stays there; scrolling
+   back up takes it back down. The browser moves it from the scroll position (scroll-driven
+   animation on the section's view timeline), so it keeps pace with the scrolling; without
+   that support v6.js moves it. */
+@keyframes v6rise { from { transform: translateY(calc(50svh - var(--nav-h) / 2 - 40px)); } to { transform: none; } }
+@media (max-width: 760px) {
+  .spin.is-on { view-timeline-name: --spin; }
+  .spin.is-on .spin__wheel { position: fixed; left: var(--gutter, 16px); top: calc(50svh + var(--nav-h) / 2 - 18px); width: 36px; }
+}
+@supports (animation-timeline: view()) {
+  @media (max-width: 760px) {
+    .spin.is-on .spin__wheel { animation: v6rise linear both; animation-timeline: --spin; animation-range: entry 0% entry 60svh; }
+  }
+}
