@@ -1,12 +1,11 @@
-/* The hero of page.html: the <style> of variant-c.html minus the prototype tools,
-   then changed by hand for this page (the «+» tile, the phone layout); the two files
-   have diverged. Every rule is scoped to #usecases, and the class names that page.css
+/* The hero of the home page (#usecases): the tile wall on wide screens, the stacked
+   layout everywhere else (hero-m4.css on top). Every rule is scoped to #usecases, and the class names that page.css
    also uses (tile, gloss, btn, grad, ask, pb) carry the prefix h-, so no hero rule
    reaches the sections and no page.css class rule reaches the hero. page.css's
    element rules do reach it; the two that would change it are reset below.
    Manrope's @font-face is in page.css. */
 
-/* what variant-c.html takes from its own <body> and page.css sets differently */
+/* what the hero needs and page.css sets differently */
 #usecases { line-height: normal; }
 #usecases img { max-width: none; }
 

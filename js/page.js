@@ -1,4 +1,4 @@
-/* Page chrome for the prototype page.html: tile tilt in the sections, the one-time
+/* Page chrome of the home page: tile tilt in the sections, the one-time
    light sweep, nav visibility, year, and the legal dialogs. The hero has its own
    script, hero.js. No dependencies. */
 (function () {
@@ -59,7 +59,7 @@
   var year = document.getElementById('year');
   if (year) year.textContent = String(new Date().getFullYear());
 
-  /* ---------------- Impressum / Datenschutz (as in js/main.js) ---------------- */
+  /* ---------------- Impressum / Datenschutz ---------------- */
   // The dialogs carry the whole behaviour — focus trap, Escape, backdrop — so
   // this only opens them. The links keep their href="#impressum" so they still
   // lead somewhere with JS off; preventDefault is therefore conditional on

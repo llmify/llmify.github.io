@@ -1,22 +1,25 @@
 # -*- coding: utf-8 -*-
-"""Generate the FR / IT / EN versions of the site from the German sources.
+"""Generate the FR / IT / EN versions of the home page from the German source.
 
 Usage:  python3 tools/i18n.py     (run from the repo root)
 
-Writes fr/, it/, en/ copies of index.html, pricing.html:
-- translates all visible strings (dictionary below, longest-first,
-  whitespace-flexible and word-boundary-guarded),
-- rewrites asset paths (css/ js/ assets/ -> ../),
-- rebuilds the language switcher (nav + footer) per language,
-- sets <html lang>, injects window.I18N for the JS demo (index only)
-  and the translated composer placeholder (--msg-ph).
+Writes fr/index.html, it/index.html, en/index.html from index.html:
+- translates the visible text with two tables, applied together, longest German
+  text first (a whole sentence always wins over a short entry inside it):
+    T below (prices, FAQ, footer, legal texts; tuples de, fr, it, en) and
+    tools/i18n/strings_<lang>.json (German -> translation; the hero, the section
+    below it and every text of the hero script),
+- rewrites asset paths (css/ js/ assets/ -> ../) and the hero script's image
+  folder (window.HERO_BASE),
+- rebuilds the language menu in the bar and the language row in the footer,
+- sets <html lang>, canonical, og:url, og:locale and inLanguage per language,
+- hands the hero script its texts as window.HERO_I18N,
+- lists German words left on each translated page.
 
-The German pages stay the single source of truth: edit German, re-run.
+The German page stays the single source of truth: edit German, re-run.
 """
-import os, re, sys
-
+import json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PAGES = ['index.html']
 LANGS = {
     'fr': {'html_lang': 'fr-CH', 'placeholder': 'Message...',   'og_locale': 'fr_CH'},
     'it': {'html_lang': 'it-CH', 'placeholder': 'Messaggio...', 'og_locale': 'it_CH'},
@@ -26,289 +29,23 @@ SITE = 'https://llmify.ch/'
 
 # (de, fr, it, en) — de keys may span lines (whitespace is matched flexibly)
 T = [
-    # --- Wirkung: Annahmen sind jetzt Regler, keine Behauptungen ---
-    ("Rechnen Sie nach", "Faites le calcul", "Fate il calcolo", "Do the maths"),
-    ("Was das bei Ihnen", "Ce que cela signifie", "Che cosa significa", "What that means"),
-    ("bedeutet.", "chez vous.", "da voi.", "for you."),
-    ("Ihre Zahlen kennen wir nicht. Stellen Sie die drei Annahmen ein, auf die es ankommt. Rechnen tun wir.",
-     "Nous ne connaissons pas vos chiffres. Réglez les trois hypothèses qui comptent. Le calcul, c'est nous.",
-     "I vostri numeri non li conosciamo. Impostate le tre ipotesi che contano. Il calcolo lo facciamo noi.",
-     "We do not know your numbers. Set the three assumptions that matter. We do the arithmetic."),
-    ("Gesparte Stunden pro Person und Woche", "Heures gagnées par personne et par semaine",
-     "Ore risparmiate per persona a settimana", "Hours saved per person per week"),
-    ("Vollkosten pro Stunde", "Coût complet par heure", "Costo pieno all'ora", "Full cost per hour"),
-    ("Gerechnet über 46 Arbeitswochen. Alles andere stellen Sie oben ein.",
-     "Calculé sur 46 semaines de travail. Tout le reste, vous le réglez ci-dessus.",
-     "Calcolato su 46 settimane lavorative. Tutto il resto lo impostate voi sopra.",
-     "Calculated over 46 working weeks. Everything else you set above."),
-    ("FIG 02 — Die Verbindungsschicht", "FIG 02 — La couche de liaison",
-     "FIG 02 — Lo strato di collegamento", "FIG 02 — The connecting layer"),
-    ("FIG 03 — Wo Kontexus läuft", "FIG 03 — Où tourne Kontexus",
-     "FIG 03 — Dove gira Kontexus", "FIG 03 — Where Kontexus runs"),
-    ("Schweizer Cloud", "Cloud suisse", "Cloud svizzero", "Swiss cloud"),
-    ("Private Cloud", "Cloud privé", "Cloud privato", "Private cloud"),
     ("Schweiz", "Suisse", "Svizzera", "Switzerland"),
-    ("Betrieb durch LLMify", "Exploitation par LLMify",
-     "Gestione da LLMify", "Operated by LLMify"),
-    ("Dedizierte Instanz", "Instance dédiée", "Istanza dedicata", "Dedicated instance"),
-    ("Hinter Ihrer Firewall", "Derrière votre pare-feu",
-     "Dietro il vostro firewall", "Behind your firewall"),
-    ("Ihre Freigaben — pro Operation, nicht pro Anwendung",
-     "Vos autorisations — par opération, pas par application",
-     "Le vostre autorizzazioni — per operazione, non per applicazione",
-     "Your approvals — per operation, not per application"),
-    ("Pro Operation einstellbar — nicht pauschal pro Anwendung.",
-     "Réglable par opération — pas globalement par application.",
-     "Impostabile per operazione — non forfettariamente per applicazione.",
-     "Configurable per operation — not blanket per application."),
-    ("Belege, Kalender, Konten", "Justificatifs, agenda, comptes", "Giustificativi, calendario, conti", "Receipts, calendar, accounts"),
-    ("Dateien im Arbeitsbereich", "Fichiers dans l'espace de travail", "File nello spazio di lavoro", "Files in the workspace"),
-    ("Mail, Teams, Buchung", "E-mail, Teams, écriture", "E-mail, Teams, registrazione", "Mail, Teams, booking"),
-    ("Zahlungen, Abschlüsse", "Paiements, clôtures", "Pagamenti, chiusure", "Payments, closings"),
-    # --- Rezept-Schritte und Freigabe-Schalter ---
-    ("MwSt-Satz nach Belegart bestimmen", "Déterminer le taux de TVA selon le type de pièce",
-     "Determinare l'aliquota IVA per tipo di documento", "Determine the VAT rate by document type"),
-    ("Konto nach KMU-Kontenrahmen setzen", "Attribuer le compte selon le plan comptable PME",
-     "Impostare il conto secondo il piano contabile PMI", "Set the account per SME chart of accounts"),
-    ("Beleg im Quartalsordner ablegen", "Classer le justificatif dans le dossier trimestriel",
-     "Archiviare il giustificativo nella cartella trimestrale", "File the receipt in the quarter folder"),
-    ("Bei Abweichung nachfragen statt raten", "En cas d'écart, demander plutôt que deviner",
-     "In caso di scostamento chiedere invece di indovinare", "On a discrepancy, ask instead of guessing"),
-    ("Schalter an =", "Interrupteur activé =", "Interruttore attivo =", "Switch on ="),
-    ("im Chat nachfragen", "demander dans le chat", "chiedere nella chat", "ask in the chat"),
-    ("Pro Tool, nicht pro Anwendung.", "Par outil, pas par application.",
-     "Per strumento, non per applicazione.", "Per tool, not per application."),
     ("Kalender", "Agenda", "Calendario", "Calendar"),
-    # --- FIG 03: Verbindungsschicht + die drei Abteile ---
-    ("FIG 03 — Die Verbindungsschicht", "FIG 03 — La couche de liaison",
-     "FIG 03 — Lo strato di collegamento", "FIG 03 — The connecting layer"),
-    ("Ihre Anwendungen — hier passiert die Arbeit",
-     "Vos applications — c'est là que le travail se fait",
-     "Le vostre applicazioni — qui si svolge il lavoro",
-     "Your applications — where the work happens"),
-    ("KI-Modelle — austauschbar", "Modèles d'IA — interchangeables",
-     "Modelli IA — intercambiabili", "AI models — interchangeable"),
-    ("Ein Agent, der Ihre Anwendungen bedient — mit dem Modell, das Sie wählen.",
-     "Un agent qui pilote vos applications — avec le modèle que vous choisissez.",
-     "Un agente che usa le vostre applicazioni — con il modello che scegliete voi.",
-     "One agent operating your applications — with the model you choose."),
-    ("+ das nächste Modell", "+ le prochain modèle", "+ il prossimo modello", "+ the next model"),
-    ("lesen · schreiben", "lire · écrire", "leggere · scrivere", "read · write"),
-    ("lesen · buchen", "lire · comptabiliser", "leggere · registrare", "read · book"),
-    ("Ihr System", "Votre système", "Il vostro sistema", "Your system"),
     ("auf Anfrage", "sur demande", "su richiesta", "on request"),
-    ("MwSt-Satz nach Belegart, Konto nach KMU-Kontenrahmen, Ablage in",
-     "Taux de TVA selon le type de pièce, compte selon le plan comptable PME, classement dans",
-     "Aliquota IVA per tipo di documento, conto secondo il piano contabile PMI, archiviazione in",
-     "VAT rate by document type, account per SME chart of accounts, filed under"),
-    ("Lädt bei", "Se charge sur", "Si carica con", "Loads on"),
-    ("Rechnung · Beleg · Kreditor", "Facture · justificatif · créancier",
-     "Fattura · giustificativo · creditore", "Invoice · receipt · payable"),
-    ("Dazu: Corporate Design · Offertprozess · Formularlogik",
-     "En plus : charte graphique · processus d'offre · logique de formulaires",
-     "Inoltre: corporate design · processo di offerta · logica dei moduli",
-     "Plus: corporate design · quotation process · form logic"),
-    ("ab hier fragt er nach", "à partir d'ici, il demande", "da qui in poi chiede", "from here it asks"),
-    # --- härterer Excel-Case: drei MwSt-Sätze, Formeln, gemeldete Abweichung ---
-    ("Drei MwSt-Sätze zugeordnet, Konten nach KMU-Kontenrahmen",
-     "Trois taux de TVA attribués, comptes selon le plan comptable PME",
-     "Tre aliquote IVA attribuite, conti secondo il piano contabile PMI",
-     "Three VAT rates assigned, accounts per SME chart of accounts"),
-    ("Hotel Bellevue", "Hôtel Bellevue", "Hotel Bellevue", "Hotel Bellevue"),
-    ("Migros Take-away", "Migros à l'emporter", "Migros da asporto", "Migros takeaway"),
-    ("Lieferant", "Fournisseur", "Fornitore", "Supplier"),
-    ("Beleg", "Justificatif", "Giustificativo", "Receipt"),
-    ("Netto", "Net", "Netto", "Net"),
-    ("Satz", "Taux", "Aliquota", "Rate"),
     ("Konto", "Compte", "Conto", "Account"),
-    ("JJJJ-MM-TT_bezeichnung", "AAAA-MM-JJ_libelle", "AAAA-MM-GG_etichetta", "YYYY-MM-DD_label"),
-    ("Der Kontexus-Chat mit sichtbaren Arbeitsschritten des Agenten; im Hintergrund der Ordner Spesen mit den unaufgeräumten Belegen und dem neu erstellten Ordner organisiert.",
-     "Le chat Kontexus avec les étapes de travail visibles de l'agent ; en arrière-plan le dossier Frais avec les justificatifs en désordre et le nouveau dossier classes.",
-     "La chat di Kontexus con i passaggi di lavoro visibili dell'agente; sullo sfondo la cartella Spese con i giustificativi disordinati e la nuova cartella organizzati.",
-     "The Kontexus chat with the agent's working steps visible; behind it the Expenses folder with the untidy receipts and the newly created organized folder."),
-    # --- Selling Point 01: Belege organisieren (evals/cases/belege_organisieren_full) ---
-    ("Sie schreiben den Auftrag wie eine Nachricht. Er öffnet jede Datei, liest, was wirklich drinsteht, und legt das Ergebnis ab, auch wenn der Dateiname etwas anderes behauptet. Summen und MWST prüft er per Code, nicht aus dem Bauch.",
-     "Vous écrivez la consigne comme un message. Il ouvre chaque fichier, lit ce qu'il contient vraiment et classe le résultat, même si le nom du fichier prétend autre chose. Les totaux et la TVA, il les vérifie par code, pas au jugé.",
-     "Scrivete l'incarico come un messaggio. Apre ogni file, legge ciò che contiene davvero e archivia il risultato, anche se il nome del file sostiene altro. Totali e IVA li verifica via codice, non a occhio.",
-     "You write the task like a message. It opens every file, reads what is actually inside and files the result, even when the filename claims otherwise. Totals and VAT it verifies with code, not by gut feel."),
-    ("Die Belege im Ordner Spesen heissen alle wild. Benenne sie nach Datum und Inhalt um.",
-     "Les justificatifs du dossier Frais ont des noms n'importe comment. Renomme-les d'après leur date et leur contenu.",
-     "I giustificativi nella cartella Spese hanno nomi caotici. Rinominali in base a data e contenuto.",
-     "The receipts in the Expenses folder are named all over the place. Rename them by date and content."),
-    ("27 Belege umbenannt nach", "27 justificatifs renommés en", "27 giustificativi rinominati in", "27 receipts renamed to"),
-    ("Bei sechs Dateien passte der Name nicht zum Inhalt —",
-     "Pour six fichiers, le nom ne correspondait pas au contenu —",
-     "Per sei file il nome non corrispondeva al contenuto —",
-     "For six files the name did not match the content —"),
-    ("ist ein SBB-Ticket von 2026. Massgebend war der Inhalt, nicht der Dateiname.",
-     "est un billet CFF de 2026. C'est le contenu qui fait foi, pas le nom du fichier.",
-     "è un biglietto FFS del 2026. Fa fede il contenuto, non il nome del file.",
-     "is an SBB ticket from 2026. The content decides, not the filename."),
-    ("SBB-Ticket, 18.03.2026", "Billet CFF, 18.03.2026", "Biglietto FFS, 18.03.2026", "SBB ticket, 18.03.2026"),
-    ("und 25 weitere", "et 25 autres", "e altri 25", "and 25 more"),
-    ("27 Belege", "27 justificatifs", "27 giustificativi", "27 receipts"),
-    ("27 Dateien", "27 fichiers", "27 file", "27 files"),
-    ("organisiert", "classes", "organizzati", "organized"),
     ("Spesen", "Frais", "Spese", "Expenses"),
-    ("Und mach mir daraus eine Spesenliste als Excel",
-     "Et fais-m'en une note de frais Excel",
-     "E fammene una nota spese in Excel",
-     "And turn that into an expense sheet in Excel"),
-    ("Er arbeitet auf", "Il travaille sur", "Lavora su", "It works on"),
-    ("echten Dateien.", "de vrais fichiers.", "file veri.", "real files."),
-    # --- Abteile unter 03 ---
-    ("MCP — Steckdosen", "MCP — prises", "MCP — prese", "MCP — sockets"),
-    ("Skills — Rezepte", "Skills — recettes", "Skills — ricette", "Skills — recipes"),
-    ("Outlook · Kalender · Teams", "Outlook · Agenda · Teams", "Outlook · Calendario · Teams", "Outlook · Calendar · Teams"),
-    ("SharePoint · bexio", "SharePoint · bexio", "SharePoint · bexio", "SharePoint · bexio"),
-    ("Ihre eigenen Systeme", "Vos propres systèmes", "I vostri sistemi", "Your own systems"),
-    ("Die Arbeitsanleitung: wie bei Ihnen kontiert, formuliert und abgelegt wird.",
-     "Le mode d'emploi : comment on impute, formule et classe chez vous.",
-     "Le istruzioni di lavoro: come si registra, si formula e si archivia da voi.",
-     "The working instructions: how coding, wording and filing are done at your firm."),
-    ("Corporate Design", "Charte graphique", "Corporate design", "Corporate design"),
-    ("Kontierungsregeln", "Règles d'imputation", "Regole di registrazione", "Coding rules"),
-    ("Offertprozess · Formularlogik", "Processus d'offre · Logique de formulaires",
-     "Processo di offerta · Logica dei moduli", "Quotation process · Form logic"),
-    # --- aus dem Kontexus-Plattform-Deck übernommen ---
-    ("Kontexus — der KI-Mitarbeiter, der wirklich arbeitet. Ein Agent mit eigenem Computer, der in Ihren Anwendungen arbeitet. Betrieben in der Schweiz.",
-     "Kontexus — le collaborateur IA qui travaille vraiment. Un agent doté de son propre ordinateur, qui travaille dans vos applications. Exploité en Suisse.",
-     "Kontexus — il collaboratore IA che lavora davvero. Un agente con un proprio computer, che lavora nelle vostre applicazioni. Gestito in Svizzera.",
-     "Kontexus — the AI colleague that actually works. An agent with its own computer, working inside your applications. Operated in Switzerland."),
-    ("Der KI-Mitarbeiter,", "Le collaborateur IA", "Il collaboratore IA", "The AI colleague"),
-    ("der wirklich arbeitet.", "qui travaille vraiment.", "che lavora davvero.", "that actually works."),
-    ("Ein Chat antwortet mit Text. Kopieren, ablegen, versenden bleibt Ihre Sache. Kontexus bekommt einen eigenen Computer und Zugang zu Ihren Anwendungen, und erledigt die Aufgabe zu Ende.",
-     "Un chat répond par du texte. Copier, classer, envoyer reste votre affaire. Kontexus reçoit son propre ordinateur et l'accès à vos applications, et mène la tâche à terme.",
-     "Una chat risponde con del testo. Copiare, archiviare, inviare resta compito vostro. Kontexus riceve un proprio computer e l'accesso alle vostre applicazioni, e porta a termine il compito.",
-     "A chat replies with text. Copying, filing and sending stays your job. Kontexus gets its own computer and access to your applications, and finishes the task."),
-    ("Er arbeitet auf", "Il travaille sur", "Lavora su", "It works on"),
-    ("echten Dateien.", "de vrais fichiers.", "file veri.", "real files."),
-    ("Sie schreiben den Auftrag wie eine Nachricht. Er plant seine Schritte, liest die Belege, rechnet nach und legt das fertige Dokument ab. Summen und MWST prüft er per Code — nicht aus dem Bauch.",
-     "Vous écrivez la consigne comme un message. Il planifie ses étapes, lit les justificatifs, refait les calculs et classe le document fini. Les totaux et la TVA, il les vérifie par code — pas au jugé.",
-     "Scrivete l'incarico come un messaggio. Pianifica i suoi passaggi, legge i giustificativi, ricalcola e archivia il documento finito. Totali e IVA li verifica via codice — non a occhio.",
-     "You write the task like a message. It plans its steps, reads the receipts, checks the maths and files the finished document. Totals and VAT it verifies with code — not by gut feel."),
     ("Ihre Daten bleiben", "Vos données restent", "I vostri dati restano", "Your data stays"),
-    # The <b> tags are part of the key: the paragraph carries them in the
-    # markup, and without them this entry never matched — point 03's body copy
-    # stayed German on all three translated pages.
-    ("Verarbeitung und Speicherung in Schweizer Rechenzentren, auf Wunsch bei Ihnen im Haus. <b>Schweizer Cloud</b>: Betrieb durch LLMify, startklar ohne eigene IT. <b>Private Cloud</b>: dedizierte Instanz in Ihrer Umgebung. <b>On-Premise</b>: hinter Ihrer Firewall, auf Wunsch mit lokalem Modell.",
-     "Traitement et stockage dans des centres de données suisses, chez vous si vous le souhaitez. <b>Cloud suisse</b> : exploité par LLMify, prêt à l'emploi sans informatique propre. <b>Cloud privé</b> : instance dédiée dans votre environnement. <b>On-Premise</b> : derrière votre pare-feu, avec un modèle local si vous le souhaitez.",
-     "Elaborazione e archiviazione in centri dati svizzeri, su richiesta presso di voi. <b>Cloud svizzero</b>: gestito da LLMify, pronto all'uso senza IT propria. <b>Cloud privato</b>: istanza dedicata nel vostro ambiente. <b>On-Premise</b>: dietro il vostro firewall, su richiesta con modello locale.",
-     "Processing and storage in Swiss data centres, on your own premises if you prefer. <b>Swiss cloud</b>: run by LLMify, ready to go without your own IT. <b>Private cloud</b>: a dedicated instance in your environment. <b>On-Premise</b>: behind your firewall, with a local model if you want one."),
-    ("Schweizer Sprachmodelle als Standard · Keine Inhalte im Modelltraining · Jede Instanz technisch abgeschottet",
-     "Modèles de langue suisses par défaut · Aucun contenu dans l'entraînement des modèles · Chaque instance techniquement cloisonnée",
-     "Modelli linguistici svizzeri di serie · Nessun contenuto nell'addestramento dei modelli · Ogni istanza tecnicamente isolata",
-     "Swiss language models by default · No content used for model training · Every instance technically isolated"),
-    ("Nicht das Modell ist die Grenze, sondern der Zugang. Kontexus steckt die KI an Outlook, Kalender, Teams, SharePoint und Ihre Buchhaltung an: lesen, und auf Wunsch schreiben. Hat Ihre Anwendung eine API, bauen wir den Anschluss.",
-     "Ce n'est pas le modèle qui limite, c'est l'accès. Kontexus branche l'IA sur Outlook, l'agenda, Teams, SharePoint et votre comptabilité : lire, et écrire si vous le souhaitez. Si votre application a une API, nous construisons le raccordement.",
-     "Non è il modello il limite, è l'accesso. Kontexus collega l'IA a Outlook, calendario, Teams, SharePoint e alla vostra contabilità: leggere e, su richiesta, scrivere. Se la vostra applicazione ha un'API, costruiamo il collegamento.",
-     "The limit is not the model, it is access. Kontexus plugs the AI into Outlook, calendar, Teams, SharePoint and your accounting: reading, and writing when you want it. If your application has an API, we build the connector."),
-    ("Die Schicht zwischen der KI und", "La couche entre l'IA et", "Lo strato tra l'IA e", "The layer between the AI and"),
     ("Ihren Anwendungen.", "vos applications.", "le vostre applicazioni.", "your applications."),
-    # Zwei Bausteine
-    ("Zwei Bausteine", "Deux briques", "Due componenti", "Two building blocks"),
-    ("und Rezepte.", "et recettes.", "e ricette.", "and recipes."),
-    ("Die Steckdose bringt den Zugang. Das Rezept bringt Ihr Verfahren.",
-     "La prise apporte l'accès. La recette apporte votre procédure.",
-     "La presa porta l'accesso. La ricetta porta il vostro procedimento.",
-     "The socket provides access. The recipe provides your procedure."),
-    ("Die Verbindung zur Anwendung. Lesen — und auf Wunsch schreiben.",
-     "La connexion à l'application. Lire — et écrire si vous le souhaitez.",
-     "Il collegamento all'applicazione. Leggere — e, su richiesta, scrivere.",
-     "The connection to the application. Reading — and writing on request."),
-    ("Outlook · Teams · SharePoint · bexio · Ihre eigenen Systeme",
-     "Outlook · Teams · SharePoint · bexio · vos propres systèmes",
-     "Outlook · Teams · SharePoint · bexio · i vostri sistemi",
-     "Outlook · Teams · SharePoint · bexio · your own systems"),
-    ("Die Arbeitsanleitung: wie bei Ihnen kontiert, formuliert und abgelegt wird. Wird laufend nachgeschärft.",
-     "Le mode d'emploi : comment on impute, formule et classe chez vous. Affiné en continu.",
-     "Le istruzioni di lavoro: come si registra, si formula e si archivia da voi. Viene affinata di continuo.",
-     "The working instructions: how coding, wording and filing are done at your firm. Continuously refined."),
-    ("Corporate Design · Kontierungsregeln · Offertprozess · Formularlogik",
-     "Charte graphique · Règles d'imputation · Processus d'offre · Logique de formulaires",
-     "Corporate design · Regole di registrazione · Processo di offerta · Logica dei moduli",
-     "Corporate design · Coding rules · Quotation process · Form logic"),
-    ("Beides zentral für die Organisation oder individuell pro Nutzer.",
-     "Les deux au niveau de l'organisation ou individuellement par utilisateur.",
-     "Entrambi a livello aziendale o individualmente per utente.",
-     "Both centrally for the organisation or individually per user."),
-    ("Steckdosen", "Prises", "Prese", "Sockets"),
-    ("Rezepte", "Recettes", "Ricette", "Recipes"),
-    # Human in the Loop
-    ("Sie entscheiden,", "C'est vous qui décidez", "Decidete voi", "You decide"),
-    ("was er allein tun darf.", "ce qu'il peut faire seul.", "cosa può fare da solo.", "what it may do alone."),
-    ("Pro Operation einstellbar — nicht pauschal pro Anwendung. Lesen läuft durch, Senden fragt nach.",
-     "Réglable par opération — pas globalement par application. La lecture passe, l'envoi demande.",
-     "Impostabile per operazione — non forfettariamente per applicazione. La lettura passa, l'invio chiede.",
-     "Configurable per operation — not blanket per application. Reading goes through, sending asks."),
-    ("Bei Outlook das Lesen durchlaufen lassen, beim Senden, Antworten und Weiterleiten aber nachfragen. Empfänger, Betreff und Text sind vollständig sichtbar — nichts geht raus, bevor Sie zulassen.",
-     "Chez Outlook, laisser passer la lecture, mais demander pour l'envoi, la réponse et le transfert. Destinataire, objet et texte sont entièrement visibles — rien ne part avant votre accord.",
-     "In Outlook lasciare passare la lettura, ma chiedere per invio, risposta e inoltro. Destinatario, oggetto e testo sono interamente visibili — nulla esce prima del vostro consenso.",
-     "With Outlook, let reading through but ask before sending, replying and forwarding. Recipient, subject and text are fully visible — nothing goes out before you allow it."),
-    ("Für die ganze Organisation vorgebbar · Wiederkehrendes künftig ohne Rückfrage · Jede Aktion bleibt protokolliert",
-     "Définissable pour toute l'organisation · Le récurrent sans nouvelle demande · Chaque action reste journalisée",
-     "Definibile per l'intera organizzazione · Il ricorrente senza ulteriore richiesta · Ogni azione resta registrata",
-     "Definable for the whole organisation · Recurring cases without asking again · Every action stays logged"),
-    ("Belege, Kalender, Konten.", "Justificatifs, agenda, comptes.", "Giustificativi, calendario, conti.", "Receipts, calendar, accounts."),
-    ("Dateien im Arbeitsbereich.", "Fichiers dans l'espace de travail.", "File nello spazio di lavoro.", "Files in the workspace."),
-    ("Mail, Teams, Buchung.", "E-mail, Teams, écriture.", "E-mail, Teams, registrazione.", "Mail, Teams, booking."),
-    ("Zahlungen, Abschlüsse.", "Paiements, clôtures.", "Pagamenti, chiusure.", "Payments, closings."),
-    ("Intern schreiben", "Écriture interne", "Scrittura interna", "Writing internally"),
-    ("Nach aussen", "Vers l'extérieur", "Verso l'esterno", "Outbound"),
-    ("immer Freigabe", "toujours validation", "sempre approvazione", "always approval"),
-    ("läuft durch", "passe", "passa", "goes through"),
     ("Freigabe", "Validation", "Approvazione", "Approval"),
-    ("Geld", "Argent", "Denaro", "Money"),
-    # Weiterentwicklung
-    ("Weiterentwicklung", "Évolution", "Sviluppo", "Roadmap"),
-    ("Kontexus wartet nicht", "Kontexus n'attend pas", "Kontexus non aspetta", "Kontexus does not wait"),
-    ("auf Ihre Frage.", "votre question.", "la vostra domanda.", "for your question."),
-    ("Aus «Ich muss daran denken» wird «Es liegt bereits vor».",
-     "« Je dois y penser » devient « c'est déjà prêt ».",
-     "«Devo ricordarmene» diventa «è già pronto».",
-     "\u201cI must remember that\u201d becomes \u201cit is already there\u201d."),
-    ("Prüft und wertet aus — und plant seine Nachfassungen selbst. Berichte, Nachfassungen und Fristen laufen einfach mit.",
-     "Contrôle et analyse — et planifie lui-même ses relances. Rapports, relances et délais suivent tout seuls.",
-     "Verifica e valuta — e pianifica da sé i solleciti. Rapporti, solleciti e scadenze proseguono da soli.",
-     "Checks and evaluates — and schedules its own follow-ups. Reports, follow-ups and deadlines simply run along."),
-    ("Rechnung trifft ein, Buchung liegt zur Freigabe bereit. Ebenso: neue Datei → Ablage, Frist → Erinnerung.",
-     "Une facture arrive, une écriture attend validation. De même : nouveau fichier → classement, délai → rappel.",
-     "Arriva una fattura, una registrazione attende approvazione. Allo stesso modo: nuovo file → archiviazione, scadenza → promemoria.",
-     "An invoice arrives, a booking is waiting for approval. Likewise: new file → filing, deadline → reminder."),
-    ("Nach Zeitplan", "Selon planning", "Secondo pianificazione", "On a schedule"),
-    ("Geplante Aufgaben", "Tâches planifiées", "Attività pianificate", "Scheduled tasks"),
-    ("Auf Ereignis", "Sur événement", "Su evento", "On an event"),
     # Preise
     ("Pro Nutzer und Monat. Credits decken Tokens, Speicher und Anschlüsse ab: ein Guthaben, kein Kleingedrucktes.",
-     "Par utilisateur et par mois. Les crédits couvrent les tokens, le stockage et les raccordements : un seul avoir, sans petits caractères.",
+     "Par utilisateur et par mois. Les crédits couvrent les tokens, le stockage et les connexions : un seul avoir, sans petits caractères.",
      "Per utente e al mese. I crediti coprono token, memoria e collegamenti: un unico credito, senza clausole nascoste.",
      "Per user per month. Credits cover tokens, storage and connectors: one balance, no small print."),
-    ("Zum Einsteigen: der Agent im Alltag, Standard-Rezepte, Microsoft 365.",
-     "Pour commencer : l'agent au quotidien, recettes standard, Microsoft 365.",
-     "Per iniziare: l'agente nel quotidiano, ricette standard, Microsoft 365.",
-     "To get started: the agent in daily use, standard recipes, Microsoft 365."),
-    ("Für tägliche Arbeit mit Dokumenten, mehr Anschlüsse, mehr Volumen.",
-     "Pour le travail quotidien sur documents, plus de raccordements, plus de volume.",
-     "Per il lavoro quotidiano con i documenti, più collegamenti, più volume.",
-     "For daily document work, more connectors, more volume."),
-    ("Für intensive Nutzung, eigene Rezepte und grössere Datenmengen.",
-     "Pour un usage intensif, des recettes propres et de plus grands volumes de données.",
-     "Per un uso intensivo, ricette proprie e maggiori volumi di dati.",
-     "For intensive use, your own recipes and larger data volumes."),
-    ("Ihr Anschluss obendrauf", "Votre raccordement en plus", "Il vostro collegamento in più", "Your connector on top"),
-    ("Hat Ihre Anwendung eine API, bauen wir den Anschluss — ohne Aufpreis ab 5 Nutzern mit einem Jahr Vertragslaufzeit.",
-     "Si votre application dispose d'une API, nous construisons le raccordement — sans supplément dès 5 utilisateurs avec un an d'engagement.",
-     "Se la vostra applicazione ha un'API, costruiamo il collegamento — senza sovrapprezzo da 5 utenti con un anno di contratto.",
-     "If your application has an API, we build the connector — at no extra cost from 5 users with a one-year term."),
-    ("Anschluss anfragen", "Demander un raccordement", "Richiedere un collegamento", "Request a connector"),
     ("Kontexus nach Ihren Vorgaben: dedizierte Cloud-Instanz oder komplett On-Premise auf Ihren eigenen Servern. Volle Kontrolle, unbegrenzte Nutzer, Einführung durch unser Team. Eigene Modelle auf Anfrage.",
      "Kontexus selon vos exigences : instance cloud dédiée ou entièrement on-premise sur vos propres serveurs. Contrôle total, utilisateurs illimités, mise en place par notre équipe. Modèles propres sur demande.",
      "Kontexus secondo le vostre esigenze: istanza cloud dedicata oppure interamente on-premise sui vostri server. Controllo totale, utenti illimitati, introduzione a cura del nostro team. Modelli propri su richiesta.",
      "Kontexus on your terms: a dedicated cloud instance or entirely on-premise on your own servers. Full control, unlimited users, onboarding by our team. Your own models on request."),
-    ("Credits im Team gepoolt, ungenutztes Guthaben verfällt nicht pro Kopf. Ein Konto für Tokens, Speicher und kostenpflichtige Anschlüsse. Stufe jederzeit wechselbar. Unverbindliche Richtpreise, exkl. MwSt.",
-     "Crédits mutualisés dans l'équipe, l'avoir non utilisé n'expire pas par personne. Un compte pour les tokens, le stockage et les raccordements payants. Changement de palier à tout moment. Prix indicatifs sans engagement, hors TVA.",
-     "Crediti condivisi nel team, il credito non utilizzato non scade pro capite. Un unico conto per token, memoria e collegamenti a pagamento. Livello modificabile in qualsiasi momento. Prezzi indicativi non vincolanti, IVA esclusa.",
-     "Credits pooled across the team, unused balance does not expire per head. One account for tokens, storage and paid connectors. Switch tier at any time. Indicative prices, excl. VAT."),
     # ---- strukturierte Daten (JSON-LD im Kopf) ----
     # Die Übersetzung läuft über dieselbe Tabelle wie der sichtbare Text, also
     # auch über den <script type="application/ld+json">-Block. Jeder deutsche
@@ -332,10 +69,7 @@ T = [
      "Connexion à Microsoft 365, bexio et au registre du commerce",
      "Collegamento a Microsoft 365, bexio e al registro di commercio",
      "Connects to Microsoft 365, bexio and the commercial register"),
-    ("Zugriff auf Fedlex und Entscheidsuche",
-     "Accès à Fedlex et Entscheidsuche",
-     "Accesso a Fedlex ed Entscheidsuche",
-     "Access to Fedlex and Entscheidsuche"),
+    ("Zugriff auf Fedlex", "Accès à Fedlex", "Accesso a Fedlex", "Access to Fedlex"),
     ("Freigabe pro Vorgang statt pro Anwendung",
      "Autorisation par opération plutôt que par application",
      "Autorizzazione per operazione anziché per applicazione",
@@ -352,317 +86,32 @@ T = [
     ("Schweizer Datenschutzgesetz (DSG)", "loi suisse sur la protection des données (LPD)",
      "legge svizzera sulla protezione dei dati (LPD)", "Swiss Data Protection Act (DSG)"),
 
-    # ---- head / meta ----
-    ("LLMify: Souveräne KI für die Schweiz",
-     "LLMify : L'IA souveraine pour la Suisse",
-     "LLMify: IA sovrana per la Svizzera",
-     "LLMify: Sovereign AI for Switzerland"),
-    ("Kontexus von LLMify: der KI-Arbeitsplatz aus der Schweiz. Ein Agent, der auf Ihren Dateien arbeitet und an Ihre Schweizer Anwendungen angebunden ist.",
-     "Kontexus de LLMify : le poste de travail IA hébergé en Suisse. Un agent qui travaille sur vos fichiers et se connecte à vos applications suisses.",
-     "Kontexus di LLMify: la postazione di lavoro IA ospitata in Svizzera. Un agente che lavora sui vostri file e si collega alle vostre applicazioni svizzere.",
-     "Kontexus by LLMify: the AI workspace hosted in Switzerland. An agent that works on your files and connects to your Swiss applications."),
     ("Kontexus von LLMify: der KI-Arbeitsplatz aus der Schweiz.",
-     "Kontexus de LLMify : le poste de travail IA hébergé en Suisse.",
-     "Kontexus di LLMify: la postazione di lavoro IA ospitata in Svizzera.",
-     "Kontexus by LLMify: the AI workspace hosted in Switzerland."),
-    ("Preise — LLMify", "Tarifs — LLMify", "Prezzi — LLMify", "Pricing — LLMify"),
-    # The pricing page's meta description; the old key still named Starter /
-    # Business / Premium and therefore matched nothing — the tag stayed half
-    # German ("Tarifs für Kontexus von LLMify: Start ab CHF 60 …").
-    ("Preise für Kontexus von LLMify: Start ab CHF 60, Team CHF 120, Pro CHF 200 pro Nutzer und Monat. Credits decken Tokens, Speicher und Anschlüsse. Enterprise auf Anfrage.",
-     "Tarifs pour Kontexus de LLMify : Start dès CHF 60, Team CHF 120, Pro CHF 200 par utilisateur et par mois. Les crédits couvrent les tokens, le stockage et les connexions. Enterprise sur demande.",
-     "Prezzi per Kontexus di LLMify: Start da CHF 60, Team CHF 120, Pro CHF 200 per utente al mese. I crediti coprono token, spazio di archiviazione e connessioni. Enterprise su richiesta.",
-     "Pricing for Kontexus by LLMify: Start from CHF 60, Team CHF 120, Pro CHF 200 per user per month. Credits cover tokens, storage and connections. Enterprise on request."),
-    ("Über uns — LLMify", "À propos — LLMify", "Chi siamo — LLMify", "About us — LLMify"),
-    ("LLMify AG — Spin-off der ETH Zürich aus Cham ZG. Wir bauen Kontexus, den souveränen KI-Arbeitsplatz für Schweizer Unternehmen.",
-     "LLMify AG — spin-off de l'ETH Zurich basé à Cham ZG. Nous construisons Kontexus, le poste de travail IA souverain pour les entreprises suisses.",
-     "LLMify AG — spin-off dell'ETH di Zurigo con sede a Cham ZG. Costruiamo Kontexus, la postazione IA sovrana per le aziende svizzere.",
-     "LLMify AG — an ETH Zurich spin-off based in Cham ZG. We build Kontexus, the sovereign AI workspace for Swiss companies."),
+     "Kontexus de LLMify : le poste de travail IA de Suisse.",
+     "Kontexus di LLMify: la postazione di lavoro IA dalla Svizzera.",
+     "Kontexus by LLMify: the AI workspace from Switzerland."),
     # ---- nav ----
     ("LLMify — Startseite", "LLMify — Page d'accueil", "LLMify — Pagina iniziale", "LLMify — Home"),
     ("Hauptnavigation", "Navigation principale", "Navigazione principale", "Main navigation"),
     ("Use Cases", "Cas d'usage", "Casi d'uso", "Use cases"),
-    ("Integrationen arbeitet der Agent direkt in Ihren Systemen — von der Offerte bis zur Buchung.",
-     "MCP, l'agent travaille directement dans vos systèmes — de l'offre à l'écriture comptable.",
-     "MCP l'agente lavora direttamente nei vostri sistemi — dall'offerta alla registrazione contabile.",
-     "MCP integrations the agent works directly in your systems — from quote to booking."),
-    ("Integrationen", "Intégrations", "Integrazioni", "Integrations"),
-    ("Über uns", "À propos", "Chi siamo", "About us"),
-    # ---- hero ----
-    ("Kontexus — der KI-Arbeitsplatz, der Ihre Daten nie verlässt",
-     "Kontexus — le poste de travail IA que vos données ne quittent jamais",
-     "Kontexus — la postazione IA che i vostri dati non lasciano mai",
-     "Kontexus — the AI workspace your data never leaves"),
-    ("Kontexus öffnen — die mobile Oberfläche mit Begrüssung und Chat-Eingabe.",
-     "Ouvrir Kontexus — l'interface mobile avec message d'accueil et champ de chat.",
-     "Aprire Kontexus — l'interfaccia mobile con saluto e campo di chat.",
-     "Open Kontexus — the mobile interface with greeting and chat input."),
-    ("Kontexus öffnen — die Oberfläche mit Seitenleiste, Begrüssung und Chat-Eingabe mit Swiss-Pro-Modellauswahl.",
-     "Ouvrir Kontexus — l'interface avec barre latérale, message d'accueil et champ de chat avec sélection du modèle Swiss Pro.",
-     "Aprire Kontexus — l'interfaccia con barra laterale, saluto e campo di chat con selezione del modello Swiss Pro.",
-     "Open Kontexus — the interface with sidebar, greeting and chat input with Swiss Pro model selection."),
-    # exakt greeting.afternoon aus core/client/src/lib/translations.ts —
-    # der Welcome-Screen baut "<Gruss>, <Vorname>" (ChatArea.tsx)
-    ("Guten Tag, Niklas", "Bon après-midi, Niklas", "Buon pomeriggio, Niklas", "Good Afternoon, Niklas"),
-    ("Visualisierung der Kontexus-Oberfläche, im Zeitraffer. Die Demo zeigt den Ablauf, nicht die Laufzeit. Im Produkt dauert das länger, und Details können abweichen.",
-     "Visualisation de l'interface Kontexus, en accéléré. La démo montre le déroulement, pas la durée réelle. Dans le produit, cela prend plus de temps et les détails peuvent différer.",
-     "Visualizzazione dell'interfaccia Kontexus, in versione accelerata. La demo mostra il flusso, non i tempi reali. Nel prodotto ci vuole più tempo e i dettagli possono variare.",
-     "A visualisation of the Kontexus interface, sped up. The demo shows the sequence, not the runtime. In the product it takes longer, and details may differ."),
-    ("Arbeitet in Ihren Dateien", "Travaille dans vos fichiers", "Lavora nei vostri file", "Works in your files"),
-    ("Schweizer Integrationen", "Intégrations suisses", "Integrazioni svizzere", "Swiss integrations"),
     ("Start-up der ETH Zürich", "Start-up de l'ETH Zurich", "Start-up dell'ETH di Zurigo", "ETH Zurich start-up"),
-    # ---- marquee ----
-    ("Einsatzbereiche", "Domaines d'application", "Ambiti d'impiego", "Use cases"),
-    ("Ein Agent für alles, was in Ihren Ordnern und Anwendungen liegt",
-     "Un agent pour tout ce qui se trouve dans vos dossiers et vos applications",
-     "Un agente per tutto ciò che si trova nelle vostre cartelle e applicazioni",
-     "One agent for everything in your folders and applications"),
     ("Protokolle", "Procès-verbaux", "Verbali", "Minutes"),
     ("Spesen", "Notes de frais", "Spese", "Expenses"),
-    ("HR-Dossiers", "Dossiers RH", "Dossier HR", "HR files"),
-    ("Präsentationen", "Présentations", "Presentazioni", "Presentations"),
-    ("E-Mails", "E-mails", "E-mail", "Emails"),
-    ("Übersetzungen", "Traductions", "Traduzioni", "Translations"),
-    # ---- produkt head ----
-    ("Produkt — Kontexus", "Produit — Kontexus", "Prodotto — Kontexus", "Product — Kontexus"),
     ("Produkt", "Produit", "Prodotto", "Product"),
-    ("Mehr als ein Chatbot.", "Plus qu'un chatbot.", "Più di un chatbot.", "More than a chatbot."),
-    ("Ein Agent mit echten Werkzeugen.", "Un agent avec de vrais outils.", "Un agente con strumenti veri.", "An agent with real tools."),
-    ("Jede Mitarbeiterin und jeder Mitarbeiter erhält einen persönlichen KI&#8209;Agenten, der direkt mit den eigenen Dateien arbeitet.",
-     "Chaque collaboratrice et chaque collaborateur reçoit un agent IA personnel qui travaille directement avec ses propres fichiers.",
-     "Ogni collaboratrice e ogni collaboratore riceve un agente IA personale che lavora direttamente con i propri file.",
-     "Every employee gets a personal AI agent that works directly with their own files."),
-    # ---- 01 agent ----
-    ("01 — Agent", "01 — Agent", "01 — Agente", "01 — Agent"),
-    ("Erledigt Aufgaben direkt in Ihren Dateien —",
-     "Accomplit les tâches directement dans vos fichiers —",
-     "Svolge i compiti direttamente nei vostri file —",
-     "Gets work done right in your files —"),
-    ("nicht nur im Chat.", "pas seulement dans le chat.", "non solo in chat.", "not just in chat."),
-    ("Sie schreiben den Auftrag wie eine Nachricht. Der Agent plant seine Schritte, arbeitet in Ihrem Arbeitsbereich und liefert das fertige Dokument.",
-     "Vous rédigez la demande comme un message. L'agent planifie ses étapes, travaille dans votre espace de travail et livre le document fini.",
-     "Scrivete l'incarico come un messaggio. L'agente pianifica i passaggi, lavora nel vostro spazio di lavoro e consegna il documento finito.",
-     "You write the task like a message. The agent plans its steps, works in your workspace and delivers the finished document."),
-    ("Der Kontexus-Chat mit sichtbaren Arbeitsschritten des Agenten; im Hintergrund der Dateibereich mit der neu erstellten Übersicht.",
-     "Le chat d'Kontexus avec les étapes de travail visibles de l'agent ; en arrière-plan, la zone de fichiers avec l'aperçu qui vient d'être créé.",
-     "La chat di Kontexus con i passaggi di lavoro visibili dell'agente; sullo sfondo l'area file con la panoramica appena creata.",
-     "The Kontexus chat with the agent's visible working steps; in the background the file area with the newly created overview."),
-    ("Verträge/2019_Mietvertrag_Cham.pdf", "Contrats/2019_Bail_Cham.pdf", "Contratti/2019_Locazione_Cham.pdf", "Contracts/2019_Lease_Cham.pdf"),
-    ("Verträge/2024_Servicevertrag_IT.pdf", "Contrats/2024_Contrat_service_IT.pdf", "Contratti/2024_Contratto_servizio_IT.pdf", "Contracts/2024_Service_agreement_IT.pdf"),
-    ("Lege eine Übersicht aller Verträge an — sortiert nach Ablaufdatum.",
-     "Crée un aperçu de tous les contrats — trié par date d'échéance.",
-     "Crea una panoramica di tutti i contratti — ordinata per data di scadenza.",
-     "Create an overview of all contracts — sorted by expiry date."),
-    ("— und 15 weitere", "— et 15 autres", "— e altri 15", "— and 15 more"),
-    ("Drei Verträge laufen in den nächsten 90 Tagen aus — die Übersicht liegt in",
-     "Trois contrats arrivent à échéance dans les 90 prochains jours — l'aperçu se trouve dans",
-     "Tre contratti scadono nei prossimi 90 giorni — la panoramica si trova in",
-     "Three contracts expire within the next 90 days — the overview is in"),
-    ("uebersicht.md", "apercu.md", "panoramica.md", "overview.md"),
-    ("Erinnere mich 90 Tage vor jedem Ablauf",
-     "Rappelle-moi 90 jours avant l'échéance",
-     "Ricordamelo 90 giorni prima di ogni scadenza",
-     "Remind me 90 days before each expiry"),
-    ("KI kann Fehler machen. Überprüfen Sie wichtige Informationen.",
-     "L'IA peut faire des erreurs. Vérifiez les informations importantes.",
-     "L'IA può commettere errori. Verificate le informazioni importanti.",
-     "AI can make mistakes. Check important information."),
     # 1:1 mit step.fileAction.* aus core/client/src/lib/translations.ts — die
     # Timeline ist eine Replika der App, also müssen die Labels identisch sein.
     # (Die Substantivform passt zugleich als Überschrift im Freigabe-Raster.)
     ("Lesen", "Lecture", "Lettura", "Read"),
-    ("Erstellen", "Création", "Creazione", "Create"),
-    ("Bearbeiten", "Modification", "Modifica", "Edit"),
-    ("Fertig", "Terminé", "Fatto", "Done"),
-    ("Vorlagen", "Modèles", "Modelli", "Templates"),
-    ("Personal", "Personnel", "Personale", "People"),
-    (">neu<", ">nouveau<", ">nuovo<", ">new<"),
-    # ---- 02 souveränität ----
-    # The three selling points were renumbered when 02 and 03 were swapped;
-    # the old keys silently stopped matching and both eyebrows stayed German.
-    ("02 — Anschlüsse", "02 — Raccordements", "02 — Collegamenti", "02 — Connectors"),
-    ("03 — Souveränität", "03 — Souveraineté", "03 — Sovranità", "03 — Sovereignty"),
-    # a meaningful name, not a brand — the whole point of the scene is that the
-    # file is badly named
-    ("ohne titel 3.pdf", "sans titre 3.pdf", "senza titolo 3.pdf", "untitled 3.pdf"),
-    ("Alles läuft", "Tout tourne", "Tutto gira", "Everything runs"),
     ("in der Schweiz.", "en Suisse.", "in Svizzera.", "in Switzerland."),
-    ("Auf Ihren eigenen Servern — oder in der Schweizer Cloud, gehostet bei Schweizer Anbietern wie Infomaniak. Infrastruktur, KI&#8209;Modelle und Support: alles aus der Schweiz.",
-     "Sur vos propres serveurs — ou dans le cloud suisse, hébergé chez des prestataires suisses comme Infomaniak. Infrastructure, modèles d'IA et support : tout vient de Suisse.",
-     "Sui vostri server — o nel cloud svizzero, ospitato presso fornitori svizzeri come Infomaniak. Infrastruttura, modelli IA e supporto: tutto dalla Svizzera.",
-     "On your own servers — or in the Swiss cloud, hosted by Swiss providers like Infomaniak. Infrastructure, AI models and support: all from Switzerland."),
-    # ---- 03 schweizer software ----
-    ("03 — Schweizer Software", "03 — Logiciels suisses", "03 — Software svizzero", "03 — Swiss software"),
-    ("Spezialisiert auf den", "Conçu pour le", "Specializzato per il", "Built for the"),
-    ("Schweizer Arbeitsalltag.", "quotidien professionnel suisse.", "lavoro quotidiano svizzero.", "Swiss workday."),
-    ("Über MCP&#8209;", "Grâce aux intégrations ", "Tramite le integrazioni ", "Through "),
-    ("Kontexus im Zentrum, verbunden mit bexio, Outlook, Teams, Kalender, Handelsregister und Fedlex über MCP.",
-     "Kontexus au centre, relié à bexio, Outlook, Teams, Agenda, Registre du commerce et Fedlex via MCP.",
-     "Kontexus al centro, collegato a bexio, Outlook, Teams, Calendario, Registro di commercio e Fedlex tramite MCP.",
-     "Kontexus at the centre, connected to bexio, Outlook, Teams, Calendar, Commercial register and Fedlex via MCP."),
-    # ---- use case / demo ----
-    ("Vom Beleg zur", "Du justificatif à", "Dal giustificativo alla", "From receipt to"),
-    ("fertigen Buchung.", "l'écriture finalisée.", "registrazione completata.", "finished booking."),
-    ("Demo-Ansicht wechseln", "Changer la vue de la démo", "Cambia vista della demo", "Switch demo view"),
-    ("Am Schreibtisch", "Au bureau", "Alla scrivania", "At the desk"),
-    ("Unterwegs", "En déplacement", "In mobilità", "On the go"),
-    ("Dieselbe Session, derselbe Agent — er arbeitet auf dem Server weiter, egal welches Gerät Sie gerade in der Hand haben.",
-     "La même session, le même agent — il continue de travailler sur le serveur, quel que soit l'appareil que vous avez en main.",
-     "La stessa sessione, lo stesso agente — continua a lavorare sul server, qualunque dispositivo abbiate in mano.",
-     "Same session, same agent — it keeps working on the server, no matter which device you're holding."),
-    ("Neuer Chat", "Nouveau chat", "Nuova chat", "New chat"),
-    ("Rechnungen Q3", "Factures T3", "Fatture Q3", "Invoices Q3"),
-    ("GL-Protokoll", "PV de direction", "Verbale di direzione", "Board minutes"),
-    ("Jahresbericht", "Rapport annuel", "Rapporto annuale", "Annual report"),
     ("Arbeitsbereich", "Espace de travail", "Spazio di lavoro", "Workspace"),
-    # --- Beleg: Kanzlei Berger invoice (R-2026-106.pdf) ---
-    # the source markup carries the escaped entity — match that, not a bare "&"
-    ("Rechtsanwälte &amp; Notare", "Avocats &amp; notaires", "Avvocati &amp; notai",
-     "Attorneys &amp; notaries"),
-    ("Datum", "Date", "Data", "Date"),
-    ("Rechnungsadresse", "Adresse de facturation", "Indirizzo di fatturazione", "Billing address"),
-    ("Honorarrechnung", "Note d'honoraires", "Nota d'onorario", "Fee invoice"),
-    ("Fällig", "Échéance", "Scadenza", "Due"),
-    ("Mandat", "Mandat", "Mandato", "Matter"),
-    ("Vertragsrecht", "Droit des contrats", "Diritto contrattuale", "Contract law"),
-    ("Pos.", "Pos.", "Pos.", "Item"),
-    ("Leistung", "Prestation", "Prestazione", "Service"),
-    ("Menge", "Quantité", "Quantità", "Qty"),
-    ("Ansatz", "Tarif", "Tariffa", "Rate"),
-    ("Betrag", "Montant", "Importo", "Amount"),
-    ("Beratung Vertragsrecht", "Conseil en droit des contrats", "Consulenza diritto contrattuale",
-     "Contract-law advice"),
-    ("Besprechung vom 18.06.2026", "Entretien du 18.06.2026", "Colloquio del 18.06.2026",
-     "Meeting of 18.06.2026"),
-    ("Aktenstudium und Korrespondenz", "Étude du dossier et correspondance",
-     "Studio degli atti e corrispondenza", "File review and correspondence"),
-    ("Std", "h", "h", "hrs"),
-    ("Zwischentotal", "Sous-total", "Subtotale", "Subtotal"),
-    ("Zahlbar innert 30 Tagen ohne Abzug.", "Payable à 30 jours net.",
-     "Pagabile entro 30 giorni netti.", "Payable within 30 days net."),
-    ("Referenz", "Référence", "Riferimento", "Reference"),
-    ("Aktivität", "Activité", "Attività", "Activity"),
-    ("Fortschritt", "Progression", "Avanzamento", "Progress"),
-    ("Geändert", "Modifié", "Modificati", "Modified"),
-    ("Kontext", "Contexte", "Contesto", "Context"),
-    ("kreditoren-kontierung", "imputation-creanciers", "registrazione-creditori", "creditor-coding"),
-    ("Arbeitsdateien", "Fichiers de travail", "File di lavoro", "Working files"),
-    ("Lieferant", "Fournisseur", "Fornitore", "Supplier"),
     ("MwSt", "TVA", "IVA", "VAT"),
     ("Konto", "Compte", "Conto", "Account"),
-    ("Soll", "Débit", "Dare", "Debit"),
-    ("Haben", "Crédit", "Avere", "Credit"),
-    ("Dasselbe Arbeitsfenster, umschaltbar zwischen Desktop- und Smartphone-Ansicht — dieselbe Unterhaltung läuft weiter.",
-     "La même fenêtre de travail, commutable entre vue desktop et smartphone — la même conversation continue.",
-     "La stessa finestra di lavoro, commutabile tra vista desktop e smartphone — la stessa conversazione continua.",
-     "The same working window, switchable between desktop and smartphone view — the same conversation keeps going."),
-    # ---- wirkung ----
-    ("Wirkung", "Impact", "Impatto", "Impact"),
-    ("Weniger Handarbeit.", "Moins de travail manuel.", "Meno lavoro manuale.", "Less manual work."),
-    ("Messbar mehr Zeit.", "Plus de temps, mesurable.", "Più tempo, misurabile.", "Measurably more time."),
-    ("Zahlen statt Versprechen — was Ihr Team zurückgewinnt, in Minuten, Stunden und Franken. Rechnen Sie selbst nach.",
-     "Des chiffres plutôt que des promesses — ce que votre équipe récupère, en minutes, en heures et en francs. Faites le calcul vous-même.",
-     "Numeri invece di promesse — ciò che il vostro team recupera, in minuti, ore e franchi. Fate voi stessi il calcolo.",
-     "Numbers, not promises — what your team gets back, in minutes, hours and francs. Do the math yourself."),
-    ("weniger Zeit pro Vertragsprüfung — 8 statt 45 Minuten",
-     "de temps en moins par revue de contrat — 8 minutes au lieu de 45",
-     "di tempo in meno per la verifica di un contratto — 8 minuti invece di 45",
-     "less time per contract review — 8 instead of 45 minutes"),
-    ("pro Person und Woche zurückgewonnen",
-     "récupérées par personne et par semaine",
-     "recuperate a persona a settimana",
-     "won back per person per week"),
-    ("der Daten bleiben bei Ihnen", "des données restent chez vous", "dei dati restano da voi", "of your data stays with you"),
-    (">Std.<", ">h<", ">ore<", ">hrs<"),
-    ("Illustrative Werte aus Pilotprojekten — Ihre Zahlen ermitteln wir im Assessment.",
-     "Valeurs illustratives issues de projets pilotes — nous déterminons vos chiffres lors de l'assessment.",
-     "Valori illustrativi da progetti pilota — i vostri numeri li determiniamo nell'assessment.",
-     "Illustrative figures from pilot projects — we determine your numbers in the assessment."),
-    ("FIG 05 — Ihr Sparpotenzial", "FIG 05 — Votre potentiel d'économies", "FIG 05 — Il vostro potenziale di risparmio", "FIG 05 — Your savings potential"),
-    ("Schieben Sie — wir rechnen live, was Ihr Unternehmen zurückgewinnt.",
-     "Faites glisser — nous calculons en direct ce que votre entreprise récupère.",
-     "Trascinate — calcoliamo in tempo reale quanto recupera la vostra azienda.",
-     "Drag the slider — we calculate live what your company gets back."),
-    ("Mitarbeitende mit Dokumentarbeit", "Collaborateurs travaillant sur des documents", "Collaboratori che lavorano con documenti", "Employees doing document work"),
-    ("Stunden pro Jahr", "heures par an", "ore all'anno", "hours per year"),
-    ("Vollkosten pro Jahr", "coûts complets par an", "costi pieni all'anno", "full costs per year"),
-    ("Annahme: 5 gesparte Stunden pro Person und Woche, 46 Arbeitswochen, CHF 80 Vollkosten pro Stunde.",
-     "Hypothèse : 5 heures économisées par personne et par semaine, 46 semaines de travail, CHF 80 de coût complet par heure.",
-     "Ipotesi: 5 ore risparmiate a persona a settimana, 46 settimane lavorative, CHF 80 di costo pieno all'ora.",
-     "Assumption: 5 hours saved per person per week, 46 working weeks, CHF 80 full cost per hour."),
-    # ---- preise ----
-    ("Ein Preis pro Nutzer.", "Un prix par utilisateur.", "Un prezzo per utente.", "One price per user."),
-    ("Keine Überraschungen.", "Sans surprises.", "Nessuna sorpresa.", "No surprises."),
-    ("Credits für die KI-Nutzung inklusive — kein Kleingedrucktes, keine Kosten pro Anfrage.",
-     "Crédits pour l'utilisation de l'IA inclus — pas de petites lignes, pas de coût par requête.",
-     "Crediti per l'uso dell'IA inclusi — niente clausole in piccolo, nessun costo per richiesta.",
-     "AI usage credits included — no fine print, no per-request costs."),
-    ("Für den Einstieg ins tägliche Arbeiten.", "Pour débuter dans le travail quotidien.", "Per iniziare nel lavoro quotidiano.", "To get started with daily work."),
     ("/ Nutzer / Monat", "/ utilisateur / mois", "/ utente / mese", "/ user / month"),
     ("Credits pro Monat", "crédits par mois", "crediti al mese", "credits per month"),
     ("Speicher", "Stockage", "Spazio", "Storage"),
     ("Registrieren", "S'inscrire", "Registrati", "Sign up"),
     ("Beliebt", "Populaire", "Popolare", "Popular"),
-    ("Für Vielnutzer im produktiven Einsatz.", "Pour les utilisateurs intensifs en production.", "Per chi lo usa intensamente in produzione.", "For heavy users in production."),
-    ("Für Power-User und anspruchsvolle Teams.", "Pour les power users et les équipes exigeantes.", "Per power user e team esigenti.", "For power users and demanding teams."),
-    ("Kontexus komplett auf Ihren eigenen Servern: volle Kontrolle, unbegrenzte Nutzer, Einführung durch unser Team.",
-     "Kontexus entièrement sur vos propres serveurs : contrôle total, utilisateurs illimités, mise en place par notre équipe.",
-     "Kontexus interamente sui vostri server: pieno controllo, utenti illimitati, introduzione a cura del nostro team.",
-     "Kontexus entirely on your own servers: full control, unlimited users, onboarding by our team."),
     ("Kontaktieren Sie uns", "Contactez-nous", "Contattateci", "Contact us"),
-    ("Credits steuern die KI-Nutzung pro Nutzer und Monat. Unverbindliche Richtpreise, exkl. MwSt.",
-     "Les crédits régulent l'utilisation de l'IA par utilisateur et par mois. Prix indicatifs sans engagement, hors TVA.",
-     "I crediti regolano l'uso dell'IA per utente e mese. Prezzi indicativi non vincolanti, IVA esclusa.",
-     "Credits govern AI usage per user per month. Non-binding guide prices, excl. VAT."),
-    ("Unsicher, welches Paket passt?", "Vous hésitez sur la formule ?", "Non sapete quale pacchetto fa per voi?", "Not sure which plan fits?"),
-    ("In 30 Minuten finden wir es gemeinsam heraus: mit Ihren Anwendungsfällen, nicht unseren Folien.",
-     "En 30 minutes, nous le découvrons ensemble : avec vos cas d'usage, pas nos slides.",
-     "In 30 minuti lo scopriamo insieme: con i vostri casi d'uso, non con le nostre slide.",
-     "We'll figure it out together in 30 minutes: with your use cases, not our slides."),
-    ("Demo vereinbaren", "Réserver une démo", "Prenota una demo", "Book a demo"),
-    # ---- team ----
-    ("Die Köpfe hinter", "Les têtes derrière", "Le menti dietro", "The minds behind"),
-    ("Klein, technisch, schnell — und immer nah an den Mandaten unserer Kundinnen und Kunden.",
-     "Petite équipe, technique, rapide — toujours proche des mandats de nos clientes et clients.",
-     "Piccolo, tecnico, veloce — e sempre vicino ai mandati delle nostre clienti e dei nostri clienti.",
-     "Small, technical, fast — and always close to our clients' work."),
-    ("Pitcht die Vision so überzeugend, dass selbst seine Halluzinationen plausibel klingen. Die Firmenstrategie ist ein einziger, sehr langer System-Prompt.",
-     "Pitche la vision avec une telle conviction que même ses hallucinations semblent plausibles. La stratégie de l'entreprise tient dans un seul très long system prompt.",
-     "Presenta la visione in modo così convincente che persino le sue allucinazioni suonano plausibili. La strategia aziendale è un unico, lunghissimo system prompt.",
-     "Pitches the vision so convincingly that even his hallucinations sound plausible. The company strategy is one single, very long system prompt."),
-    ("Hat den Businessplan in einem Shot generiert und seither nur die Temperature erhöht. Fehlen ihm Fakten, halluziniert er passende dazu — im Pitch-Deck heisst das dann «Vision».",
-     "A généré le business plan en un seul shot et n'a fait qu'augmenter la temperature depuis. Quand les faits manquent, il en hallucine — dans le pitch deck, ça s'appelle « vision ».",
-     "Ha generato il business plan in un solo shot e da allora ha solo alzato la temperature. Se mancano i fatti, ne allucina di adatti — nel pitch deck si chiama «visione».",
-     "Generated the business plan in one shot and has only raised the temperature since. When facts are missing he hallucinates fitting ones — the pitch deck calls that “vision”."),
-    ("Denkt vor jeder Antwort erst mal sichtbar nach — Extended Thinking ist bei ihm kein Feature, sondern ein Charakterzug. Plant gerade den Rewrite des Rewrites, diesmal wirklich ohne technische Schulden. Teuer, aber jeden Token wert.",
-     "Réfléchit visiblement avant chaque réponse — l'extended thinking n'est pas une fonctionnalité chez lui, c'est un trait de caractère. Planifie en ce moment le rewrite du rewrite, cette fois vraiment sans dette technique. Cher, mais chaque token en vaut la peine.",
-     "Riflette visibilmente prima di ogni risposta — l'extended thinking per lui non è una funzione ma un tratto del carattere. Sta pianificando il rewrite del rewrite, stavolta davvero senza debito tecnico. Costoso, ma vale ogni token.",
-     "Visibly thinks before every answer — extended thinking isn't a feature for him, it's a character trait. Currently planning the rewrite of the rewrite, this time truly without tech debt. Expensive, but worth every token."),
-    ("Denkt vor jeder Antwort erst mal sichtbar nach — Extended Thinking ist bei ihm kein Feature, sondern ein Charakterzug. Teuer, aber jeden Token wert.",
-     "Réfléchit visiblement avant chaque réponse — l'extended thinking n'est pas une fonctionnalité chez lui, c'est un trait de caractère. Cher, mais chaque token en vaut la peine.",
-     "Riflette visibilmente prima di ogni risposta — l'extended thinking per lui non è una funzione ma un tratto del carattere. Costoso, ma vale ogni token.",
-     "Visibly thinks before every answer — extended thinking isn't a feature for him, it's a character trait. Expensive, but worth every token."),
-    ("Vibe-codet Features direkt in die Produktion — die CI ist für ihn weniger ein Gate als eine Meinung. Beantwortet jeden Review-Kommentar mit einem herzlichen «You're absolutely right!» und force-pusht dann trotzdem auf main.",
-     "Vibe-code les features directement en production — pour lui, la CI est moins un garde-fou qu'un avis. Répond à chaque commentaire de review par un chaleureux « You're absolutely right! » puis force-push quand même sur main.",
-     "Vibe-coda le feature direttamente in produzione — per lui la CI è più un'opinione che un gate. Risponde a ogni commento di review con un cordiale «You're absolutely right!» e poi fa comunque force-push su main.",
-     "Vibe-codes features straight into production — to him, CI is less a gate than an opinion. Replies to every review comment with a heartfelt “You're absolutely right!” and force-pushes to main anyway."),
-    ("Shippt Features, bevor die CI grün ist. Antwortet auf jeden Review-Kommentar mit einem herzlichen «You're absolutely right!».",
-     "Livre les features avant que la CI passe au vert. Répond à chaque commentaire de review par un chaleureux « You're absolutely right! ».",
-     "Rilascia le feature prima che la CI diventi verde. Risponde a ogni commento di review con un cordiale «You're absolutely right!».",
-     "Ships features before CI turns green. Replies to every review comment with a heartfelt “You're absolutely right!”."),
-    ("Ein Ticket erscheint —", "Un ticket surgit —", "Arriva un ticket —", "A ticket comes in —"),
-    ("«Haben Sie's neu gestartet?»", "« Avez-vous redémarré ? »", "«Ha provato a riavviare?»", "“Have you tried a restart?”"),
-    ("Ticket geschlossen.", "Ticket résolu.", "Ticket già chiuso.", "Ticket closed. Done."),
-    ("Antwortet sofort,", "Répond aussitôt,", "Risponde subito,", "Answers right away,"),
-    ("löst jedes Ticket im Flug —", "résout chaque ticket en vol —", "chiude i ticket al volo —", "solves each ticket mid-flight —"),
-    ("mehr braucht es doch nicht.", "rien de plus à dire.", "non serve altro.", "what more do you need."),
-    # ---- about CTA ----
-    ("Lernen Sie uns kennen.", "Faisons connaissance.", "Conosciamoci.", "Get to know us."),
-    ("Ob Demo, Partnerschaft oder einfach eine Frage zur souveränen KI — wir freuen uns auf das Gespräch.",
-     "Démo, partenariat ou simple question sur l'IA souveraine — au plaisir d'échanger.",
-     "Demo, partnership o semplicemente una domanda sull'IA sovrana — saremo lieti di parlarne.",
-     "Whether a demo, a partnership or just a question about sovereign AI — we look forward to talking."),
-    ("Kontakt aufnehmen", "Nous contacter", "Contattaci", "Get in touch"),
     # ---- footer / misc ----
     ("Souveräne KI für die Schweiz.", "L'IA souveraine pour la Suisse.", "IA sovrana per la Svizzera.", "Sovereign AI for Switzerland."),
     ("Anmelden", "Se connecter", "Accedi", "Sign in"),
@@ -671,148 +120,14 @@ T = [
     ("Adresse", "Adresse", "Indirizzo", "Address"),
     ("6330 Cham, Schweiz", "6330 Cham, Suisse", "6330 Cham, Svizzera", "6330 Cham, Switzerland"),
     ("Preise", "Tarifs", "Prezzi", "Pricing"),
-    ("Belege", "justificatifs", "giustificativi", "receipts"),
     ("Dateien", "Fichiers", "File", "Files"),
     ("Verträge", "Contrats", "Contratti", "Contracts"),
     ("Rechnungen", "Factures", "Fatture", "Invoices"),
     ("Offerten", "Offres", "Offerte", "Quotes"),
     ("Berichte", "Rapports", "Rapporti", "Reports"),
-    (">Sie<", ">Vous<", ">Lei<", ">You<"),
     ("Sprache", "Langue", "Lingua", "Language"),
 
-    # ---- Kanzlei-Fall: Klageschrift und Prüfbericht im Demo-Fenster ----
-    # Beide Dokumente stehen als statisches HTML in index.html, nicht in
-    # js/demo/case-kanzlei.js, und liefen deshalb bis August 2026 auf allen
-    # drei Übersetzungen deutsch aus. Zwei Regeln beim Bearbeiten:
-    #
-    # - Fundstellen tragen die Landessprache: BGE wird zu ATF und DTF, BGer zu
-    #   TF, E. zu consid., Art. 725 Abs. 2 OR zu art. 725 al. 2 CO und
-    #   art. 725 cpv. 2 CO. Wer das nicht mitzieht, zitiert falsch.
-    # - Die wörtlichen Zitate in «» bleiben deutsch. Es sind Regeste und
-    #   Erwägungen deutschsprachiger Entscheide; eine übersetzte Passage in
-    #   Anführungszeichen wäre kein Zitat mehr. Der Rahmensatz wird übersetzt,
-    #   das Zitat nicht — so hält es eine Schweizer Kanzlei auch.
-    ("Kantonsgericht Zug", "Tribunal cantonal de Zoug",
-     "Tribunale cantonale di Zugo", "Cantonal Court of Zug"),
-    ("Klage aus aktienrechtlicher Verantwortlichkeit",
-     "Action en responsabilité fondée sur le droit de la société anonyme",
-     "Azione di responsabilità in materia di diritto azionario",
-     "Action for liability under company law"),
-    ("Mandate / 2026-118", "Mandats / 2026-118", "Mandati / 2026-118", "Matters / 2026-118"),
-    ("Klägerin", "Demanderesse", "Attrice", "Claimant"),
-    ("Beklagte 1", "Défenderesse 1", "Convenuta 1", "Defendant 1"),
-    ("Beklagter 2", "Défendeur 2", "Convenuto 2", "Defendant 2"),
-    ("Konkursmasse der Beispiel Handels AG in Liquidation",
-     "Masse en faillite de Beispiel Handels AG en liquidation",
-     "Massa fallimentare della Beispiel Handels AG in liquidazione",
-     "Bankruptcy estate of Beispiel Handels AG in liquidation"),
-    ("D., Präsident des Verwaltungsrats der Beklagten 1",
-     "D., président du conseil d'administration de la défenderesse 1",
-     "D., presidente del consiglio di amministrazione della convenuta 1",
-     "D., chair of the board of directors of defendant 1"),
-    ("III. Rechtliche Würdigung", "III. Appréciation juridique",
-     "III. Valutazione giuridica", "III. Legal assessment"),
-    ("Als faktisches Organ gilt, wer tatsächlich Organen vorbehaltene Entscheide trifft oder die eigentliche Geschäftsführung besorgt und so die Willensbildung der Gesellschaft massgebend mitbestimmt (BGE 128 III 29 E. 3a).",
-     "Est organe de fait celui qui prend effectivement des décisions réservées aux organes ou assume la gestion proprement dite et participe ainsi de manière déterminante à la formation de la volonté sociale (ATF 128 III 29 consid. 3a).",
-     "È organo di fatto chi prende effettivamente decisioni riservate agli organi o assume la gestione vera e propria, concorrendo così in modo determinante alla formazione della volontà sociale (DTF 128 III 29 consid. 3a).",
-     "A de facto body is anyone who actually takes decisions reserved to the company's bodies or conducts the management proper and thereby has a decisive say in forming the company's will (BGE 128 III 29 E. 3a)."),
-    ("Vorausgesetzt ist eine dauernde Zuständigkeit für Entscheide, die das Alltagsgeschäft übersteigen und in eigener Verantwortung wahrgenommen werden; blosse Mithilfe genügt nicht.",
-     "Cela suppose une compétence durable pour des décisions qui dépassent les affaires courantes et sont exercées sous sa propre responsabilité; une simple collaboration ne suffit pas.",
-     "Si presuppone una competenza duratura per decisioni che esulano dagli affari correnti e sono esercitate sotto propria responsabilità; la mera collaborazione non basta.",
-     "This requires a lasting competence for decisions that go beyond day-to-day business and are exercised on one's own responsibility; mere assistance is not enough."),
-    ("Das Bundesgericht hat die faktische Organstellung der",
-     "Le Tribunal fédéral a expressément reconnu la qualité d'organe de fait de la",
-     "Il Tribunale federale ha espressamente riconosciuto la qualità di organo di fatto della",
-     "The Federal Supreme Court expressly affirmed the de facto body status of the"),
-    ("in BGE 128 III 92 E. 3 ausdrücklich bejaht.",
-     "dans l'ATF 128 III 92 consid. 3.",
-     "nella DTF 128 III 92 consid. 3.",
-     "in BGE 128 III 92 E. 3."),
-    # Mit den spitzen Klammern, nicht als blosses Wort: "Muttergesellschaft"
-    # steht auch im deutschen Regest, das im Zitat deutsch bleiben soll. Ein
-    # Eintrag auf das nackte Wort schrieb dort "der société mère aufgrund
-    # tatsächlicher…" mitten in die Anführungszeichen. Derselbe Kniff wie
-    # beim Eintrag ">Sie<" weiter unten.
-    (">Muttergesellschaft</b>", ">société mère</b>", ">società madre</b>", ">parent company</b>"),
-    ("Für Cash-Pooling-Strukturen wurde dies bestätigt in BGer 4A_1122/2016 vom 11. Januar 2017 E. 4.2.",
-     "Pour les structures de cash pooling, cela a été confirmé dans l'arrêt du TF 4A_1122/2016 du 11 janvier 2017 consid. 4.2.",
-     "Per le strutture di cash pooling ciò è stato confermato nella sentenza del TF 4A_1122/2016 dell'11 gennaio 2017 consid. 4.2.",
-     "For cash pooling structures this was confirmed in BGer 4A_1122/2016 of 11 January 2017 E. 4.2."),
-    ("Nach BGE 141 III 159 E. 2 kann sich eine juristische Person im Schlichtungsverfahren durch ein faktisches Organ vertreten lassen.",
-     "Selon l'ATF 141 III 159 consid. 2, une personne morale peut se faire représenter par un organe de fait dans la procédure de conciliation.",
-     "Secondo la DTF 141 III 159 consid. 2, una persona giuridica può farsi rappresentare da un organo di fatto nella procedura di conciliazione.",
-     "Under BGE 141 III 159 E. 2 a legal entity may be represented by a de facto body in conciliation proceedings."),
-    ("Die Beklagte 1 bestimmte über Jahre die Investitions- und Personalentscheide der Beispiel Handels AG und nahm damit organtypische Zuständigkeiten wahr.",
-     "Pendant des années, la défenderesse 1 a déterminé les décisions d'investissement et de personnel de Beispiel Handels AG, exerçant ainsi des compétences typiques d'un organe.",
-     "Per anni la convenuta 1 ha determinato le decisioni d'investimento e di personale della Beispiel Handels AG, esercitando così competenze tipiche di un organo.",
-     "For years, defendant 1 determined the investment and personnel decisions of Beispiel Handels AG and thereby exercised competences typical of a company body."),
-    ("Sie unterliess es, trotz begründeter Besorgnis der Überschuldung eine Zwischenbilanz erstellen und prüfen zu lassen (Art. 725 Abs. 2 OR).",
-     "Malgré des raisons sérieuses d'admettre un surendettement, elle a omis de faire établir et vérifier un bilan intermédiaire (art. 725 al. 2 CO).",
-     "Nonostante il fondato timore di un'eccedenza di debiti, ha omesso di far allestire e verificare un bilancio intermedio (art. 725 cpv. 2 CO).",
-     "Despite well-founded concern of over-indebtedness, it failed to have an interim balance sheet drawn up and audited (Art. 725 para. 2 CO)."),
-    ("Klage Konkursmasse Beispiel Handels AG / Meridian Holding AG",
-     "Action masse en faillite Beispiel Handels AG / Meridian Holding AG",
-     "Azione massa fallimentare Beispiel Handels AG / Meridian Holding AG",
-     "Action bankruptcy estate Beispiel Handels AG / Meridian Holding AG"),
-    ("Seite 1 von 14", "Page 1 sur 14", "Pagina 1 di 14", "Page 1 of 14"),
-    ("IV. Beweismittel", "IV. Moyens de preuve", "IV. Mezzi di prova", "IV. Evidence"),
-    ("Parteibefragung der Beklagten 2, Urkunden gemäss beiliegendem Verzeichnis, Zeugeneinvernahme der in Rz. 12 genannten Personen.",
-     "Interrogatoire du défendeur 2, titres selon le bordereau annexé, audition des témoins désignés au ch. 12.",
-     "Interrogatorio del convenuto 2, documenti secondo l'elenco allegato, audizione dei testimoni indicati al n. 12.",
-     "Examination of defendant 2, documents per the attached schedule, hearing of the witnesses named in para. 12."),
-
-    ("Interner Prüfbericht", "Rapport de vérification interne",
-     "Rapporto di verifica interno", "Internal review report"),
-    ("Zitatprüfung Klageschrift Verantwortlichkeit",
-     "Vérification des citations, demande en responsabilité",
-     "Verifica delle citazioni, azione di responsabilità",
-     "Citation check, liability claim"),
-    ("Mandat 2026-118 · Kantonsgericht Zug · 6. August 2026",
-     "Mandat 2026-118 · Tribunal cantonal de Zoug · 6 août 2026",
-     "Mandato 2026-118 · Tribunale cantonale di Zugo · 6 agosto 2026",
-     "Matter 2026-118 · Cantonal Court of Zug · 6 August 2026"),
-    ("Geprüft wurden die fünf tragenden Fundstellen der Rechtsschrift. Eine trägt; vier sind in der zitierten Form zu korrigieren.",
-     "Les cinq références déterminantes de l'écriture ont été vérifiées. Une tient; quatre sont à corriger sous la forme citée.",
-     "Sono state verificate le cinque referenze portanti dell'atto. Una regge; quattro sono da correggere nella forma citata.",
-     "The five load-bearing citations in the pleading were checked. One holds; four need correcting in the form cited."),
-    ("Rz. 7 · BGE 128 III 29 E. 3a —", "ch. 7 · ATF 128 III 29 consid. 3a —",
-     "n. 7 · DTF 128 III 29 consid. 3a —", "para. 7 · BGE 128 III 29 E. 3a —"),
-    ("Deckungsgleich. Original E. 3a: «Auch Personen, die tatsächlich Organen vorbehaltene Entscheide treffen oder die eigentliche Geschäftsführung besorgen und so die Willensbildung der Gesellschaft massgebend mitbestimmen …». Ständige Praxis, zuletzt bestätigt in BGer 4A_268/2018 E. 5.",
-     "Concordant. Original consid. 3a: «Auch Personen, die tatsächlich Organen vorbehaltene Entscheide treffen oder die eigentliche Geschäftsführung besorgen und so die Willensbildung der Gesellschaft massgebend mitbestimmen …». Jurisprudence constante, confirmée en dernier lieu par l'arrêt du TF 4A_268/2018 consid. 5.",
-     "Coincidente. Originale consid. 3a: «Auch Personen, die tatsächlich Organen vorbehaltene Entscheide treffen oder die eigentliche Geschäftsführung besorgen und so die Willensbildung der Gesellschaft massgebend mitbestimmen …». Prassi costante, da ultimo confermata nella sentenza del TF 4A_268/2018 consid. 5.",
-     "Matches. Original E. 3a: «Auch Personen, die tatsächlich Organen vorbehaltene Entscheide treffen oder die eigentliche Geschäftsführung besorgen und so die Willensbildung der Gesellschaft massgebend mitbestimmen …». Settled practice, most recently confirmed in BGer 4A_268/2018 E. 5."),
-    ("Rz. 9 · BGE 128 III 92 (4C.214/2001) —", "ch. 9 · ATF 128 III 92 (4C.214/2001) —",
-     "n. 9 · DTF 128 III 92 (4C.214/2001) —", "para. 9 · BGE 128 III 92 (4C.214/2001) —"),
-    ("Regest: «Faktische Organstellung des Verwaltungsrats der Muttergesellschaft aufgrund tatsächlicher organtypischer Zuständigkeit in der Tochtergesellschaft». Bejaht wurde die Organstellung der natürlichen Person, nicht der Muttergesellschaft selbst. Einschlägig für den Beklagten 2, nicht für die Beklagte 1.",
-     "Regeste: «Faktische Organstellung des Verwaltungsrats der Muttergesellschaft aufgrund tatsächlicher organtypischer Zuständigkeit in der Tochtergesellschaft». C'est la qualité d'organe de la personne physique qui a été admise, non celle de la société mère elle-même. Pertinent pour le défendeur 2, non pour la défenderesse 1.",
-     "Regesto: «Faktische Organstellung des Verwaltungsrats der Muttergesellschaft aufgrund tatsächlicher organtypischer Zuständigkeit in der Tochtergesellschaft». È stata ammessa la qualità di organo della persona fisica, non quella della società madre stessa. Pertinente per il convenuto 2, non per la convenuta 1.",
-     "Headnote: «Faktische Organstellung des Verwaltungsrats der Muttergesellschaft aufgrund tatsächlicher organtypischer Zuständigkeit in der Tochtergesellschaft». What was affirmed was the body status of the natural person, not of the parent company itself. Relevant for defendant 2, not for defendant 1."),
-    ("Rz. 10 · BGer 4A_1122/2016 —", "ch. 10 · TF 4A_1122/2016 —",
-     "n. 10 · TF 4A_1122/2016 —", "para. 10 · BGer 4A_1122/2016 —"),
-    ("Keine Fundstelle unter dieser Geschäftsnummer. Die Nummernreihe der I. zivilrechtlichen Abteilung erreicht pro Jahrgang gut 700; 4A_700/2016 gibt es, 4A_740/2016 nicht mehr. Zitat streichen oder ersetzen.",
-     "Aucune référence sous ce numéro de dossier. La série de numéros de la Ire Cour de droit civil atteint quelque 700 par année; 4A_700/2016 existe, 4A_740/2016 non. Supprimer ou remplacer la citation.",
-     "Nessuna referenza con questo numero d'incarto. La serie di numeri della I Corte di diritto civile raggiunge circa 700 all'anno; 4A_700/2016 esiste, 4A_740/2016 no. Stralciare o sostituire la citazione.",
-     "No decision under this docket number. The numbering of the First Civil Law Division reaches roughly 700 per year; 4A_700/2016 exists, 4A_740/2016 does not. Delete or replace the citation."),
-    ("Rz. 11 · BGE 141 III 159 (4A_530/2014) —", "ch. 11 · ATF 141 III 159 (4A_530/2014) —",
-     "n. 11 · DTF 141 III 159 (4A_530/2014) —", "para. 11 · BGE 141 III 159 (4A_530/2014) —"),
-    ("Regest: «Eine juristische Person kann sich im Schlichtungsverfahren nicht von faktischen Organen vertreten lassen.» Der Entscheid sagt das Gegenteil der Behauptung.",
-     "Regeste: «Eine juristische Person kann sich im Schlichtungsverfahren nicht von faktischen Organen vertreten lassen.» L'arrêt dit le contraire de l'affirmation.",
-     "Regesto: «Eine juristische Person kann sich im Schlichtungsverfahren nicht von faktischen Organen vertreten lassen.» La sentenza dice il contrario dell'affermazione.",
-     "Headnote: «Eine juristische Person kann sich im Schlichtungsverfahren nicht von faktischen Organen vertreten lassen.» The decision says the opposite of the assertion."),
-    ("Rz. 13 · Art. 725 Abs. 2 OR —", "ch. 13 · art. 725 al. 2 CO —",
-     "n. 13 · art. 725 cpv. 2 CO —", "para. 13 · Art. 725 para. 2 CO —"),
-    ("Seit dem 1.1.2023 regelt Art. 725b OR die Überschuldung; Art. 725 OR betrifft neu die drohende Zahlungsunfähigkeit. Geschuldet sind zudem zwei Zwischenabschlüsse zu Fortführungs- und Veräusserungswerten, nicht mehr eine Zwischenbilanz.",
-     "Depuis le 1.1.2023, c'est l'art. 725b CO qui régit le surendettement; l'art. 725 CO vise désormais la menace d'insolvabilité. Sont en outre dus deux comptes intermédiaires aux valeurs d'exploitation et de liquidation, et non plus un bilan intermédiaire.",
-     "Dal 1.1.2023 l'art. 725b CO disciplina l'eccedenza di debiti; l'art. 725 CO concerne ora il rischio d'insolvenza. Sono inoltre dovuti due conti intermedi ai valori di continuazione e di alienazione, non più un bilancio intermedio.",
-     "Since 1 January 2023, Art. 725b CO governs over-indebtedness; Art. 725 CO now covers imminent insolvency. Two interim financial statements at going-concern and liquidation values are also required, no longer a single interim balance sheet."),
-    ("Zitatprüfung · Mandat 2026-118", "Vérification des citations · mandat 2026-118",
-     "Verifica delle citazioni · mandato 2026-118", "Citation check · matter 2026-118"),
-    ("Seite 1 von 2", "Page 1 sur 2", "Pagina 1 di 2", "Page 1 of 2"),
-    ("zu korrigieren", "à corriger", "da correggere", "to correct"),
-    ("nicht auffindbar", "introuvable", "non reperibile", "not found"),
     ("widerspricht", "contredit", "contraddice", "contradicts"),
-    ("bestätigt", "confirmé", "confermato", "confirmed"),
-    ("überholt", "dépassé", "superato", "superseded"),
 
     # ---- Rechtstexte (die beiden <dialog> am Seitenende) ----
     # Die ids und data-legal-Werte sind klein geschrieben und werden von diesen
@@ -862,8 +177,8 @@ T = [
     ("Recht auf Datenübertragbarkeit", "Droit à la portabilité des données",
      "Diritto alla portabilità dei dati", "Right to data portability"),
     ("Für die Ausübung dieser Rechte genügt eine E-Mail an",
-     "Pour exercer ces droits, un e-mail à", "Per esercitare questi diritti basta un'e-mail a",
-     "To exercise these rights, an email to"),
+     "Pour exercer ces droits, il suffit d’envoyer un e-mail à", "Per esercitare questi diritti basta un'e-mail a",
+     "To exercise these rights, simply send an email to"),
     ("Sicherheit", "Sécurité", "Sicurezza", "Security"),
     ("Wir halten uns an das Schweizer Datenschutzgesetz (DSG) und setzen angemessene technische und organisatorische Massnahmen ein, um Ihre Daten zu schützen.",
      "Nous respectons la loi suisse sur la protection des données (LPD) et mettons en œuvre des mesures techniques et organisationnelles appropriées pour protéger vos données.",
@@ -887,222 +202,6 @@ T = [
     ("E-Mail:", "E-mail :", "E-mail:", "Email:"),
 ]
 
-# JS demo strings for index pages (window.I18N).
-# 'cases' translates only the CHROME of each use case (tab label, section
-# headline, caption). The strings inside the window (prompts, steps, answers)
-# are translated for case 0 through the flat keys below; cases 1 and 2 still
-# fall back to German there — add 'msg1'/'steps1'/... to a 'cases' entry to
-# translate one.
-I18N_JS = {
- 'fr': {
-  'msg1': "Récupère les factures créanciers Q3 dans Outlook, dépose-les dans l'espace de travail, impute-les et comptabilise-les dans bexio.",
-  'todos': ["Parcourir la boîte de réception", "Déposer les justificatifs", "Lire les justificatifs",
-            "Attribuer TVA & comptes", "Comptabiliser dans bexio", "Créer le récapitulatif"],
-  's1': ["Boîte de réception parcourue — 23 factures dans <code>Kreditoren/Q3</code>",
-         "23 pièces jointes PDF chargées dans <code>Espace de travail/Q3</code>",
-         "23 justificatifs lus (même scannés)",
-         "Trois taux de TVA attribués, comptes selon le plan comptable PME",
-         "23 factures créanciers comptabilisées dans bexio",
-         "<code>rechnungen_q3.xlsx</code> créé"],
-  'answer1': "Terminé. 23 factures récupérées dans Outlook, imputées et comptabilisées dans bexio. Total <b>CHF 48'620</b> net, <b>CHF 3'916.57</b> de TVA sur trois taux : 8.1 % normal, 3.8 % hébergement, 2.6 % alimentation. <b>Attention :</b> R-2026-104 indiquait 8.1 %, pour l'emporter, c'est 2.6 %. Corrigé et signalé dans la feuille.",
-  'msg2': "J'ai ajouté R-2026-106 de Kanzlei Berger. Complète le reste à partir du justificatif.",
-  's2': ["Justificatif <code>R-2026-106.pdf</code> lu", "Ligne 7 complétée, total mis à jour",
-         "Comptabilisé après coup dans bexio — compte <code>6530</code>"],
-  'answer2': "Complété : <b>CHF 850.00</b> net, 8.1 %, compte <b>6530</b> (frais de conseil). Nouveau total : <b>CHF 49'470</b> net pour 24 justificatifs ; la ligne de total se recalcule par formule. Comptabilisé dans bexio.",
-  'steps': "Étapes", 'done': "Terminé", 'files': "fichiers", 'docs': "justificatifs",
-  'cases': [
-   {'tab': "Fiduciaire",
-    'title': "Du justificatif à <span class=\"grad\">l'écriture finalisée.</span>"},
-   {'tab': "Cabinet",
-    'title': "De la citation à <span class=\"grad\">la source vérifiée.</span>",
-    'convs': ["Séquestre Ferrand", "Action en responsabilité", "ABV Aeberhard", "Due diligence Regie"],
-    'fsFolders': ["Mandats", "Modèles", "Publications"],
-    'msg1': "Vérifie les citations de la demande. Les arrêts existent-ils, et soutiennent-ils ce qui est affirmé ? Dépose-moi le résultat sous forme de rapport.",
-    'todos': ["Lire l'écriture", "Récupérer les références", "Comparer les regestes",
-              "Résoudre les numéros de dossier", "Comparer les considérants",
-              "Vérifier la version de la norme", "Rédiger le rapport"],
-    'steps1': [
-     {'t': "<code>Klageschrift_Verantwortlichkeit.docx</code> lu — 5 références déterminantes", 'icon': 'term'},
-     {'t': "ATF 128 III 29 consulté — la définition soutient le ch. 7 mot pour mot", 'icon': 'escha'},
-     {'t': "ATF 128 III 92 (4C.214/2001) : le regeste vise le <b>conseil d'administration</b> de la mère, non la mère", 'icon': 'escha'},
-     {'t': "TF 4A_1122/2016 — aucune référence sous ce numéro de dossier", 'icon': 'escha'},
-     {'t': "ATF 141 III 159 consid. 2 dit le contraire du ch. 11", 'icon': 'escha'},
-     {'t': "Art. 725 CO vérifié via Fedlex — le surendettement est à l'art. 725b depuis le 1.1.2023", 'icon': 'fedlex'},
-     {'t': "<code>Zitatpruefung_Klageschrift.docx</code> créé", 'icon': 'pencil', 'file': "Zitatpruefung_Klageschrift.docx"}
-    ],
-    'answer1': "Cinq références déterminantes vérifiées — une tient, quatre ne tiennent pas sous la forme citée. Le <b>ch. 10</b> cite le TF 4A_1122/2016 ; ce numéro de dossier n'existe pas. Le <b>ch. 11</b> inverse l'ATF 141 III 159 — le regeste exclut précisément la représentation par des organes de fait dans la procédure de conciliation. Le <b>ch. 9</b> s'appuie sur l'ATF 128 III 92 ; ce qui y a été admis, c'est la qualité d'organe du <i>conseil d'administration</i> de la société mère, non de la société mère elle-même. Le <b>ch. 13</b> cite l'art. 725 al. 2 CO — depuis le 1.1.2023, le surendettement figure à l'<b>art. 725b CO</b>, et deux comptes intermédiaires sont dus au lieu d'un bilan intermédiaire.",
-    'msg2': "Le ch. 10 reste sans appui. Existe-t-il un vrai arrêt sur les rapports de groupe, et que retient-il sur la qualité d'organe de fait ?",
-    'steps2': [
-     {'t': "Recherche plein texte : organe de fait dans le groupe, cash pool", 'icon': 'escha'},
-     {'t': "TF <code>4A_268/2018</code> du 18.11.2019 consulté — consid. 5 lu en texte intégral", 'icon': 'escha'},
-     {'t': "Regeste et consid. 5 confrontés à l'affirmation du ch. 12", 'icon': 'escha'}
-    ],
-    'answer2': "TF <b>4A_268/2018</b> du 18 novembre 2019 (Swissair/SAirGroup). Consid. 5, texte original : «Während insbesondere eine blosse Einflussnahme von Organen einer Muttergesellschaft auf diejenigen der Tochter regelmässig keine Organverantwortung gegenüber der Tochtergesellschaft begründet, entsteht eine faktische Organschaft in der Tochtergesellschaft jedenfalls dann, wenn sich (übertragene oder usurpierte) Zuständigkeiten bilden.» Contre neuf administrateurs de la société mère, l'action est restée rejetée faute de légitimation passive ; l'instance précédente avait en revanche reconnu les membres de la direction du groupe comme organes de fait de la filiale. Ont été jugées exclusivement des personnes physiques — l'arrêt ne se prononce pas sur la qualité d'organe de la société mère elle-même. Pour le <b>ch. 12</b>, cela signifie : la compétence transférée ou usurpée doit être alléguée concrètement, le simple pilotage de groupe ne suffit pas selon ce libellé."},
-   {'tab': "Ventes",
-    'title': "De la question dans le canal à <span class=\"grad\">la réponse dans le canal.</span>",
-    'convs': ["Offre Bucher AG", "Point Meier AG", "Rapport hebdo", "Tarifs 2026"],
-    'fsFolders': ["Offres", "Clients", "Tarifs"],
-    'msg1': "Dans le canal Ventes, Sandra demande où en est Meier AG. Regarde et réponds-lui là-bas.",
-    'todos': ["Lire la demande", "Parcourir les échanges", "Chercher l'offre",
-              "Vérifier les postes ouverts", "Répondre dans Teams"],
-    'steps1': [
-     {'t': "Canal <code>Ventes</code> lu — demande de Sandra Keller", 'icon': 'teams'},
-     {'t': "Boîte de réception parcourue — 14 courriels avec Meier AG depuis avril", 'icon': 'outlook'},
-     {'t': "<code>Offerte_Meier_2026-04.pdf</code> trouvé dans SharePoint", 'icon': 'sharepoint'},
-     {'t': "Postes ouverts récupérés dans bexio — 2 factures, ouvertes depuis le 29.05", 'icon': 'bexio'},
-     {'t': "Réponse dans le fil <code>Ventes</code> — avec le lien vers l'offre", 'icon': 'teams'}
-    ],
-    'answer1': "Sandra a la réponse dans le canal. Point Meier AG : l'offre du 14.04 portant sur <b>CHF 42'800</b> est partie, sans retour depuis le 04.05 ; deux factures pour <b>CHF 6'240</b> sont ouvertes depuis le 29.05. L'offre est liée dans le message, le dernier échange de courriels également. Rien dans l'espace de travail — tout est dans le canal.",
-    'msg2': "Fixe un rendez-vous de relance et invite Sandra et Madame Meier.",
-    'steps2': [
-     {'t': "Créneaux libres vérifiés chez toi et Sandra — Madame Meier externe, pas d'accès au calendrier", 'icon': 'calendar'},
-     {'t': "Rendez-vous créé le jeudi 13.08 à 14:00 — réunion Teams", 'icon': 'calendar'},
-     {'t': "Rendez-vous noté dans le fil", 'icon': 'teams'}
-    ],
-    'answer2': "Jeudi 13.08, <b>14:00–14:30</b>, en réunion Teams. Sandra Keller et M. Meier sont invitées ; le montant de l'offre et les postes ouverts figurent dans l'ordre du jour. Le rendez-vous est aussi noté dans le fil."},
-  ],
-  'workspace': "Espace de travail", 'fsFolders': ["Rapports", "Dossiers RH", "Contrats"],
- },
- 'it': {
-  'msg1': "Recupera le fatture creditori Q3 da Outlook, salvale nello spazio di lavoro, contabilizzale e registrale in bexio.",
-  'todos': ["Analisi casella di posta", "Salvataggio giustificativi", "Lettura giustificativi",
-            "Attribuzione IVA & conti", "Registrazione in bexio", "Creazione riepilogo"],
-  's1': ["Casella di posta analizzata — 23 fatture in <code>Kreditoren/Q3</code>",
-         "23 allegati PDF caricati in <code>Spazio di lavoro/Q3</code>",
-         "23 giustificativi letti (anche scansionati)",
-         "Tre aliquote IVA attribuite, conti secondo il piano contabile PMI",
-         "23 fatture creditori registrate in bexio",
-         "<code>rechnungen_q3.xlsx</code> creato"],
-  'answer1': "Fatto. 23 fatture recuperate da Outlook, contabilizzate e registrate in bexio. Totale <b>CHF 48'620</b> netto, <b>CHF 3'916.57</b> di IVA su tre aliquote: 8.1 % normale, 3.8 % alloggio, 2.6 % alimentari. <b>Attenzione:</b> su R-2026-104 c'era 8.1 %, per l'asporto vale 2.6 %. Corretto e annotato nel foglio.",
-  'msg2': "Ho aggiunto R-2026-106 di Kanzlei Berger. Completa il resto dal giustificativo.",
-  's2': ["Giustificativo <code>R-2026-106.pdf</code> letto", "Riga 7 completata, totale aggiornato",
-         "Registrato in bexio — conto <code>6530</code>"],
-  'answer2': "Completato: <b>CHF 850.00</b> netto, 8.1 %, conto <b>6530</b> (spese di consulenza). Nuovo totale: <b>CHF 49'470</b> netto da 24 giustificativi; la riga del totale si ricalcola per formula. Registrato in bexio.",
-  'steps': "Passaggi", 'done': "Fatto", 'files': "file", 'docs': "giustificativi",
-  'cases': [
-   {'tab': "Fiduciaria",
-    'title': "Dal giustificativo alla <span class=\"grad\">registrazione completata.</span>"},
-   {'tab': "Studio legale",
-    'title': "Dalla citazione alla <span class=\"grad\">fonte verificata.</span>",
-    'convs': ["Sequestro Ferrand", "Azione di responsabilità", "ABV Aeberhard", "Due diligence Regie"],
-    'fsFolders': ["Mandati", "Modelli", "Pubblicazioni"],
-    'msg1': "Verifica le citazioni nell'atto di causa. Le sentenze esistono e sostengono quanto affermato? Depositami il risultato come rapporto di verifica.",
-    'todos': ["Lettura dell'atto", "Recupero delle referenze", "Confronto dei regesti",
-              "Risoluzione dei numeri d'incarto", "Confronto dei considerandi",
-              "Verifica della versione della norma", "Stesura del rapporto"],
-    'steps1': [
-     {'t': "<code>Klageschrift_Verantwortlichkeit.docx</code> letto — 5 referenze portanti", 'icon': 'term'},
-     {'t': "DTF 128 III 29 consultata — la definizione sostiene il n. 7 alla lettera", 'icon': 'escha'},
-     {'t': "DTF 128 III 92 (4C.214/2001): il regesto indica il <b>consiglio d'amministrazione</b> della madre, non la madre", 'icon': 'escha'},
-     {'t': "TF 4A_1122/2016 — nessuna referenza con questo numero d'incarto", 'icon': 'escha'},
-     {'t': "DTF 141 III 159 consid. 2 dice il contrario del n. 11", 'icon': 'escha'},
-     {'t': "Art. 725 CO verificato via Fedlex — dal 1.1.2023 l'eccedenza di debiti è all'art. 725b", 'icon': 'fedlex'},
-     {'t': "<code>Zitatpruefung_Klageschrift.docx</code> creato", 'icon': 'pencil', 'file': "Zitatpruefung_Klageschrift.docx"}
-    ],
-    'answer1': "Cinque referenze portanti verificate — una regge, quattro non nella forma citata. Il <b>n. 10</b> cita il TF 4A_1122/2016; questo numero d'incarto non esiste. Il <b>n. 11</b> rovescia la DTF 141 III 159 — il regesto esclude proprio la rappresentanza da parte di organi di fatto nella procedura di conciliazione. Il <b>n. 9</b> si fonda sulla DTF 128 III 92; è stata ammessa la qualità di organo del <i>consiglio d'amministrazione</i> della società madre, non della società madre stessa. Il <b>n. 13</b> cita l'art. 725 cpv. 2 CO — dal 1.1.2023 l'eccedenza di debiti è all'<b>art. 725b CO</b>, e sono dovuti due conti intermedi anziché un bilancio intermedio.",
-    'msg2': "Il n. 10 resta senza appoggio. Esiste una sentenza vera sul rapporto di gruppo, e cosa stabilisce sulla qualità di organo di fatto?",
-    'steps2': [
-     {'t': "Ricerca a testo integrale: organo di fatto nel gruppo, cash pool", 'icon': 'escha'},
-     {'t': "TF <code>4A_268/2018</code> del 18.11.2019 consultata — consid. 5 letto integralmente", 'icon': 'escha'},
-     {'t': "Regesto e consid. 5 confrontati con l'affermazione del n. 12", 'icon': 'escha'}
-    ],
-    'answer2': "TF <b>4A_268/2018</b> del 18 novembre 2019 (Swissair/SAirGroup). Consid. 5, testo originale: «Während insbesondere eine blosse Einflussnahme von Organen einer Muttergesellschaft auf diejenigen der Tochter regelmässig keine Organverantwortung gegenüber der Tochtergesellschaft begründet, entsteht eine faktische Organschaft in der Tochtergesellschaft jedenfalls dann, wenn sich (übertragene oder usurpierte) Zuständigkeiten bilden.» Contro nove amministratori della capogruppo l'azione è rimasta respinta per difetto di legittimazione passiva; l'istanza precedente aveva invece riconosciuto i membri della direzione del gruppo quali organi di fatto della filiale. Sono state giudicate esclusivamente persone fisiche — sulla qualità di organo della società madre stessa la sentenza non si pronuncia. Per il <b>n. 12</b> ciò significa: la competenza trasferita o usurpata va allegata concretamente, la mera direzione di gruppo non basta secondo questo tenore."},
-   {'tab': "Vendite",
-    'title': "Dalla domanda nel canale alla <span class=\"grad\">risposta nel canale.</span>",
-    'convs': ["Offerta Bucher AG", "Situazione Meier AG", "Rapporto settimanale", "Listino 2026"],
-    'fsFolders': ["Offerte", "Clienti", "Listini"],
-    'msg1': "Nel canale Vendite Sandra chiede a che punto siamo con la Meier AG. Verifica e rispondile lì.",
-    'todos': ["Lettura della richiesta", "Esame della corrispondenza", "Ricerca dell'offerta",
-              "Verifica delle partite aperte", "Risposta in Teams"],
-    'steps1': [
-     {'t': "Canale <code>Vendite</code> letto — richiesta di Sandra Keller", 'icon': 'teams'},
-     {'t': "Casella di posta analizzata — 14 e-mail con la Meier AG da aprile", 'icon': 'outlook'},
-     {'t': "<code>Offerte_Meier_2026-04.pdf</code> trovato in SharePoint", 'icon': 'sharepoint'},
-     {'t': "Partite aperte recuperate da bexio — 2 fatture, aperte dal 29.05", 'icon': 'bexio'},
-     {'t': "Risposta nel thread <code>Vendite</code> — con il link all'offerta", 'icon': 'teams'}
-    ],
-    'answer1': "Sandra ha la risposta nel canale. Situazione Meier AG: l'offerta del 14.04 per <b>CHF 42'800</b> è partita, senza riscontro dal 04.05; due fatture per <b>CHF 6'240</b> sono aperte dal 29.05. L'offerta è collegata nel messaggio, così pure l'ultimo contatto e-mail. Nello spazio di lavoro non c'è nulla — tutto sta nel canale.",
-    'msg2': "Fissa un appuntamento di richiamo e invita Sandra e la signora Meier.",
-    'steps2': [
-     {'t': "Verificate le finestre libere da te e da Sandra — signora Meier esterna, nessun accesso al calendario", 'icon': 'calendar'},
-     {'t': "Appuntamento creato giovedì 13.08, ore 14:00 — riunione Teams", 'icon': 'calendar'},
-     {'t': "Appuntamento annotato nel thread", 'icon': 'teams'}
-    ],
-    'answer2': "Giovedì 13.08, <b>14:00–14:30</b>, come riunione Teams. Sandra Keller e M. Meier sono invitate; importo dell'offerta e partite aperte figurano nell'ordine del giorno. L'appuntamento è annotato anche nel thread."},
-  ],
-  'workspace': "Spazio di lavoro", 'fsFolders': ["Rapporti", "Dossier HR", "Contratti"],
- },
- 'en': {
-  'msg1': "Pull the Q3 creditor invoices from Outlook, file them in the workspace, code them and book them in bexio.",
-  'todos': ["Search the inbox", "File receipts", "Read receipts",
-            "Assign VAT & accounts", "Book in bexio", "Create summary"],
-  's1': ["Inbox searched — 23 invoices in <code>Kreditoren/Q3</code>",
-         "23 PDF attachments loaded into <code>Workspace/Q3</code>",
-         "23 receipts read (including scans)",
-         "Three VAT rates assigned, accounts per SME chart of accounts",
-         "23 creditor invoices booked in bexio",
-         "<code>rechnungen_q3.xlsx</code> created"],
-  'answer1': "Done. 23 invoices pulled from Outlook, coded and booked in bexio. Total <b>CHF 48'620</b> net, <b>CHF 3'916.57</b> VAT across three rates: 8.1 % standard, 3.8 % accommodation, 2.6 % food. <b>Note:</b> R-2026-104 stated 8.1 %, takeaway is 2.6 %. Corrected and flagged in the sheet.",
-  'msg2': "I added R-2026-106 from Kanzlei Berger. Please fill in the rest from the receipt.",
-  's2': ["Receipt <code>R-2026-106.pdf</code> read", "Row 7 completed, total updated",
-         "Booked in bexio — account <code>6530</code>"],
-  'answer2': "Completed: <b>CHF 850.00</b> net, 8.1 %, account <b>6530</b> (consulting expenses). New total: <b>CHF 49'470</b> net from 24 receipts; the total row recalculates by formula. Booked in bexio.",
-  'steps': "Steps", 'done': "Done", 'files': "files", 'docs': "receipts",
-  'cases': [
-   {'tab': "Fiduciary",
-    'title': "From receipt to <span class=\"grad\">finished booking.</span>"},
-   {'tab': "Law firm",
-    'title': "From citation to <span class=\"grad\">checked source.</span>",
-    'convs': ["Attachment Ferrand", "Liability action", "ABV Aeberhard", "Due diligence Regie"],
-    'fsFolders': ["Matters", "Templates", "Publications"],
-    'msg1': "Check the citations in the pleading. Do the decisions exist, and do they support what is claimed? File the result as a review report.",
-    'todos': ["Read the pleading", "Retrieve the citations", "Compare the headnotes",
-              "Resolve the docket numbers", "Compare the reasons",
-              "Check the version of the norm", "Write the report"],
-    'steps1': [
-     {'t': "<code>Klageschrift_Verantwortlichkeit.docx</code> read — 5 load-bearing citations", 'icon': 'term'},
-     {'t': "BGE 128 III 29 retrieved — the definition supports para. 7 word for word", 'icon': 'escha'},
-     {'t': "BGE 128 III 92 (4C.214/2001): the headnote names the <b>board</b> of the parent, not the parent", 'icon': 'escha'},
-     {'t': "BGer 4A_1122/2016 — no decision under this docket number", 'icon': 'escha'},
-     {'t': "BGE 141 III 159 E. 2 says the opposite of para. 11", 'icon': 'escha'},
-     {'t': "Art. 725 CO checked via Fedlex — over-indebtedness has been in Art. 725b since 1.1.2023", 'icon': 'fedlex'},
-     {'t': "<code>Zitatpruefung_Klageschrift.docx</code> created", 'icon': 'pencil', 'file': "Zitatpruefung_Klageschrift.docx"}
-    ],
-    'answer1': "Five load-bearing citations checked — one holds, four do not in the form cited. <b>Para. 10</b> cites BGer 4A_1122/2016; that docket number does not exist. <b>Para. 11</b> reverses BGE 141 III 159 — the headnote specifically rules out representation by de facto bodies in conciliation proceedings. <b>Para. 9</b> relies on BGE 128 III 92; what was affirmed there was the body status of the parent company's <i>board of directors</i>, not of the parent company itself. <b>Para. 13</b> cites Art. 725 para. 2 CO — since 1.1.2023 over-indebtedness sits in <b>Art. 725b CO</b>, and two interim financial statements are owed instead of one interim balance sheet.",
-    'msg2': "Para. 10 now stands without support. Is there a real decision on group relationships, and what does it hold on de facto body status?",
-    'steps2': [
-     {'t': "Full-text search: de facto body status in a group, cash pool", 'icon': 'escha'},
-     {'t': "BGer <code>4A_268/2018</code> of 18.11.2019 retrieved — E. 5 read in full", 'icon': 'escha'},
-     {'t': "Headnote and E. 5 held against the assertion in para. 12", 'icon': 'escha'}
-    ],
-    'answer2': "BGer <b>4A_268/2018</b> of 18 November 2019 (Swissair/SAirGroup). E. 5, original wording: «Während insbesondere eine blosse Einflussnahme von Organen einer Muttergesellschaft auf diejenigen der Tochter regelmässig keine Organverantwortung gegenüber der Tochtergesellschaft begründet, entsteht eine faktische Organschaft in der Tochtergesellschaft jedenfalls dann, wenn sich (übertragene oder usurpierte) Zuständigkeiten bilden.» Against nine directors of the parent, the claim remained dismissed for lack of standing; the lower court had by contrast recognised the group management as de facto bodies of the subsidiary. Only natural persons were judged — the decision says nothing about the body status of the parent company itself. For <b>para. 12</b> this means: the transferred or usurped competence must be pleaded concretely, mere group steering is not enough on this wording."},
-   {'tab': "Sales",
-    'title': "From a question in the channel to <span class=\"grad\">an answer in the channel.</span>",
-    'convs': ["Quote Bucher AG", "Status Meier AG", "Weekly report", "Price list 2026"],
-    'fsFolders': ["Quotes", "Customers", "Price lists"],
-    'msg1': "In the Sales channel Sandra is asking where things stand with Meier AG. Have a look and answer her there.",
-    'todos': ["Read the request", "Review the mail history", "Find the quote",
-              "Check the open items", "Reply in Teams"],
-    'steps1': [
-     {'t': "Channel <code>Sales</code> read — request from Sandra Keller", 'icon': 'teams'},
-     {'t': "Mailbox searched — 14 emails with Meier AG since April", 'icon': 'outlook'},
-     {'t': "<code>Offerte_Meier_2026-04.pdf</code> found in SharePoint", 'icon': 'sharepoint'},
-     {'t': "Open items pulled from bexio — 2 invoices, open since 29.05", 'icon': 'bexio'},
-     {'t': "Replied in the <code>Sales</code> thread — with a link to the quote", 'icon': 'teams'}
-    ],
-    'answer1': "Sandra has the answer in the channel. Status Meier AG: the quote of 14.04 for <b>CHF 42'800</b> went out, no response since 04.05; two invoices for <b>CHF 6'240</b> have been open since 29.05. The quote is linked in the post, so is the last email contact. Nothing in the workspace — it is all in the channel.",
-    'msg2': "Set up a follow-up meeting and invite Sandra and Ms Meier.",
-    'steps2': [
-     {'t': "Free slots checked for you and Sandra — Ms Meier external, no calendar access", 'icon': 'calendar'},
-     {'t': "Meeting created Thu 13.08, 14:00 — Teams meeting", 'icon': 'calendar'},
-     {'t': "Meeting noted in the thread", 'icon': 'teams'}
-    ],
-    'answer2': "Thursday 13.08, <b>14:00–14:30</b>, as a Teams meeting. Sandra Keller and M. Meier are invited; the quote total and the open items are in the agenda. The meeting is noted in the thread too."},
-  ],
-  'workspace': "Workspace", 'fsFolders': ["Reports", "HR files", "Contracts"],
- },
-}
-
 BOUND = r'A-Za-z0-9ÄÖÜäöüÀ-ÿ'
 
 def build_pattern(key):
@@ -1120,65 +219,112 @@ def translate(html, idx):
         html = build_pattern(e[0]).sub(lambda m: e[idx], html)
     return html
 
-def lang_switcher(lang, page, footer=False):
-    cls = 'langsw langsw--footer' if footer else 'langsw'
-    tag = 'span' if footer else 'div'
-    label = {'fr': 'Langue', 'it': 'Lingua', 'en': 'Language', 'de': 'Sprache'}[lang]
-    items = []
-    for l in ['de', 'fr', 'it', 'en']:
-        href = ('../' + page) if l == 'de' else ((page) if l == lang else ('../' + l + '/' + page))
-        active = ' class="is-active" aria-current="true"' if l == lang else (' lang="' + l + '"')
-        items.append('<a href="' + href + '"' + active + '>' + l.upper() + '</a>')
-    return '<' + tag + ' class="' + cls + '" aria-label="' + label + '">' + ''.join(items) + '</' + tag + '>'
 
-def js_obj(d):
-    import json
-    return json.dumps(d, ensure_ascii=False)
+STRINGS = os.path.join(ROOT, 'tools', 'i18n')
+NAMES = {'de': 'Deutsch', 'fr': 'Français', 'it': 'Italiano', 'en': 'English'}
+LABEL = {'de': 'Sprache', 'fr': 'Langue', 'it': 'Lingua', 'en': 'Language'}
+
+
+def lang_menu(lang, depth):
+    """The bar's language menu and the footer's row, for a page `depth` folders below the root."""
+    up = '../' * depth
+    href = {}
+    for l in ('de', 'fr', 'it', 'en'):
+        if l == lang:
+            href[l] = './'
+        elif l == 'de':
+            href[l] = up or './'
+        else:
+            href[l] = up + l + '/'
+    items = ''.join('\n        <a href="%s"%s role="menuitem" lang="%s">%s</a>' % (
+        href[l], ' class="is-active" aria-current="true"' if l == lang else '', l, NAMES[l]) for l in ('de', 'fr', 'it', 'en'))
+    menu = ('<details class="langdd">\n      <summary aria-label="%s: %s">%s<svg viewBox="0 0 12 12" aria-hidden="true">'
+            '<path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>\n'
+            '      <div class="langdd__menu" role="menu">%s\n      </div>\n    </details>') % (LABEL[lang], NAMES[lang], lang.upper(), items)
+    row = '<span class="langsw">' + ''.join('<a href="%s"%s>%s</a>' % (
+        href[l], ' class="is-active" aria-current="true"' if l == lang else ' lang="%s"' % l, l.upper()) for l in ('de', 'fr', 'it', 'en')) + '</span>'
+    return menu, row
+
+
+def translate(html, table, idx):
+    pairs = dict((e[0], e[idx]) for e in T)
+    pairs.update(table)
+    for de, tr in sorted(pairs.items(), key=lambda kv: -len(kv[0])):
+        if de == tr:
+            continue
+        html = build_pattern(de).sub(lambda m, t=tr: t, html)
+    return html
+
+
+GERMAN_STOP = {'Deutsch', 'Italiano', 'English', 'Français', 'Sinserstrasse', 'llmify', 'axel', 'info', 'times', 'nbsp',
+               'width', 'device', 'initial', 'scale', 'Fran', 'website', 'summary', 'large', 'image',
+               'https', 'html', 'index', 'assets'}   # names, addresses, entities, meta values, URLs
+
+
+def texts_of(html):
+    body = re.sub(r'<script\b.*?</script>|<style\b.*?</style>', ' ', html, flags=re.S)
+    out = [t.strip() for t in re.findall(r'>([^<>]+)<', body)]
+    out += re.findall(r'(?:alt|aria-label|aria-roledescription|title|data-hint|data-hint-t|content|placeholder)="([^"]+)"', body)
+    return [t for t in out if t]
+
+
+def words(t):
+    return set(re.findall(r"[A-Za-zÄÖÜäöüß]{4,}", t))
+
+
+def leftovers(html, src, table, idx):
+    """Text of the translated page that still holds a German word: a word of the German page
+    that appears in no translation (names such as Kontexus or bexio appear in the
+    translations too and so do not count)."""
+    target = set()
+    for v in table.values():
+        target |= words(v)
+    for e in T:
+        target |= words(e[idx])
+    german = set()
+    for t in texts_of(src):
+        german |= words(t)
+    german -= target | GERMAN_STOP
+    return [t for t in texts_of(html) if words(t) & german]
+
 
 def main():
-    import json
+    src = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
     idx_map = {'fr': 1, 'it': 2, 'en': 3}
     for lang, cfg in LANGS.items():
-        outdir = os.path.join(ROOT, lang)
-        os.makedirs(outdir, exist_ok=True)
-        for page in PAGES:
-            html = open(os.path.join(ROOT, page)).read()
-            # 1) html lang
-            html = html.replace('<html lang="de-CH">', '<html lang="' + cfg['html_lang'] + '">', 1)
-            # 2) asset paths -> ../
-            html = re.sub(r'(href|src)="(css/|js/|assets/)', r'\1="../\2', html)
-            # 3) language switchers (replace the German blocks wholesale)
-            html = re.sub(r'<div class="langsw"[^>]*>.*?</div>', lang_switcher(lang, page), html, flags=re.S)
-            html = re.sub(r'<span class="langsw langsw--footer"[^>]*>.*?</span>', lang_switcher(lang, page, footer=True), html, flags=re.S)
-            # 3b) self-referencing canonical and og:url. Without this every
-            # language would claim https://llmify.ch/ as its canonical, which
-            # tells Google the three translations are duplicates of the German
-            # page — they would drop out of the index. The hreflang block is
-            # identical on all four pages by design and stays untouched.
-            page_url = SITE + lang + '/' + page
-            html = html.replace('<link rel="canonical" href="' + SITE + '">',
-                                '<link rel="canonical" href="' + page_url + '">', 1)
-            html = html.replace('<meta property="og:url" content="' + SITE + '">',
-                                '<meta property="og:url" content="' + page_url + '">', 1)
-            html = html.replace('<meta property="og:locale" content="de_CH">',
-                                '<meta property="og:locale" content="' + cfg['og_locale'] + '">', 1)
-            # inLanguage im JSON-LD (WebSite und SoftwareApplication). Steht dort
-            # als Sprach-Tag, nicht als Text, und wird deshalb nicht von T erfasst.
-            html = html.replace('"inLanguage": "de-CH"',
-                                '"inLanguage": "' + cfg['html_lang'] + '"')
+        table = json.load(open(os.path.join(STRINGS, 'strings_%s.json' % lang), encoding='utf-8'))
+        html = src.replace('<html lang="de-CH">', '<html lang="' + cfg['html_lang'] + '">', 1)
+        # asset paths -> ../ (also the hero script's image folder)
+        html = re.sub(r'(href|src)="(css/|js/|assets/)', r'\1="../\2', html)
+        html = html.replace('window.HERO_BASE = "assets/"', 'window.HERO_BASE = "../assets/"')
+        menu, row = lang_menu(lang, 1)
+        html = re.sub(r'<details class="langdd">.*?</details>', lambda m: menu, html, count=1, flags=re.S)
+        html = re.sub(r'<span class="langsw">.*?</span>', lambda m: row, html, count=1, flags=re.S)
+        # Self-referencing canonical and og:url. Without this every language would
+        # claim https://llmify.ch/ as its canonical, which tells Google the three
+        # translations are duplicates of the German page and they drop out of the
+        # index. The hreflang block is identical on all four pages by design.
+        page_url = SITE + lang + '/index.html'
+        html = html.replace('<link rel="canonical" href="' + SITE + '">', '<link rel="canonical" href="' + page_url + '">', 1)
+        html = html.replace('<meta property="og:url" content="' + SITE + '">', '<meta property="og:url" content="' + page_url + '">', 1)
+        html = html.replace('<meta property="og:locale" content="de_CH">', '<meta property="og:locale" content="' + cfg['og_locale'] + '">', 1)
+        # the FAQ belongs to this page, not to the German one
+        html = html.replace('"@id": "' + SITE + '#faq"', '"@id": "' + page_url + '#faq"')
+        # inLanguage in the JSON-LD: a language tag, not text, so T does not reach it
+        html = html.replace('"inLanguage": "de-CH"', '"inLanguage": "' + cfg['html_lang'] + '"')
+        # the NPO page has its own language versions (tools/i18n_npo.py)
+        html = html.replace('<a href="/npo/">', '<a href="/' + lang + '/npo/">')
+        html = translate(html, table, idx_map[lang])
+        inject = '<script>window.HERO_I18N = %s;</script>\n' % json.dumps(table, ensure_ascii=False)
+        html, n = re.subn(r'(<script src="\.\./js/hero\.js[^"]*"></script>)', lambda m: inject + m.group(1), html, count=1)
+        assert n == 1, 'hero.js not found'
+        os.makedirs(os.path.join(ROOT, lang), exist_ok=True)
+        open(os.path.join(ROOT, lang, 'index.html'), 'w', encoding='utf-8').write(html)
+        left = leftovers(html, src, table, idx_map[lang])
+        print('%s/index.html  German left: %d' % (lang, len(left)))
+        for t in left[:40]:
+            print('   ', t[:140])
 
-            # Die NPO-Seite hat eigene Sprachfassungen (tools/i18n_npo.py).
-            html = html.replace('<a href="/npo/">', '<a href="/' + lang + '/npo/">')
-
-            # 4) translate
-            html = translate(html, idx_map[lang])
-            # 5) composer placeholder + I18N for the demo (index only)
-            html = html.replace('</title>', '</title>\n  <style>:root{--msg-ph:"' + cfg['placeholder'] + '"}</style>', 1)
-            if page == 'index.html':
-                html = html.replace('<script src="../js/main.js">',
-                                    '<script>window.I18N = ' + js_obj(I18N_JS[lang]) + ';</script>\n  <script src="../js/main.js">', 1)
-            open(os.path.join(outdir, page), 'w').write(html)
-            print(lang + '/' + page, 'written')
 
 if __name__ == '__main__':
     main()

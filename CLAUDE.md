@@ -17,11 +17,20 @@ Frameworks, keine Abhängigkeiten.** Es gibt kein `npm install` und kein
 ```
 index.html         Einseitige Landingpage, Deutsch. Quelle der Wahrheit.
 en/ fr/ it/        Aus index.html erzeugt, NIE von Hand bearbeiten.
-css/styles.css     Das gesamte Design-System.
-js/main.js         Seiten-Chrome: Scroll-Reveal, Nav, Rechner, Rechtstext-Dialoge.
-js/demo/           Das Use-Case-Fenster. engine.js plus eine Datei pro Fall.
-assets/fonts/      Inter und Space Grotesk, selbst gehostet.
+css/page.css       Grundlage: Schriften, Nav, Abschnitte, Preise, Fragen, Fuss, Rechtstexte.
+css/hero.css       Der Hero: Kachelwand (breite Fenster) und gestapelte Fassung.
+css/hero-m4.css    Die gestapelte Fassung (Handy, Tablet, kleine Laptops), nach hero.css.
+css/hollow.css     Blasse Kacheln der Wand: weisse Kachel mit grauem Zeichen.
+css/v6.css         «Mehr als ein Chat»: das drehende Kontexus-X und die vier Blöcke.
+js/hero.js         Der Hero: Fälle (CASES), Kachelwand, gestapelte Fassung, Tippen.
+js/v6.js           Das X und die Blöcke, Nav-Hervorhebung, Sprachmenü.
+js/page.js         Seiten-Chrome: Kippen der Kacheln, Nav, Jahr, Rechtstext-Dialoge.
+js/stackbg.js      Das dezente Kachelraster hinter dem gestapelten Hero.
+assets/icons-hd/   Die App-Logos in hoher Auflösung (SVG, sonst PNG).
+assets/fonts/      Inter und Space Grotesk, selbst gehostet; Manrope für die App-Nachbauten.
+css/styles.css     Das frühere Design-System, nur noch für 404.html.
 tools/i18n.py      Erzeugt en/ fr/ it/ aus index.html.
+tools/i18n/        strings_fr|it|en.json: Übersetzungen für Hero, Blöcke und hero.js.
 tools/check_i18n.py  Meldet deutschen Text auf den übersetzten Seiten.
 npo/index.html     Seite für NPOs, Deutsch, in sich geschlossen (CSS und Skript in der Seite).
 tools/i18n_npo.py  Erzeugt fr/npo/, it/npo/ und en/npo/ aus npo/index.html.
@@ -69,8 +78,18 @@ python3 tools/check_i18n.py  # zeigt, was noch deutsch geblieben ist
 ```
 
 **Nach jeder Änderung an `index.html` muss `python3 tools/i18n.py` laufen**,
-sonst driften die Sprachfassungen auseinander. Neuer sichtbarer Text braucht
-einen Eintrag in der Tabelle `T` in `tools/i18n.py` (Tupel aus de, fr, it, en).
+sonst driften die Sprachfassungen auseinander. Übersetzt wird mit zwei Tabellen,
+zusammen angewandt, der längste deutsche Text zuerst: `T` in `tools/i18n.py`
+(Tupel aus de, fr, it, en; Preise, Fragen, Fuss, Rechtstexte, JSON-LD) und
+`tools/i18n/strings_<lang>.json` (Deutsch → Übersetzung; Hero, die Blöcke
+darunter und alle Texte in `js/hero.js`). Neuer sichtbarer Text braucht einen
+Eintrag in einer der beiden. Das Skript meldet am Ende deutsche Wörter, die
+stehen bleiben. Die Einträge unter `tools/i18n/` sind Entwürfe, noch nicht von
+Muttersprachlern gegengelesen.
+
+CSS und JS werden mit `?v=JJJJMMTTx` hinter dem Namen geladen. Wer eine dieser
+Dateien ändert, erhöht die Nummer in `index.html` überall, sonst mischen Handys
+alte und neue Dateien aus dem Zwischenspeicher.
 
 Die NPO-Seite hat ihr eigenes Skript: `python3 tools/i18n_npo.py` nach jeder
 Änderung an `npo/index.html`. Es ersetzt ganze, wörtliche Textstücke aus seiner
@@ -93,16 +112,23 @@ Bearbeiten nicht kaputtmachen darf:
   Einträge und es entsteht ein Mischsatz. Bis August 2026 stand in der
   französischen Fassung «in der Cloud suisse», weil dieser Eintrag fehlte.
 
-`check_i18n.py` meldet weiterhin deutschen Text aus dem Kanzlei- und dem
-Vertriebsfall im Demo-Fenster. Das ist bekannt: nur der Treuhand-Fall ist
-inhaltlich übersetzt, die beiden anderen fallen im Fensterinneren auf Deutsch
-zurück.
+Die Fälle des Heros stehen als `CASES` in `js/hero.js`, auf Deutsch. Die
+übersetzte Seite bekommt ihre Tabelle aus `tools/i18n/` als `window.HERO_I18N`
+mit, und `hero.js` übersetzt damit (`?i18ndump` in der Adresse listet alle
+Texte des Skripts). Ein Text, der dort fehlt, bleibt still deutsch, und
+`check_i18n.py` sieht ihn nicht: wer einem Fall Text hinzufügt, prüft die
+übersetzte Seite im Browser. `window.HERO_BASE` sagt dem Skript, wo
+`icons-hd/` liegt (`assets/`, auf den Sprachseiten `../assets/`). Wörter der
+App-Oberfläche (Freigabekarte, «Zulassen», Schritt-Zeilen) kommen aus den
+Übersetzungen der App. Datei- und Ordnernamen bleiben in allen Sprachen deutsch.
 
 ## Weiterleitungen
 
-Sechzehn Dateien sind keine Seiten, sondern Weiterleitungen: `agents.html`,
-`private-ai.html`, `security.html`, `contact.html`, `demo/index.html` und die
-elf Dateien unter `insights/`. Sie bestehen aus `<link rel="canonical">` auf
+Zwanzig Dateien sind keine Seiten, sondern Weiterleitungen: `agents.html`,
+`private-ai.html`, `security.html`, `contact.html`, `demo/index.html`, die
+elf Dateien unter `insights/` und die vier unter `preview/` (dort lag bis
+Dezember 2026 die Vorschau der heutigen Startseite; der Link ging an Kollegen,
+jede führt auf die Startseite in ihrer Sprache). Sie bestehen aus `<link rel="canonical">` auf
 das Ziel und einem Meta-Refresh. Wer eine davon für eine echte Seite hält und
 sie ausbaut, hat die Weiterleitung zerstört.
 
@@ -116,7 +142,7 @@ Die Dateien gehören **nicht** in `sitemap.xml`.
 Die fünf ausserhalb von `insights/` zeigen auf den thematisch nächsten
 Abschnitt der Startseite. Die elf unter `insights/` führen auf die
 Startseite: zu diesen Adressen gibt es keinen Inhalt, verlinkt sind sie von
-aussen. Alle sechzehn können weg, sobald die Search Console für die alten
+aussen. Alle zwanzig können weg, sobald die Search Console für die alten
 Adressen keinen Verkehr mehr zeigt. `team.html` und `workshop.html` laufen absichtlich in die
 404: für eine Teamseite und den Workshop gibt es keine Entsprechung, und eine
 Weiterleitung auf die Startseite wertet Google ohnehin als soft 404.
@@ -127,6 +153,11 @@ Der `@graph` im Kopf von `index.html` hat drei Knoten: `WebSite`,
 `Organization` (`#organization`) und die `SoftwareApplication` Kontexus
 (`#kontexus`). Die Unterseiten hängen sich per `@id` daran, statt eine eigene
 Firma zu behaupten.
+
+Daneben steht ein zweiter Block, `FAQPage`, mit den acht Fragen aus `#faq`,
+wörtlich wie auf der Seite. Wer eine Frage oder Antwort im Abschnitt ändert,
+ändert sie auch dort. Die Sprachfassungen geben ihm ihre eigene `@id`
+(`…/fr/index.html#faq`).
 
 Das `url` der `SoftwareApplication` zeigt auf `https://llmify.ch/#produkt`
 und nicht auf kontexus.ch. Unter kontexus.ch liegt die Anwendung, deren
@@ -157,7 +188,7 @@ Die Firmenangaben sind belegt und sollen es bleiben:
 
 Impressum und Datenschutzerklärung stehen als `<dialog class="legal">` am Ende
 von `index.html` und werden mitübersetzt. Der Browser liefert Fokusfalle,
-Escape und Backdrop; `js/main.js` öffnet sie nur. Ohne JavaScript zeigt die
+Escape und Backdrop; `js/page.js` öffnet sie nur. Ohne JavaScript zeigt die
 Regel `.legal:target:not([open])` sie als normalen Block.
 
 Die Datenschutzerklärung behauptet, dass die Seite keine Cookies setzt, keine
@@ -168,6 +199,7 @@ gleichzeitig anpassen.
 
 ## Preise
 
-Die Preise stehen an zwei Stellen in `index.html`: im Abschnitt `#preise` und
-im JSON-LD im Kopf. Beide zusammen ändern, sonst widerspricht die Seite sich
-selbst.
+Die Preise stehen an vier Stellen: in `index.html` im Abschnitt `#preise`, in
+der Frage «Was kostet Kontexus?» (sichtbar und im FAQ-JSON-LD) und in den
+`offers` des `@graph` im Kopf, dazu in `llms.txt`. Alle zusammen ändern, sonst
+widerspricht die Seite sich selbst.

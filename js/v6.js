@@ -1,11 +1,11 @@
-/* «Mehr als ein Chat» (page-v6.html, the preview) with the Kontexus X as the one thing that
+/* «Mehr als ein Chat» (#agent and the blocks after it) with the Kontexus X as the one thing that
    moves; styles and the idea in v6.css. The X stays at the middle of the window and turns
    with every pixel of scroll; a thin line runs only behind it. Four blocks (apps,
    permissions, approval in its chat, Switzerland) are each held on a «floor» while their
    pieces come out of the X one by one, then a short pause with one more full turn. A faint
    tile grid shows only between the blocks and stands still while a block is held.
    Scrolling back takes the pieces back in. Reduced motion: nothing of this, the cards stay
-   side by side. (A gear version is page-v6-zahnrad.html with v6z.js, lab only.) */
+   side by side. */
 (function () {
   'use strict';
   var spin = document.getElementById('spin'), slot = document.getElementById('wheelSlot');

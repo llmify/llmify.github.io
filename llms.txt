@@ -1,41 +1,56 @@
 # LLMify AG
 
-> Sovereign AI for Switzerland. LLMify AG builds and operates Kontexus, an AI workspace hosted in Switzerland: an agent that does real work inside a company's own documents and applications, connected to the Swiss software an SME already runs, with no dependency on US cloud providers.
+> Swiss AI that works in your applications. LLMify AG builds and operates Kontexus, an AI workspace operated in Switzerland: an agent that does office work directly in the applications and files a company already uses. Per application, the customer decides what it may do on its own and what it must ask about first.
 
 LLMify AG is based in Cham, Zug, Switzerland, and is recognised by ETH Zurich as *A Start-up Company of ETH Zurich* (since 20 May 2026). The product is Kontexus, described at https://llmify.ch/#produkt. The application itself runs at https://kontexus.ch, where the entry page is a sign-in form rather than a description.
 
-Last updated: 27 November 2026.
+Last updated: 1 December 2026.
 
 ## Product: Kontexus
 
-Kontexus is an AI agent with its own computer. It does not answer questions about documents from a distance; it opens them, edits them, files them and books the result into the systems a Swiss SME already runs.
+Kontexus is an AI workspace for teams. It does recurring office work directly in a company's applications and works with Word, Excel, PowerPoint and PDF files.
 
-- **The agent**: works on real files in a workspace, shows every step it takes, and asks instead of guessing when a document is ambiguous.
-- **Connections**: Microsoft 365 (Outlook, Teams, OneDrive, SharePoint, Outlook Calendar), bexio, the Swiss commercial register (Zefix), plus Swiss legal sources (Fedlex, Entscheidsuche). Approvals are granted per operation, not per application.
-- **Where it runs**: primarily as SaaS operated by LLMify with a Swiss provider. On request as a dedicated private cloud instance or fully on-premise behind the customer's own firewall.
+- **Files and connections**: Swiss software such as bexio, Zefix (commercial register) and the Swiss VAT (MWST) lookups; Microsoft 365 (Outlook, Calendar, Teams, OneDrive, SharePoint); Salesforce, HubSpot, Mailchimp, Notion and further services. One task can span several applications, for example entering invoices from Outlook into bexio. Other systems can be connected on request.
+- **Permissions**: per application and per kind of tool (reading, or creating, changing and sending), the customer sets whether Kontexus may not use it, must ask first, or may act on its own.
+- **Approval**: where it must ask, Kontexus shows what it is about to do and waits. An e-mail, for example, waits for approval and is sent only after the user allows it; the user can also allow it for the rest of the chat.
+- **Where it runs**: operated in Switzerland, primarily as SaaS with a Swiss provider. On request as a dedicated cloud instance or fully on-premise (Enterprise).
+- **Models**: the default model is an openly available model (open weight). LLMify did not train it but runs it itself in Switzerland, so data processed with it stays in Switzerland. A frontier model of an international provider is optional and can be switched off for the whole company (rule «Swiss models only»). Data that a user processes in a connected service with servers abroad, such as Salesforce or HubSpot, goes to that provider.
 
 ## Pricing
 
-Per user and month, including a monthly credit balance that covers tokens, storage and paid connections. Credits are pooled across the team.
+Per user and month, including a monthly credit balance that covers tokens, storage and paid connections. Credits are pooled across the organisation.
 
-- Start: CHF 60 per user per month, 2'000 credits
-- Team: CHF 120 per user per month, 4'500 credits
-- Pro: CHF 200 per user per month, 8'000 credits
-- Enterprise: dedicated cloud instance or on-premise, unlimited users, own models on request. By arrangement.
+- Start: CHF 60 per user per month, 2'000 credits. For getting started and occasional use.
+- Team: CHF 120 per user per month, 4'500 credits. For everyday work.
+- Pro: CHF 200 per user per month, 8'000 credits. For intensive use and large amounts of data.
+- Enterprise: dedicated cloud instance or on-premise, unlimited users, introduction by the LLMify team, own models on request. By arrangement.
 
-Indicative prices, excluding VAT.
+Indicative prices, excluding VAT. Registration at https://kontexus.ch.
 
 ## Use cases shown on the site
 
-- **Fiduciary**: pulling Q3 creditor invoices out of Outlook, filing them, assigning the three Swiss VAT rates (8.1% standard, 3.8% accommodation, 2.6% reduced) and SME chart-of-accounts codes, booking them in bexio, and flagging a wrong VAT rate rather than copying it.
-- **Law firm**: checking the citations in a legal brief against Entscheidsuche and Fedlex and reporting which ones do not hold.
-- **Sales**: answering a question raised in a Teams channel from the mail history, the quote in SharePoint and the open items in bexio, replying in the same thread.
+The home page plays short examples of requests and the steps Kontexus takes, among them:
 
-These are demonstrations. Company names, invoice numbers and amounts are invented.
+- entering supplier invoices from the Outlook inbox into bexio, with VAT numbers checked in the UID register and EUR amounts converted at the Swiss Federal Tax Administration's monthly average rate;
+- answering a colleague's question in Teams with figures from Salesforce;
+- preparing the Q3 figures for a board meeting;
+- finding a meeting slot with a project team in Outlook and sending the invitation after approval;
+- checking a company in the commercial register before a contract is sent;
+- checking the statutory citations in a legal memo against Fedlex;
+- finding foundations for a youth project, adding new members to a newsletter, creating a task in MeisterTask from meeting minutes, enriching leads in HubSpot, entering event registrations from Outlook into Airtable, and filling in a supplier registration form (PDF) with the company's details from the commercial register.
+
+These are demonstrations. Company names, people and amounts are invented.
+
+## Frequently asked questions
+
+- **Is Kontexus a Swiss AI?** It is developed by LLMify AG in Cham and operated in Switzerland. The default model is an open-weight model that LLMify runs itself in Switzerland, so data does not leave Switzerland when it is used.
+- **How is it different from ChatGPT or Microsoft Copilot?** Kontexus runs in Switzerland and works with the company's own data in its own applications, across vendors, and asks before anything goes out.
+- **Does Kontexus send anything without asking?** Not without permission. For each application the customer decides whether Kontexus asks before writing or sending anything; an e-mail, for example, then waits for the user's approval.
+- **How do we start?** Register at https://kontexus.ch and choose a plan. For Enterprise or questions about the introduction, write to axel@llmify.ch.
 
 ## For Swiss non-profits
 
-https://llmify.ch/npo/ presents Kontexus as Swiss AI for the office work of Swiss non-profit organisations (NPOs), associations (Vereine) and foundations (Stiftungen): three everyday examples (drafting grant applications with the Fundraiso foundation database, preparing newsletters in Mailchimp, sending payment reminders from Bexio), frequently asked questions, the Start plan at CHF 60 per user per month, and a 30-minute consultation by e-mail. The page is available in German (https://llmify.ch/npo/), French (https://llmify.ch/fr/npo/), Italian (https://llmify.ch/it/npo/) and English (https://llmify.ch/en/npo/). The same content is available as a one-page PDF in German at https://llmify.ch/npo/Kontexus-fuer-NPOs.pdf.
+https://llmify.ch/npo/ presents Kontexus as Swiss AI for the office work of Swiss non-profit organisations (NPOs), associations (Vereine) and foundations (Stiftungen): three everyday examples (drafting grant applications with the Fundraiso foundation database, preparing newsletters in Mailchimp, drafting payment reminders for open invoices in Bexio), frequently asked questions, the Start plan at CHF 60 per user per month, and a 30-minute consultation, requested by e-mail. The page is available in German (https://llmify.ch/npo/), French (https://llmify.ch/fr/npo/), Italian (https://llmify.ch/it/npo/) and English (https://llmify.ch/en/npo/). The same content is available as a one-page PDF in German at https://llmify.ch/npo/Kontexus-fuer-NPOs.pdf.
 
 ## Languages
 
