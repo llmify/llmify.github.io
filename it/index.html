@@ -1,34 +1,36 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="it-CH">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LLMify: IA sovrana per la Svizzera</title>
-  <style>:root{--msg-ph:"Messaggio..."}</style>
-  <meta name="description" content="Kontexus di LLMify: la postazione di lavoro IA ospitata in Svizzera. Un agente che lavora sui vostri file e si collega alle vostre applicazioni svizzere.">
-  <link rel="canonical" href="https://llmify.ch/it/index.html">
-  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16.png">
-  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="LLMify: IA sovrana per la Svizzera">
-  <meta property="og:description" content="Kontexus di LLMify: la postazione di lavoro IA ospitata in Svizzera. Un agente che lavora sui vostri file e si collega alle vostre applicazioni svizzere.">
-  <meta property="og:url" content="https://llmify.ch/it/index.html">
-  <meta property="og:image" content="https://llmify.ch/assets/og-image.png">
-  <meta property="og:image:alt" content="Kontexus di LLMify: la postazione di lavoro IA ospitata in Svizzera.">
-  <meta property="og:site_name" content="LLMify">
-  <meta property="og:locale" content="it_CH">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="alternate" hreflang="de-CH" href="https://llmify.ch/">
-  <link rel="alternate" hreflang="fr-CH" href="https://llmify.ch/fr/index.html">
-  <link rel="alternate" hreflang="it-CH" href="https://llmify.ch/it/index.html">
-  <link rel="alternate" hreflang="en" href="https://llmify.ch/en/index.html">
-  <link rel="alternate" hreflang="x-default" href="https://llmify.ch/">
-  <link rel="preload" href="../assets/fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../assets/fonts/SpaceGrotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../css/styles.css">
-  <!-- Strukturierte Daten. Zwei Knoten: die Firma und das Prodotto, das sie
-       verkauft. Die Prezzi spiegeln den Abschnitt #preise — wer sie dort
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kontexus: IA svizzera che lavora nelle vostre applicazioni | LLMify</title>
+<meta name="description" content="Kontexus è un'IA svizzera per il vostro ufficio: una postazione di lavoro IA che lavora in bexio, Outlook, Teams e nei vostri file e chiede la vostra approvazione prima di ogni modifica. Gestito in Svizzera.">
+<link rel="canonical" href="https://llmify.ch/it/index.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kontexus: IA svizzera che lavora nelle vostre applicazioni | LLMify">
+<meta property="og:description" content="Kontexus è un'IA svizzera per il vostro ufficio: una postazione di lavoro IA che lavora in bexio, Outlook, Teams e nei vostri file e chiede la vostra approvazione prima di ogni modifica. Gestito in Svizzera.">
+<meta property="og:url" content="https://llmify.ch/it/index.html">
+<meta property="og:image" content="https://llmify.ch/assets/og-image.png">
+<meta property="og:image:alt" content="Kontexus di LLMify: la postazione di lavoro IA dalla Svizzera.">
+<meta property="og:site_name" content="LLMify">
+<meta property="og:locale" content="it_CH">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="de-CH" href="https://llmify.ch/">
+<link rel="alternate" hreflang="fr-CH" href="https://llmify.ch/fr/index.html">
+<link rel="alternate" hreflang="it-CH" href="https://llmify.ch/it/index.html">
+<link rel="alternate" hreflang="en" href="https://llmify.ch/en/index.html">
+<link rel="alternate" hreflang="x-default" href="https://llmify.ch/">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/Manrope-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/page.css?v=20261201n">
+<link rel="stylesheet" href="../css/hero.css?v=20261201n">
+<link rel="stylesheet" href="../css/hero-m4.css?v=20261201n">
+<link rel="stylesheet" href="../css/hollow.css?v=20261201n">
+<link rel="stylesheet" href="../css/v6.css?v=20261201n">
+<!-- Strukturierte Daten. Drei Knoten: die Website, die Firma und das Prodotto,
+       das sie verkauft. Die Prezzi spiegeln den Abschnitt #preise — wer sie dort
        ändert, muss sie hier nachziehen, sonst contraddice die Seite sich
        selbst und Google wertet das ab.
 
@@ -110,7 +112,7 @@
         "featureList": [
           "Agente con un proprio spazio di lavoro, che legge, modifica e archivia file",
           "Collegamento a Microsoft 365, bexio e al registro di commercio",
-          "Accesso a Fedlex ed Entscheidsuche",
+          "Accesso a Fedlex",
           "Autorizzazione per operazione anziché per applicazione",
           "Gestito in SaaS presso un fornitore svizzero, su richiesta come istanza privata o on-premise"
         ],
@@ -153,1079 +155,359 @@
     ]
   }
   </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": "https://llmify.ch/it/index.html#faq",
+  "inLanguage": "it-CH",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Che cos'è Kontexus?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Kontexus è la postazione di lavoro IA di LLMify AG di Cham. Svolge il lavoro d'ufficio ricorrente direttamente nelle vostre applicazioni, ad esempio in bexio, Microsoft 365 o Salesforce, e lavora con i vostri file Word, Excel e PDF."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kontexus è un'IA svizzera?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Kontexus è sviluppato da LLMify AG a Cham e gestito in Svizzera. Il modello standard è un modello liberamente disponibile (open weight): non lo abbiamo addestrato noi, ma lo gestiamo noi stessi in Svizzera. Per la protezione dei dati è questo il punto decisivo, perché così i vostri dati non lasciano la Svizzera."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Qual è la differenza rispetto a ChatGPT o Microsoft Copilot?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Kontexus gira in Svizzera e lavora con i vostri dati e nei vostri programmi. Documenti di questo tipo, come fatture, contratti o elenchi di indirizzi, spesso non si possono semplicemente inserire in ChatGPT. Kontexus li legge là dove si trovano da voi, attraverso i programmi di diversi fornitori. Con il modello standard, che gira in Svizzera, restano in Svizzera, e prima che qualcosa esca, Kontexus chiede conferma."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Con quali software lavora Kontexus?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Con software svizzeri come bexio, Zefix e le verifiche IVA, con Microsoft 365 (Outlook, Calendario, Teams, OneDrive e SharePoint), con Salesforce, HubSpot, Mailchimp, Notion e altri servizi, nonché con file Word, Excel, PowerPoint e PDF. Se usate un altro sistema, discutiamo volentieri il collegamento."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Dove si trovano i nostri dati?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Kontexus gira in Svizzera. Lo standard è un modello che gestiamo in Svizzera: elabora in Svizzera e i vostri dati restano qui. Un modello di frontiera di un fornitore internazionale è opzionale e disattivabile per la vostra azienda; la regola «Solo modelli svizzeri» blocca i modelli all'estero per tutti i membri. Se collegate un servizio con server all'estero, ad esempio Salesforce o HubSpot, i dati che elaborate con esso vanno a questo fornitore."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kontexus invia qualcosa senza chiedere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non senza il vostro permesso. Per ogni applicazione stabilite se Kontexus chiede conferma prima di scrivere o inviare qualcosa; in tal caso un'e-mail, ad esempio, attende la vostra approvazione."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quanto costa Kontexus?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Start costa CHF 60, Team CHF 120 e Pro CHF 200 per utente al mese, IVA esclusa. Enterprise con istanza cloud propria oppure on-premise è disponibile su richiesta."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Come iniziamo?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Vi registrate su kontexus.ch e scegliete un livello. Per Enterprise o per domande sull'introduzione scriveteci."
+      }
+    }
+  ]
+}
+</script>
 </head>
-<body>
+<body class="m4">
 
-  <div class="bg" aria-hidden="true">
-    <div class="bg__mtn bg__mtn--far"></div>
-    <div class="bg__mtn bg__mtn--near"></div>
-    <div class="bg__haze"></div>
+<!-- ======================= NAV ======================= -->
+<!-- Hidden while the hero is in view (page.js sets .is-shown once it has scrolled away). -->
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <!-- #top matches no element, so the browser scrolls to the top of the page -->
+    <a href="#top" class="nav__logo" aria-label="LLMify — Pagina iniziale">
+      <img src="../assets/full_logo_black.png" alt="LLMify" width="2487" height="584">
+    </a>
+    <nav class="nav__links" aria-label="Navigazione principale">
+      <a href="#usecases">Casi d'uso</a>
+      <a href="#produkt">Prodotto</a>
+      <a href="#preise">Prezzi</a>
+      <a href="#faq">Domande</a>
+    </nav>
+    <a href="https://kontexus.ch" class="nav__login">Accedi</a>
+    <!-- the language as a small menu: only the current one shows -->
+    <details class="langdd">
+      <summary aria-label="Lingua: Italiano">IT<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <div class="langdd__menu" role="menu">
+        <a href="../" role="menuitem" lang="de">Deutsch</a>
+        <a href="../fr/" role="menuitem" lang="fr">Français</a>
+        <a href="./" class="is-active" aria-current="true" role="menuitem" lang="it">Italiano</a>
+        <a href="../en/" role="menuitem" lang="en">English</a>
+      </div>
+    </details>
   </div>
+</header>
 
-  <!-- ======================= NAV ======================= -->
-  <header class="nav" id="top">
-    <div class="container nav__inner">
-      <a href="#top" class="nav__logo" aria-label="LLMify — Pagina iniziale">
-        <img src="../assets/full_logo_black.png" alt="LLMify" width="2487" height="584">
-      </a>
-      <nav class="nav__links" aria-label="Navigazione principale">
-        <a href="#produkt">Prodotto</a>
-        <a href="#integrationen">Integrazioni</a>
-        <a href="#usecases">Casi d'uso</a>
-        <a href="#wirkung">Impatto</a>
-        <a href="#preise">Prezzi</a>
-      </nav>
-      <div class="nav__actions">
-        <div class="langsw" aria-label="Lingua"><a href="../index.html" lang="de">DE</a><a href="../fr/index.html" lang="fr">FR</a><a href="index.html" class="is-active" aria-current="true">IT</a><a href="../en/index.html" lang="en">EN</a></div>
+<main>
+  <!-- ======================= HERO ======================= -->
+  <!-- Taken from variant-c.html, then changed for this page (styles in hero.css, script in hero.js).
+       #usecases stays the hero's anchor; #integrationen is an old anchor. -->
+  <section class="hero-wrap" id="usecases" aria-labelledby="hero-title">
+    <span id="integrationen"></span>
+    <div class="hero" id="hero">
+      <div class="hero__inner">
+        <div class="copy" id="copy">
+          <h1 id="hero-title">
+            <!-- Lockup as in the app (public/images/logo.svg): outlined wordmark, no font needed -->
+            <svg class="logo" viewBox="-327.798 -86.53 504.823 112.16" role="img" aria-label="Kontexus">
+              <defs>
+                <linearGradient id="kxgrad-hero" gradientUnits="userSpaceOnUse" x1="-36" y1="-36" x2="36" y2="36">
+                  <stop offset="0" stop-color="#6B9FFF"/><stop offset="1" stop-color="#6BA5F2"/>
+                </linearGradient>
+                <radialGradient id="kxglow-hero"><stop offset="0" stop-color="#6B9FFF" stop-opacity="0.45"/><stop offset="1" stop-color="#6B9FFF" stop-opacity="0"/></radialGradient>
+              </defs>
+              <g transform="translate(0,-30.45) scale(1.28)">
+                <circle class="kx-glow" cx="0" cy="0" r="26" fill="url(#kxglow-hero)"/>
+              </g>
+              <g class="kx-word"><path fill="#2A2A2A" transform="translate(-322.06,0)" d="M19.467 -16.051V-33.551H21.675L39.622 -54.59H56.448L32.837 -27.236H29.423ZM6.263 0V-72.754H20.808V0ZM40.344 0 23.905 -23.987 33.629 -34.31 57.509 0ZM87.117 1.068Q78.917 1.068 72.924 -2.46Q66.931 -5.989 63.69 -12.324Q60.448 -18.658 60.448 -27.057Q60.448 -35.524 63.69 -41.87Q66.931 -48.216 72.924 -51.745Q78.917 -55.273 87.117 -55.273Q95.339 -55.273 101.317 -51.745Q107.296 -48.216 110.537 -41.87Q113.779 -35.524 113.779 -27.057Q113.779 -18.658 110.537 -12.324Q107.296 -5.989 101.317 -2.46Q95.339 1.068 87.117 1.068ZM87.117 -10.397Q91.053 -10.397 93.697 -12.581Q96.341 -14.765 97.661 -18.549Q98.981 -22.334 98.981 -27.109Q98.981 -31.932 97.661 -35.701Q96.341 -39.469 93.697 -41.639Q91.053 -43.808 87.117 -43.808Q83.178 -43.808 80.544 -41.639Q77.909 -39.469 76.589 -35.712Q75.269 -31.955 75.269 -27.109Q75.269 -22.334 76.589 -18.549Q77.909 -14.765 80.544 -12.581Q83.178 -10.397 87.117 -10.397ZM137.095 -31.626V0H122.55V-54.59H136.287L136.517 -40.969H135.633Q137.786 -47.811 142.167 -51.542Q146.548 -55.273 153.449 -55.273Q159.123 -55.273 163.338 -52.808Q167.553 -50.344 169.885 -45.739Q172.218 -41.135 172.218 -34.72V0H157.673V-32.198Q157.673 -37.305 155.038 -40.208Q152.403 -43.111 147.753 -43.111Q144.651 -43.111 142.239 -41.752Q139.827 -40.393 138.461 -37.835Q137.095 -35.276 137.095 -31.626ZM210.29 -54.59V-43.492H177.971V-54.59ZM185.5 -67.578H200.045V-15.949Q200.045 -13.324 201.21 -12.08Q202.375 -10.837 205.038 -10.837Q205.894 -10.837 207.396 -11.045Q208.897 -11.253 209.686 -11.448L211.778 -0.526Q209.347 0.195 206.953 0.478Q204.558 0.761 202.357 0.761Q194.162 0.761 189.831 -3.22Q185.5 -7.202 185.5 -14.669ZM242.99 1.068Q234.639 1.068 228.59 -2.357Q222.542 -5.782 219.299 -12.08Q216.056 -18.379 216.056 -27.011Q216.056 -35.435 219.277 -41.793Q222.499 -48.151 228.391 -51.712Q234.283 -55.273 242.25 -55.273Q247.581 -55.273 252.219 -53.574Q256.857 -51.874 260.365 -48.442Q263.872 -45.011 265.845 -39.812Q267.818 -34.613 267.818 -27.59V-23.487H222.064V-32.672H260.722L253.924 -30.197Q253.924 -34.479 252.615 -37.642Q251.307 -40.806 248.738 -42.552Q246.17 -44.298 242.353 -44.298Q238.537 -44.298 235.877 -42.529Q233.217 -40.76 231.828 -37.734Q230.439 -34.708 230.439 -30.861V-24.399Q230.439 -19.641 232.033 -16.403Q233.627 -13.164 236.517 -11.536Q239.406 -9.908 243.22 -9.908Q245.795 -9.908 247.9 -10.641Q250.005 -11.374 251.52 -12.813Q253.036 -14.252 253.828 -16.361L266.991 -13.914Q265.669 -9.398 262.409 -6.026Q259.148 -2.655 254.24 -0.793Q249.331 1.068 242.99 1.068Z"/></g>
+              <g class="kx-word"><path fill="#2A2A2A" transform="translate(52.03,0)" d="M25.054 0.684Q19.407 0.684 15.167 -1.781Q10.927 -4.246 8.595 -8.862Q6.263 -13.478 6.263 -19.87V-54.59H20.808V-22.391Q20.808 -17.285 23.454 -14.382Q26.1 -11.479 30.75 -11.479Q33.879 -11.479 36.266 -12.838Q38.654 -14.197 40.02 -16.78Q41.385 -19.362 41.385 -22.964V-54.59H55.953V0H42.194L41.987 -13.621H42.847Q40.671 -6.733 36.267 -3.025Q31.864 0.684 25.054 0.684ZM88.61 1.068Q82.035 1.068 76.965 -0.814Q71.895 -2.696 68.687 -6.269Q65.479 -9.841 64.528 -14.892L78.09 -17.231Q79.158 -13.413 81.847 -11.508Q84.537 -9.602 89.031 -9.602Q93.24 -9.602 95.687 -11.214Q98.134 -12.826 98.134 -15.288Q98.134 -17.445 96.403 -18.82Q94.672 -20.194 91.06 -20.94L81.667 -22.881Q73.778 -24.509 69.88 -28.377Q65.981 -32.245 65.981 -38.37Q65.981 -43.602 68.838 -47.386Q71.695 -51.169 76.831 -53.221Q81.967 -55.273 88.841 -55.273Q95.312 -55.273 100.033 -53.485Q104.755 -51.697 107.661 -48.445Q110.568 -45.192 111.581 -40.739L98.67 -38.454Q97.806 -41.254 95.44 -43.038Q93.074 -44.821 89.071 -44.821Q85.433 -44.821 82.977 -43.288Q80.52 -41.755 80.52 -39.244Q80.52 -37.176 82.108 -35.747Q83.696 -34.318 87.574 -33.506L97.356 -31.553Q105.27 -29.951 109.133 -26.303Q112.995 -22.655 112.995 -16.807Q112.995 -11.451 109.871 -7.431Q106.746 -3.41 101.252 -1.171Q95.758 1.068 88.61 1.068Z"/></g>
+              <g transform="translate(0,-30.45) scale(1.28)">
+                <g stroke="url(#kxgrad-hero)" stroke-width="9.67" stroke-linecap="round" fill="none">
+                  <line class="kx-arm" x1="15.322" y1="-15.322" x2="27.542" y2="-27.542"/>
+                  <line class="kx-arm" x1="15.322" y1="15.322" x2="27.542" y2="27.542"/>
+                  <line class="kx-arm" x1="-15.322" y1="15.322" x2="-27.542" y2="27.542"/>
+                  <line class="kx-arm" x1="-15.322" y1="-15.322" x2="-27.542" y2="-27.542"/>
+                </g>
+                <circle class="kx-dot" cx="0" cy="0" r="8.954" fill="url(#kxgrad-hero)"/>
+              </g>
+              <g transform="translate(0,-30.45) scale(1.28)">
+                <circle class="kx-spark" data-sx="36" data-sy="-36" cx="0" cy="0" r="3.1" fill="#6B9FFF"/>
+                <circle class="kx-spark" data-sx="36" data-sy="36" cx="0" cy="0" r="3.1" fill="#6B9FFF"/>
+                <circle class="kx-spark" data-sx="-36" data-sy="36" cx="0" cy="0" r="3.1" fill="#6B9FFF"/>
+                <circle class="kx-spark" data-sx="-36" data-sy="-36" cx="0" cy="0" r="3.1" fill="#6B9FFF"/>
+              </g>
+            </svg>
+            <span class="tagline" style="display:block">IA sovrana,<br> <span class="h-grad">che collabora.</span></span>
+          </h1>
+          <p class="sub">Kontexus lavora direttamente nelle vostre applicazioni e nei vostri file.<span class="sub__ch"> Gestito in Svizzera.</span></p>
+          <!-- stacked layout only (phones, tablets): one short line between title and example -->
+          <p class="sub-short">La vostra postazione di lavoro IA dalla Svizzera, direttamente nelle vostre applicazioni.</p>
+          <div class="ctas">
+            <a class="h-btn h-btn--primary" href="#preise">Vedere i prezzi
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+            <a class="h-btn h-btn--ghost" href="#produkt">Come lavora Kontexus</a>
+          </div>
+        </div>
+
+        <div class="screen" id="screen">
+          <div class="frame" role="region" aria-label="Esempio: Kontexus svolge un incarico" aria-roledescription="Esempio di svolgimento">
+            <div class="chrome" aria-hidden="true"><i></i><i></i><i></i><span class="url">kontexus.ch</span></div>
+            <div class="stagebody" id="stagebody"></div>
+            <div class="composer" aria-hidden="true">
+              <span class="composer__btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 4.5v15m7.5-7.5h-15" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="composer__ph">Come posso aiutarti?</span>
+              <span class="composer__btn composer__send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+          </div>
+          <div class="mcard" id="mcard" role="region" aria-label="Esempio: Kontexus svolge un incarico" aria-roledescription="Esempio di svolgimento"></div>
+          <div class="picker" id="picker" role="group" aria-label="Scegliere un esempio"></div>
+        </div>
       </div>
+
+      <!-- After the content in the DOM, so Tab reaches the buttons first. One tab stop;
+           the arrow keys move between the tiles. -->
+      <div class="wall" id="wall" role="group" aria-label="Collegamenti di Kontexus, selezionare con i tasti freccia">
+        <div class="wall__grid" id="grid"></div>
+      </div>
+      <div class="veil" aria-hidden="true"></div>
     </div>
-  </header>
 
-  <main>
-    <!-- ======================= HERO ======================= -->
-    <section class="hero">
-      <div class="container hero__inner">
-        <h1 class="visually-hidden">Kontexus — il collaboratore IA che lavora davvero. Un agente con un proprio computer, che lavora nelle vostre applicazioni. Gestito in Svizzera.</h1>
+    <div class="tip" id="tip" role="tooltip" aria-hidden="true">
+      <div class="tip__title" id="tipTitle"></div>
+      <div class="tip__text" id="tipText"></div>
+      <div class="tip__hint" id="tipHint"></div>
+    </div>
+  </section>
 
-        <!-- Product visual: rebuilt welcome screen (matches the current app) -->
-        <div class="stage reveal">
-          <div class="stage__glow" aria-hidden="true"></div>
-          <!-- The mock chrome already reads "kontexus.ch" — so the window
-               itself is the link, not just decoration. -->
-          <a class="stage__frame" href="https://kontexus.ch" aria-label="Aprire Kontexus — l'interfaccia con barra laterale, saluto e campo di chat con selezione del modello Swiss Pro.">
-            <div class="stage__beam" aria-hidden="true"></div>
-            <div class="stage__chrome">
-              <span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span>
-              <span class="stage__url">kontexus.ch</span>
-            </div>
-            <div class="app app--welcome" aria-hidden="true">
-              <div class="app__body">
-                <!-- collapsed icon rail (desktop default in the real app) -->
-                <aside class="app__rail">
-                  <span class="app__railbtn app__railbtn--lg">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><circle cx="6" cy="8" r="1" fill="currentColor" stroke="none"/><circle cx="6" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="6" cy="16" r="1" fill="currentColor" stroke="none"/></svg>
-                  </span>
-                  <span class="app__railbtn">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-                  </span>
-                  <span class="app__railbtn">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8.6 17.7 5 20v-3.3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v5.7a2 2 0 0 1-2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v7.7a2 2 0 0 1-2 2h-1V22l-3.6-2.3H12"/></svg>
-                  </span>
-                  <span class="app__railbtn">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-                  </span>
-                  <span class="app__avatar app__rail-avatar">N</span>
-                </aside>
-                <div class="app__main app__main--welcome">
-                  <span class="app__workfab">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
-                  </span>
-                  <svg class="app__logo kx-anim" viewBox="-319.657 -139.35 574.002 205.7" role="img" aria-label="Kontexus" style="overflow:visible;display:block">
-                    <defs>
-                      <linearGradient id="kxgrad" gradientUnits="userSpaceOnUse" x1="-36" y1="-36" x2="36" y2="36">
-                        <stop offset="0" stop-color="#6B9FFF"/><stop offset="1" stop-color="#6BA5F2"/>
-                      </linearGradient>
-                      <radialGradient id="kxglow"><stop offset="0" stop-color="#6B9FFF" stop-opacity="0.45"/><stop offset="1" stop-color="#6B9FFF" stop-opacity="0"/></radialGradient>
-                    </defs>
-                    <g transform="translate(44.77,-30.45) scale(1.28)">
-                      <circle class="kx-glow" cx="0" cy="0" r="26" fill="url(#kxglow)"/>
-                    </g>
-                    <text class="kx-word kx-w1" x="-277.307" y="0">konte</text>
-                    <text class="kx-word kx-w2" x="96.8" y="0">us</text>
-                    <g transform="translate(44.77,-30.45) scale(1.28)">
-                      <g stroke="url(#kxgrad)" stroke-width="9.67" stroke-linecap="round" fill="none">
-                        <line class="kx-arm" x1="15.322" y1="-15.322" x2="27.542" y2="-27.542"/>
-                        <line class="kx-arm" x1="15.322" y1="15.322" x2="27.542" y2="27.542"/>
-                        <line class="kx-arm" x1="-15.322" y1="15.322" x2="-27.542" y2="27.542"/>
-                        <line class="kx-arm" x1="-15.322" y1="-15.322" x2="-27.542" y2="-27.542"/>
-                      </g>
-                      <circle class="kx-dot" cx="0" cy="0" r="8.954" fill="url(#kxgrad)"/>
-                    </g>
-                    <g transform="translate(44.77,-30.45) scale(1.28)">
-                      <circle class="kx-spark" data-sx="36" data-sy="-36" cx="0" cy="0" r="3.1" fill="#6B9FFF"/>
-                      <circle class="kx-spark" data-sx="36" data-sy="36" cx="0" cy="0" r="3.1" fill="#6B9FFF"/>
-                      <circle class="kx-spark" data-sx="-36" data-sy="36" cx="0" cy="0" r="3.1" fill="#6B9FFF"/>
-                      <circle class="kx-spark" data-sx="-36" data-sy="-36" cx="0" cy="0" r="3.1" fill="#6B9FFF"/>
-                    </g>
-                  </svg>
-                  <div class="app__greeting">Buon pomeriggio, Niklas</div>
-                  <div class="app__composer app__composer--welcome">
-                    <div class="app__composer-box">
-                      <div class="app__ta is-empty"><span class="txt"></span></div>
-                      <div class="app__controls">
-                        <span class="app__plusbtn">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                        </span>
-                        <span class="app__ctrl-spacer"></span>
-                        <span class="app__modelsel">
-                          <svg class="app__swiss" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4.5" fill="#D52B1E"/><path d="M10 6h4v4h4v4h-4v4h-4v-4H6v-4h4z" fill="#fff"/></svg>
-                          Swiss Pro
-                          <svg class="app__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
-                        </span>
-                        <span class="app__micbtn">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
-                        </span>
-                        <span class="app__sendbtn">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </a>
+  <!-- ======================= SO ARBEITET KONTEXUS ======================= -->
+  <section class="section" data-wall id="produkt">
+    <div class="wrap">
 
-          <!-- Phone hero, shown below 720px INSTEAD of the window above. Down
-               there the desktop window could only be shown cut off, and the
-               real product is in its mobile shell at that width anyway (below
-               lg the sidebar goes off-canvas — see sizeHero in main.js). So
-               show what a visitor on a phone actually gets. Same building
-               blocks as the morph phone in the use case: .mchrome, .mcomposer.
-               The wordmark is static here and carries its own gradient id —
-               the animated one in the window above owns "kxgrad". -->
-          <a class="phonehero" href="https://kontexus.ch" aria-label="Aprire Kontexus — l'interfaccia mobile con saluto e campo di chat.">
-            <span class="phonehero__notch" aria-hidden="true"></span>
-            <div class="app phonehero__screen" aria-hidden="true">
-              <div class="mchrome">
-                <span class="mbtn mbtn--border">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><line x1="4" y1="6.5" x2="20" y2="6.5"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17.5" x2="20" y2="17.5"/></svg>
-                </span>
-                <span class="mbtn">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
-                </span>
-              </div>
-              <div class="phonehero__welcome">
-                <svg class="phonehero__logo" viewBox="-319.657 -139.35 574.002 205.7" role="img" aria-label="Kontexus">
-                  <defs>
-                    <linearGradient id="kxgrad-phone" gradientUnits="userSpaceOnUse" x1="-36" y1="-36" x2="36" y2="36" gradientTransform="translate(44.77 -30.45) scale(1.28)">
-                      <stop offset="0" stop-color="#6B9FFF"/><stop offset="1" stop-color="#6BA5F2"/>
-                    </linearGradient>
-                  </defs>
-                  <text class="kx-word" x="-277.307" y="0">konte</text>
-                  <g transform="translate(44.77,-30.45) scale(1.28)">
-                    <g stroke="url(#kxgrad-phone)" stroke-width="9.67" stroke-linecap="round" fill="none">
-                      <line x1="15.322" y1="-15.322" x2="27.542" y2="-27.542"/>
-                      <line x1="15.322" y1="15.322" x2="27.542" y2="27.542"/>
-                      <line x1="-15.322" y1="15.322" x2="-27.542" y2="27.542"/>
-                      <line x1="-15.322" y1="-15.322" x2="-27.542" y2="-27.542"/>
-                    </g>
-                    <circle cx="0" cy="0" r="8.954" fill="url(#kxgrad-phone)"/>
-                  </g>
-                  <text class="kx-word" x="96.8" y="0">us</text>
-                </svg>
-                <div class="app__greeting">Buon pomeriggio, Niklas</div>
-              </div>
-              <div class="mcomposer">
-                <div class="mcomposer__box">
-                  <div class="mcomposer__ta"><span class="txt"></span></div>
-                  <div class="mcomposer__row">
-                    <span class="app__plusbtn">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                    </span>
-                    <span class="app__ctrl-spacer"></span>
-                    <span class="app__modelsel">
-                      <svg class="app__swiss" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4.5" fill="#D52B1E"/><path d="M10 6h4v4h4v4h-4v4h-4v-4H6v-4h4z" fill="#fff"/></svg>
-                      Swiss Pro
-                    </span>
-                    <span class="app__micbtn">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
-                    </span>
-                    <span class="app__sendbtn">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
-                    </span>
-                  </div>
-                </div>
-                <p class="app__disclaimer">L'IA può commettere errori. Verificate le informazioni importanti.</p>
-              </div>
-            </div>
-          </a>
 
-          <!-- Floating badges on desktop; the wrapper lets the phone lay
-               them out as a quiet row beneath the window instead.
-               Each badge names one of the three selling points and jumps to
-               it — so they are links, not decoration, and the aria-hidden they
-               used to carry had to go: a focusable element hidden from the
-               accessibility tree is a trap. Only the icons stay hidden. -->
-          <div class="stage__badges">
-          <a class="toast toast--1" href="#agent">
-            <span class="toast__icon toast__icon--files" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></span>
-            Lavora nei vostri file
-          </a>
-          <a class="toast toast--2" href="#integrationen">
-            <span class="toast__icon toast__icon--apps" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span>
-            Integrazioni svizzere
-          </a>
-          <a class="toast toast--3" href="#souveraenitaet">
-            <span class="toast__flag" aria-hidden="true"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#DA291C"/><rect x="13" y="6" width="6" height="20" fill="#fff"/><rect x="6" y="13" width="20" height="6" fill="#fff"/></svg></span>
-            Swiss hosted
-          </a>
-          </div>
-        </div>
+      <!-- v6: the Kontexus X as a wheel; it turns as the page scrolls, and each time an
+           arm points to the right, one of the three points comes out of its tip -->
+      <div class="spin" id="spin">
+        <div class="spin__stage">
+          <div class="spin__wheel" id="wheelSlot" aria-hidden="true"><svg class="spin__x" viewBox="-36 -36 72 72"><defs><linearGradient id="kxgrad-wheel" gradientUnits="userSpaceOnUse" x1="-36" y1="-36" x2="36" y2="36"><stop offset="0" stop-color="#6B9FFF"/><stop offset="1" stop-color="#6BA5F2"/></linearGradient></defs><g stroke="url(#kxgrad-wheel)" stroke-width="9.67" stroke-linecap="round" fill="none"><line x1="15.322" y1="-15.322" x2="27.542" y2="-27.542"/><line x1="15.322" y1="15.322" x2="27.542" y2="27.542"/><line x1="-15.322" y1="15.322" x2="-27.542" y2="27.542"/><line x1="-15.322" y1="-15.322" x2="-27.542" y2="-27.542"/></g><circle r="8.954" fill="url(#kxgrad-wheel)"/></svg></div>
+          <div class="spin__main">
+            <div class="section__head">
+        <p class="overline">Più di una chat</p>
+        <h2 class="section__title">Kontexus lavora direttamente <span class="grad">nelle vostre applicazioni.</span></h2>
       </div>
-    </section>
-
-    <!-- ======================= USE-CASE MARQUEE ======================= -->
-    <section class="marquee-band" aria-label="Ambiti d'impiego">
-      <p class="marquee-band__label">Un agente per tutto ciò che si trova nelle vostre cartelle e applicazioni</p>
-      <div class="marquee">
-        <!-- Six copies, not two: the keyframe shifts the track by -50%, so the
-             half that scrolls off must be at least as wide as the viewport or a
-             bare strip appears at the right edge before the loop snaps back.
-             Two copies broke above ~1720px (one group is ~1710px wide); three
-             per half covers up to ~5100px. Duration scales with the distance. -->
-        <div class="marquee__track">
-          <span class="marquee__group">
-            <span>Contratti</span><i>·</i><span>Fatture</span><i>·</i><span>Offerte</span><i>·</i><span>Rapporti</span><i>·</i><span>Verbali</span><i>·</i><span>Spese</span><i>·</i><span>Dossier HR</span><i>·</i><span>Presentazioni</span><i>·</i><span>E-mail</span><i>·</i><span>Traduzioni</span><i>·</i>
-          </span>
-          <span class="marquee__group" aria-hidden="true">
-            <span>Contratti</span><i>·</i><span>Fatture</span><i>·</i><span>Offerte</span><i>·</i><span>Rapporti</span><i>·</i><span>Verbali</span><i>·</i><span>Spese</span><i>·</i><span>Dossier HR</span><i>·</i><span>Presentazioni</span><i>·</i><span>E-mail</span><i>·</i><span>Traduzioni</span><i>·</i>
-          </span>
-          <span class="marquee__group" aria-hidden="true">
-            <span>Contratti</span><i>·</i><span>Fatture</span><i>·</i><span>Offerte</span><i>·</i><span>Rapporti</span><i>·</i><span>Verbali</span><i>·</i><span>Spese</span><i>·</i><span>Dossier HR</span><i>·</i><span>Presentazioni</span><i>·</i><span>E-mail</span><i>·</i><span>Traduzioni</span><i>·</i>
-          </span>
-          <span class="marquee__group" aria-hidden="true">
-            <span>Contratti</span><i>·</i><span>Fatture</span><i>·</i><span>Offerte</span><i>·</i><span>Rapporti</span><i>·</i><span>Verbali</span><i>·</i><span>Spese</span><i>·</i><span>Dossier HR</span><i>·</i><span>Presentazioni</span><i>·</i><span>E-mail</span><i>·</i><span>Traduzioni</span><i>·</i>
-          </span>
-          <span class="marquee__group" aria-hidden="true">
-            <span>Contratti</span><i>·</i><span>Fatture</span><i>·</i><span>Offerte</span><i>·</i><span>Rapporti</span><i>·</i><span>Verbali</span><i>·</i><span>Spese</span><i>·</i><span>Dossier HR</span><i>·</i><span>Presentazioni</span><i>·</i><span>E-mail</span><i>·</i><span>Traduzioni</span><i>·</i>
-          </span>
-          <span class="marquee__group" aria-hidden="true">
-            <span>Contratti</span><i>·</i><span>Fatture</span><i>·</i><span>Offerte</span><i>·</i><span>Rapporti</span><i>·</i><span>Verbali</span><i>·</i><span>Spese</span><i>·</i><span>Dossier HR</span><i>·</i><span>Presentazioni</span><i>·</i><span>E-mail</span><i>·</i><span>Traduzioni</span><i>·</i>
-          </span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================= SELLING POINTS ======================= -->
-    <section class="section" id="produkt">
-      <div class="container">
-        <div class="section__head reveal">
-          <p class="overline">Prodotto — Kontexus</p>
-          <h2 class="section__title">Il collaboratore IA<br><span class="grad">che lavora davvero.</span></h2>
-          <p class="section__lead">
-            Una chat risponde con del testo. Copiare, archiviare, inviare resta compito vostro. Kontexus riceve un proprio computer e l'accesso alle vostre applicazioni, e porta a termine il compito.
-          </p>
-        </div>
-
-        <div class="sells">
-          <article class="sell reveal" id="agent">
-            <div class="sell__text">
-              <p class="card__idx">01 — Agente</p>
-              <h3>Lavora su <span class="grad">file veri.</span></h3>
-              <p>Scrivete l'incarico come un messaggio. Apre ogni file, legge ciò che contiene davvero e archivia il risultato, anche se il nome del file sostiene altro. Totali e IVA li verifica via codice, non a occhio.</p>
-            </div>
-            <div class="sell__visual">
-              <div class="agentshot" role="img" aria-label="La chat di Kontexus con i passaggi di lavoro visibili dell'agente; sullo sfondo la cartella Spese con i giustificativi disordinati e la nuova cartella organizzati.">
-                <div class="app agentshot__back" aria-hidden="true">
-                  <div class="fsmini">
-                    <div class="fsmini__head">Spese</div>
-                    <div class="fsmini__row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>Scan_2024_03_15_14_32.pdf<em>PDF</em></div>
-                    <div class="fsmini__row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>senza titolo 3.pdf<em>PDF</em></div>
-                    <div class="fsmini__row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>IMG_2847.JPG<em>JPG</em></div>
-                    <div class="fsmini__row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>migros 14.4..jpg<em>JPG</em></div>
-                    <div class="fsmini__row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>WhatsApp Image 2026-04-22.jpeg<em>JPEG</em></div>
-                    <div class="fsmini__row is-new"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>organizzati<b>nuovo</b></div>
-                  </div>
-                </div>
-                <div class="app chatwin agentshot__front" aria-hidden="true">
-                <div class="stage__chrome">
-                  <span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span>
-                  <span class="chatwin__url">kontexus.ch</span>
-                </div>
-                <div class="chatwin__body">
-                  <div class="msg is-in">
-                    <span class="msg__avatar msg__avatar--user">N</span>
-                    <div class="msg__col">
-                      <div class="msg__name">Niklas</div>
-                      <div class="msg__body">I giustificativi nella cartella Spese hanno nomi caotici. Rinominali in base a data e contenuto.</div>
-                    </div>
-                  </div>
-                  <div class="msg is-in">
-                    <span class="msg__avatar msg__avatar--agent"><svg viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="2.2" stroke-linecap="round" fill="none"><line x1="15.42" y1="8.58" x2="18.15" y2="5.85"/><line x1="15.42" y1="15.42" x2="18.15" y2="18.15"/><line x1="8.58" y1="15.42" x2="5.85" y2="18.15"/><line x1="8.58" y1="8.58" x2="5.85" y2="5.85"/></g><circle cx="12" cy="12" r="2" fill="currentColor"/></svg></span>
-                    <div class="msg__col">
-                      <div class="msg__name">Kontexus</div>
-                      <div class="tl has-line">
-                        <div class="tl__row is-in"><span class="tl__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg></span><span class="tl__text"><code>$ ls Spese</code> — 27 giustificativi</span></div>
-                        <div class="tl__row is-in"><span class="tl__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="tl__text">Lettura <code>Scan_2024_03_15_14_32.pdf</code> — Biglietto FFS, 18.03.2026</span></div>
-                        <div class="tl__row is-in"><span class="tl__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="tl__text">Lettura <code>senza titolo 3.pdf</code> — e altri 25</span></div>
-                        <div class="tl__row is-in"><span class="tl__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-5"/><path d="M18.4 2.6a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4z"/></svg></span><span class="tl__text">Creazione <code>Spese/organizzati/</code> — 27 file</span></div>
-                        <div class="tl__row is-in"><span class="tl__icon"><svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12Zm13.36-1.814a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z"/></svg></span><span class="tl__text">Fatto</span></div>
-                      </div>
-                      <div class="msg__answer is-in">27 giustificativi rinominati in <code>AAAA-MM-GG_etichetta</code>. Per sei file il nome non corrispondeva al contenuto — <code>Scan_2024_03_15…</code> è un biglietto FFS del 2026. Fa fede il contenuto, non il nome del file.</div>
-                    </div>
-                  </div>
-                </div>
-                <div class="chatwin__composer">
-                  <div class="app__composer-box">
-                    <div class="app__ta is-typing"><span class="txt">E fammene una nota spese in Excel</span><span class="app__caret"></span></div>
-                    <div class="app__controls">
-                      <span class="app__plusbtn">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                      </span>
-                      <span class="app__ctrl-spacer"></span>
-                      <span class="app__modelsel">
-                        <svg class="app__swiss" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4.5" fill="#D52B1E"/><path d="M10 6h4v4h4v4h-4v4h-4v-4H6v-4h4z" fill="#fff"/></svg>
-                        Swiss Pro
-                        <svg class="app__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
-                      </span>
-                      <span class="app__micbtn">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
-                      </span>
-                      <span class="app__sendbtn is-ready">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
-                      </span>
-                    </div>
-                  </div>
-                  <p class="chatwin__disclaimer">L'IA può commettere errori. Verificate le informazioni importanti.</p>
-                </div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article class="sell sell--full reveal" id="integrationen">
-            <div class="sell__text">
-              <p class="card__idx">02 — Collegamenti</p>
-              <h3>Lo strato tra l'IA e <span class="grad">le vostre applicazioni.</span></h3>
-              <p>Non è il modello il limite, è l'accesso. Kontexus collega l'IA a Outlook, calendario, Teams, SharePoint e alla vostra contabilità: leggere e, su richiesta, scrivere. Se la vostra applicazione ha un'API, costruiamo il collegamento.</p>
-            </div>
-<span class="hub__tag" aria-hidden="true">FIG 02 — Lo strato di collegamento</span>
-            <div class="hub" role="img" aria-label="Kontexus al centro, collegato a bexio, Outlook, Teams, Calendario, Registro di commercio e Fedlex tramite MCP.">
-              <svg class="hub__lines" viewBox="0 0 900 420" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
-                <path id="mcp-p1" d="M450 210 C 330 210 260 90 150 80" />
-                <path id="mcp-p2" d="M450 210 C 320 210 230 210 110 210" />
-                <path id="mcp-p3" d="M450 210 C 330 210 260 330 150 340" />
-                <path id="mcp-p4" d="M450 210 C 570 210 640 90 750 80" />
-                <path id="mcp-p5" d="M450 210 C 580 210 670 210 790 210" />
-                <path id="mcp-p6" d="M450 210 C 570 210 640 330 750 340" />
-                <circle class="hub__dot" r="3"><animateMotion dur="3.2s" begin="0s" repeatCount="indefinite"><mpath href="#mcp-p1"/></animateMotion></circle>
-                <circle class="hub__dot" r="3"><animateMotion dur="3.6s" begin="-1.4s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#mcp-p2"/></animateMotion></circle>
-                <circle class="hub__dot" r="3"><animateMotion dur="3s" begin="-2.2s" repeatCount="indefinite"><mpath href="#mcp-p3"/></animateMotion></circle>
-                <circle class="hub__dot" r="3"><animateMotion dur="3.4s" begin="-0.8s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#mcp-p4"/></animateMotion></circle>
-                <circle class="hub__dot" r="3"><animateMotion dur="3.1s" begin="-1.9s" repeatCount="indefinite"><mpath href="#mcp-p5"/></animateMotion></circle>
-                <circle class="hub__dot" r="3"><animateMotion dur="3.7s" begin="-0.4s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#mcp-p6"/></animateMotion></circle>
-              </svg>
-              <!-- Mobile layout: three connectors above the core, three below,
-                   the middle one of each trio set further out so the outer two
-                   can sit wider than the box without colliding with it. That
-                   stagger is what buys the room — nothing has to share a row, so
-                   chips and core keep their full size. Every curve starts at the
-                   core CENTRE (180,210) and leaves through its own point on the
-                   border; they meet only where the box hides them.
-                   Geometry: core centre (180,210), rows y=28/100/320/392,
-                   columns x=76/180/284 of 360x420. -->
-              <svg class="hub__lines hub__lines--m" viewBox="0 0 360 420" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
-                <path d="M180 210 C 142 210 112 134 76 100" />
-                <path d="M180 210 C 180 150 180 90 180 28" />
-                <path d="M180 210 C 218 210 248 134 284 100" />
-                <path d="M180 210 C 142 210 112 286 76 320" />
-                <path d="M180 210 C 180 270 180 330 180 392" />
-                <path d="M180 210 C 218 210 248 286 284 320" />
-                <path id="mcp-m1" class="hub__motion" d="M180 210 C 142 210 112 134 76 100" />
-                <path id="mcp-m2" class="hub__motion" d="M180 210 C 180 150 180 90 180 28" />
-                <path id="mcp-m3" class="hub__motion" d="M180 210 C 218 210 248 286 284 320" />
-                <path id="mcp-m4" class="hub__motion" d="M180 210 C 218 210 248 134 284 100" />
-                <path id="mcp-m5" class="hub__motion" d="M180 210 C 180 270 180 330 180 392" />
-                <path id="mcp-m6" class="hub__motion" d="M180 210 C 142 210 112 286 76 320" />
-                <!-- Same three connectors flow inward as on the desktop figure:
-                     Outlook (m2), Calendario (m4) and Fedlex (m6). Paths follow DOM
-                     order — m1 bexio, m2 Outlook, m3 Teams, m4 Calendario,
-                     m5 Registro di commercio, m6 Fedlex. -->
-                <circle class="hub__dot" r="3"><animateMotion dur="3.2s" begin="0s" repeatCount="indefinite"><mpath href="#mcp-m1"/></animateMotion></circle>
-                <circle class="hub__dot" r="3"><animateMotion dur="3.6s" begin="-1.4s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#mcp-m2"/></animateMotion></circle>
-                <circle class="hub__dot" r="3"><animateMotion dur="3s" begin="-2.2s" repeatCount="indefinite"><mpath href="#mcp-m3"/></animateMotion></circle>
-                <circle class="hub__dot" r="3"><animateMotion dur="3.4s" begin="-0.8s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#mcp-m4"/></animateMotion></circle>
-                <circle class="hub__dot" r="3"><animateMotion dur="3.1s" begin="-1.9s" repeatCount="indefinite"><mpath href="#mcp-m5"/></animateMotion></circle>
-                <circle class="hub__dot" r="3"><animateMotion dur="3.7s" begin="-0.4s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#mcp-m6"/></animateMotion></circle>
-              </svg>
-              <div class="hub__core" aria-hidden="true">
-                <svg viewBox="-319.657 -139.35 574.002 205.7" role="img" aria-label="Kontexus">
-                  <defs>
-                    <linearGradient id="kxgrad-hub" gradientUnits="userSpaceOnUse" x1="-36" y1="-36" x2="36" y2="36" gradientTransform="translate(44.77 -30.45) scale(1.28)">
-                      <stop offset="0" stop-color="#6B9FFF"/><stop offset="1" stop-color="#6BA5F2"/>
-                    </linearGradient>
-                  </defs>
-                  <text class="kx-word" x="-277.307" y="0">konte</text>
-                  <g transform="translate(44.77,-30.45) scale(1.28)">
-                    <g stroke="url(#kxgrad-hub)" stroke-width="9.67" stroke-linecap="round" fill="none">
-                      <line x1="15.322" y1="-15.322" x2="27.542" y2="-27.542"/>
-                      <line x1="15.322" y1="15.322" x2="27.542" y2="27.542"/>
-                      <line x1="-15.322" y1="15.322" x2="-27.542" y2="27.542"/>
-                      <line x1="-15.322" y1="-15.322" x2="-27.542" y2="-27.542"/>
-                    </g>
-                    <circle cx="0" cy="0" r="8.954" fill="url(#kxgrad-hub)"/>
-                  </g>
-                  <text class="kx-word" x="96.8" y="0">us</text>
-                </svg>
-              </div>
-              <span class="hub__chip" style="left:16.5%;top:19%"><i class="hchip hchip--img"><img src="../assets/integrations/bexio.svg" alt="" width="244" height="244" loading="lazy"></i>bexio</span>
-              <span class="hub__chip" style="left:12%;top:50%"><i class="hchip hchip--img"><img src="../assets/integrations/outlook.svg" alt="" width="1041" height="743" loading="lazy"></i>Outlook</span>
-              <span class="hub__chip" style="left:16.5%;top:81%"><i class="hchip hchip--img"><img src="../assets/integrations/teams.svg" alt="" width="2229" height="2073" loading="lazy"></i>Teams</span>
-              <span class="hub__chip" style="left:83.5%;top:19%"><i class="hchip hchip--img"><img src="../assets/integrations/outlook-calendar.svg" alt="" width="32" height="32" loading="lazy"></i>Calendario</span>
-              <span class="hub__chip" style="left:88%;top:50%"><i class="hchip hchip--img hchip--tile"><img src="../assets/integrations/handelsregister.png" alt="" width="128" height="128" loading="lazy"></i>Registro di commercio</span>
-              <span class="hub__chip" style="left:83.5%;top:81%"><i class="hchip hchip--swiss"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4.5" fill="#D52B1E"/><path d="M10 6h4v4h4v4h-4v4h-4v-4H6v-4h4z" fill="#fff"/></svg></i>Fedlex</span>
-            </div>
-          </article>
-
-          <article class="sell reveal" id="souveraenitaet">
-            <div class="sell__text">
-              <p class="card__idx">03 — Sovranità</p>
-              <h3>I vostri dati restano <span class="grad">in Svizzera.</span></h3>
-              <p>Elaborazione e archiviazione in centri dati svizzeri, su richiesta presso di voi. <b>Cloud svizzero</b>: gestito da LLMify, pronto all'uso senza IT propria. <b>Cloud privato</b>: istanza dedicata nel vostro ambiente. <b>On-Premise</b>: dietro il vostro firewall, su richiesta con modello locale.</p>
-              <p class="sell__facts">Modelli linguistici svizzeri di serie · Nessun contenuto nell'addestramento dei modelli · Ogni istanza tecnicamente isolata</p>
-            </div>
-            <div class="sell__visual">
-              <div class="fig" aria-hidden="true">
-                <span class="fig__tag">FIG 03 — Dove gira Kontexus</span>
-                <!-- Same material as FIG 02 — white cards, hairline border,
-                     one chip of colour, dashed line — so the three figures
-                     read as one family. The dashed ring is the boundary: all
-                     three deployment options sit inside it. -->
-                <div class="ch">
-                  <span class="ch__edge">
-                    <i class="hchip hchip--swiss"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4.5" fill="#D52B1E"/><path d="M10 6h4v4h4v4h-4v4h-4v-4H6v-4h4z" fill="#fff"/></svg></i>Svizzera
-                  </span>
-
-                  <span class="ch__opt">
-                    <i class="hchip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a3.7 3.7 0 0 0 .6-7.36A5.6 5.6 0 0 0 6.4 9.6 3.7 3.7 0 0 0 7 18z"/></svg></i>
-                    <b>Cloud svizzero</b>
-                    <em>Gestione da LLMify</em>
-                  </span>
-
-                  <span class="ch__opt">
-                    <i class="hchip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 5 6v5.4c0 4.2 2.9 7.6 7 9.4 4.1-1.8 7-5.2 7-9.4V6z"/></svg></i>
-                    <b>Cloud privato</b>
-                    <em>Istanza dedicata</em>
-                  </span>
-
-                  <span class="ch__opt">
-                    <i class="hchip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4" width="17" height="6" rx="1.6"/><rect x="3.5" y="14" width="17" height="6" rx="1.6"/><path d="M7 7h.01M7 17h.01"/></svg></i>
-                    <b>On-Premise</b>
-                    <em>Dietro il vostro firewall</em>
-                  </span>
-                </div>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- ======================= USE CASES (Live-Demo, Gerät nach Viewport) ======================= -->
-    <section class="section" id="usecases">
-      <div class="container">
-        <div class="section__head reveal">
-          <p class="overline">Casi d'uso</p>
-          <!-- swapped by the case selector below the window (js/demo/engine.js) -->
-          <h2 class="section__title" id="ucTitle">Dal giustificativo alla <span class="grad">registrazione completata.</span></h2>
-        </div>
-      </div>
-
-        <div class="demo demo--engine" aria-hidden="true">
-
-          <div class="demo__panel">
-            <!-- 1:1 replica of the Kontexus chat screen -->
-            <div class="app" aria-hidden="true">
-              <div class="app__body is-nopanel">
-
-                <!-- left sidebar (Sidebar.tsx, expanded) -->
-                <aside class="app__side">
-                  <div class="app__side-head">
-                    <span class="app__wordmark">Kontexus</span>
-                    <span class="app__railbtn">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><circle cx="6" cy="8" r="1" fill="currentColor" stroke="none"/><circle cx="6" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="6" cy="16" r="1" fill="currentColor" stroke="none"/></svg>
-                    </span>
-                  </div>
-                  <div class="app__navrow" id="demoNavNew">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-                    <span class="lbl">Nuova chat</span>
-                  </div>
-                  <div class="app__navrow">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8.6 17.7 5 20v-3.3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v5.7a2 2 0 0 1-2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v7.7a2 2 0 0 1-2 2h-1V22l-3.6-2.3H12"/></svg>
-                    <span class="lbl">Chats</span>
-                  </div>
-                  <div class="app__navrow" id="demoNavFiles">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-                    <span class="lbl">File</span>
-                  </div>
-                  <div class="app__sectlabel">Chats</div>
-                  <div class="app__convs" id="demoConvs">
-                    <span>NDA Muster AG</span>
-                    <span>Fatture Q3</span>
-                    <span>Verbale di direzione</span>
-                    <span>Rapporto annuale</span>
-                  </div>
-                  <div class="app__profile">
-                    <span class="app__avatar">N</span>
-                    <span class="app__profile-name">Niklas</span>
-                    <svg class="app__chev-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 15 12 9 18 15"/></svg>
-                  </div>
-                </aside>
-
-                <!-- chat column (ChatArea.tsx) -->
-                <div class="app__main" id="demoMain">
-                  <span class="app__workfab app__workfab--demo" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
-                  </span>
-                  <div class="app__fs" id="demoFs"></div>
-
-                  <!-- PDF viewer in the main column, like the original -->
-                  <div class="app__pdfview">
-                    <div class="app__fileview-head">
-                      <span class="app__railbtn">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-                      </span>
-                      <div>
-                        <div class="app__fileview-name">R-2026-106.pdf</div>
-                        <div class="app__fileview-dir">Q3</div>
-                      </div>
-                    </div>
-                    <!-- The Giustificativo the whole scenario turns on: the Kanzlei
-                         Berger invoice the agent later reads to complete row 7.
-                         Numbers are load-bearing — 850.00 net + 8.1% VAT is
-                         what the agent reports back, so they must add up. -->
-                    <div class="pdf">
-                      <div class="pdf__page">
-                        <div class="pdf__head">
-                          <div>
-                            <div class="pdf__brand">Kanzlei Berger</div>
-                            <div class="pdf__sub">Avvocati &amp; notai</div>
-                          </div>
-                          <div class="pdf__from">
-                            Alpenstrasse 9<br>6300 Zug<br>
-                            CHE-114.281.755 MWST
-                          </div>
-                        </div>
-
-                        <div class="pdf__addr">
-                          <div class="pdf__addrlabel">Indirizzo di fatturazione</div>
-                          Beispiel Handels GmbH<br>
-                          Frau S. Meier<br>
-                          Industriestrasse 24<br>
-                          6300 Zug
-                        </div>
-
-                        <div class="pdf__title">Nota d'onorario R-2026-106</div>
-                        <div class="pdf__facts">
-                          <span><b>Data</b>02.07.2026</span>
-                          <span><b>Scadenza</b>01.08.2026</span>
-                          <span><b>Mandato</b>2026-041 · Diritto contrattuale</span>
-                        </div>
-
-                        <table class="pdf__table">
-                          <tr><th>Pos.</th><th>Prestazione</th><th class="r">Quantità</th><th class="r">Tariffa</th><th class="r">Importo</th></tr>
-                          <tr>
-                            <td>1</td>
-                            <td>Consulenza diritto contrattuale<span class="pdf__note">Colloquio del 18.06.2026</span></td>
-                            <td class="r">2.50 h</td><td class="r">280.00</td><td class="r">700.00</td>
-                          </tr>
-                          <tr>
-                            <td>2</td>
-                            <td>Studio degli atti e corrispondenza</td>
-                            <td class="r">0.75 h</td><td class="r">200.00</td><td class="r">150.00</td>
-                          </tr>
-                        </table>
-
-                        <div class="pdf__sums">
-                          <div><span>Subtotale</span><b>850.00</b></div>
-                          <div><span>IVA 8.1&#8202;%</span><b>68.85</b></div>
-                          <div class="pdf__total"><span>Total CHF</span><b>918.85</b></div>
-                        </div>
-
-                        <div class="pdf__pay">
-                          Pagabile entro 30 giorni netti.<br>
-                          IBAN CH82 0900 0000 8573 4291 6 · Riferimento 26 01060 00000 00000 00000
-                        </div>
-
-                        <div class="pdf__foot">Kanzlei Berger · Alpenstrasse 9 · 6300 Zug · +41 41 728 34 00 · kanzlei-berger.ch</div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- Document viewer in the main column — same slot as the PDF
-                       above, used by the Kanzlei case. PaperViewer.tsx renders
-                       docx the same way it renders a PDF page: one white sheet
-                       on the grey app background. The citations carry ids so the
-                       script can mark each one the moment the agent reports on
-                       it; every Fundstelle below is a REAL one and the finding
-                       attached to it is the real finding — see the comment on
-                       the Prüfbericht in the activity panel. -->
-                  <div class="app__docview">
-                    <div class="app__fileview-head">
-                      <span class="app__railbtn">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-                      </span>
-                      <div>
-                        <div class="app__fileview-name">Klageschrift_Verantwortlichkeit.docx</div>
-                        <div class="app__fileview-dir">Mandati / 2026-118</div>
-                      </div>
-                    </div>
-                    <div class="pdf pdf--multi">
-                      <div class="pdf__page paper">
-                        <!-- Kantonsgericht, not Bezirksgericht: Zug has no
-                             Bezirksgerichte, its first-instance civil court is
-                             the Kantonsgericht. A Zug lawyer catches that in
-                             the first second. -->
-                        <div class="paper__court">Tribunale cantonale di Zugo</div>
-                        <div class="paper__title">Azione di responsabilità in materia di diritto azionario</div>
-                        <div class="paper__parties">
-                          <span><b>Attrice</b>Massa fallimentare della Beispiel Handels AG in liquidazione</span>
-                          <span><b>Convenuta 1</b>Meridian Holding AG</span>
-                          <span><b>Convenuto 2</b>D., presidente del consiglio di amministrazione della convenuta 1</span>
-                        </div>
-                        <div class="paper__sect">III. Valutazione giuridica</div>
-                        <div class="paper__rz"><i>7</i><p>È organo di fatto chi prende effettivamente decisioni riservate agli organi o assume la gestione vera e propria, concorrendo così in modo determinante alla formazione della volontà sociale (DTF 128 III 29 consid. 3a).</p></div>
-                        <div class="paper__rz"><i>8</i><p>Si presuppone una competenza duratura per decisioni che esulano dagli affari correnti e sono esercitate sotto propria responsabilità; la mera collaborazione non basta.</p></div>
-                        <div class="paper__rz"><i>9</i><p>Il Tribunale federale ha espressamente riconosciuto la qualità di organo di fatto della <b>società madre</b> nella DTF 128 III 92 consid. 3.</p></div>
-                        <div class="paper__rz"><i>10</i><p>Per le strutture di cash pooling ciò è stato confermato nella sentenza del TF 4A_1122/2016 dell'11 gennaio 2017 consid. 4.2.</p></div>
-                        <div class="paper__rz"><i>11</i><p>Secondo la DTF 141 III 159 consid. 2, una persona giuridica può farsi rappresentare da un organo di fatto nella procedura di conciliazione.</p></div>
-                        <div class="paper__rz"><i>12</i><p>Per anni la convenuta 1 ha determinato le decisioni d'investimento e di personale della Beispiel Handels AG, esercitando così competenze tipiche di un organo.</p></div>
-                        <div class="paper__rz"><i>13</i><p>Nonostante il fondato timore di un'eccedenza di debiti, ha omesso di far allestire e verificare un bilancio intermedio (art. 725 cpv. 2 CO).</p></div>
-                        <div class="paper__foot">
-                          <span>Azione massa fallimentare Beispiel Handels AG / Meridian Holding AG</span>
-                          <span>Pagina 1 di 14</span>
-                        </div>
-                      </div>
-                      <!-- The top edge of page 2, clipped by the viewer. It only
-                           has to prove the document continues, so it carries no
-                           citation and makes no legal claim. -->
-                      <div class="pdf__page paper pdf__page--next" aria-hidden="true">
-                        <div class="paper__sect">IV. Mezzi di prova</div>
-                        <div class="paper__rz"><i>14</i><p>Interrogatorio del convenuto 2, documenti secondo l'elenco allegato, audizione dei testimoni indicati al n. 12.</p></div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="demo__chat" id="demoChat" aria-live="polite"></div>
-                  <div class="app__composer">
-                    <div class="app__composer-box">
-                      <div class="app__ta is-empty" id="demoTa"><span class="txt"></span><span class="app__caret"></span></div>
-                      <div class="app__controls">
-                        <span class="app__plusbtn">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                        </span>
-                        <span class="app__ctrl-spacer"></span>
-                        <span class="app__modelsel">
-                          <svg class="app__swiss" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4.5" fill="#D52B1E"/><path d="M10 6h4v4h4v4h-4v4h-4v-4H6v-4h4z" fill="#fff"/></svg>
-                          Swiss Pro
-                          <svg class="app__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
-                        </span>
-                        <span class="app__micbtn">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
-                        </span>
-                        <span class="app__sendbtn" id="demoSend">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
-                        </span>
-                      </div>
-                    </div>
-                    <p class="app__disclaimer">L'IA può commettere errori. Verificate le informazioni importanti.</p>
-                  </div>
-                </div>
-
-                <!-- right activity panel (ArtifactsPanel.tsx) -->
-                <aside class="app__work" id="demoWork">
-                  <div class="app__work-head">
-                    <span class="app__railbtn">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
-                    </span>
-                    <span class="app__work-title">Attività</span>
-                  </div>
-
-                  <!-- opened file (ArtifactsPanel file mode): scan preview or sheet -->
-                  <div class="app__fileview" id="demoFileview">
-                    <div class="app__fileview-head">
-                      <span class="app__railbtn">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-                      </span>
-                      <div>
-                        <div class="app__fileview-name" id="demoViewName">rechnungen_q3.xlsx</div>
-                        <div class="app__fileview-dir" id="demoViewDir">Q3</div>
-                      </div>
-                    </div>
-
-                    <!-- Generated spreadsheet: Kreditoren mit IVA & Kontierung.
-                         The real panel embeds Univer (SheetsPreview.tsx) with its
-                         chrome intact — name box + formula bar above the grid,
-                         sheet tabs below. Those frame the grid and are most of
-                         what makes it read as a spreadsheet rather than a table. -->
-                    <div class="fbar">
-                      <span class="fbar__name">A7</span>
-                      <span class="fbar__fx">fx</span>
-                      <span class="fbar__val" id="demoFxVal"></span>
-                    </div>
-                    <div class="sheet">
-                      <table>
-                        <tr class="sheet__cols"><th class="sheet__corner"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th></tr>
-                        <tr class="sheet__hrow"><td>1</td><td>Giustificativo</td><td>Fornitore</td><td class="r">Netto</td><td class="r">Aliquota</td><td class="r">IVA</td><td class="r">Conto</td></tr>
-                        <tr><td>2</td><td>R-2026-101</td><td>Muster AG</td><td class="r">1'240.00</td><td class="r">8.1&#8202;%</td><td class="r">100.44</td><td class="r">4400</td></tr>
-                        <tr><td>3</td><td>R-2026-102</td><td>Hotel Bellevue</td><td class="r">380.00</td><td class="r">3.8&#8202;%</td><td class="r">14.44</td><td class="r">6640</td></tr>
-                        <tr><td>4</td><td>R-2026-103</td><td>Alpina Logistik</td><td class="r">5'910.00</td><td class="r">8.1&#8202;%</td><td class="r">478.71</td><td class="r">4200</td></tr>
-                        <tr id="demoFixRow"><td>5</td><td>R-2026-104</td><td>Migros da asporto</td><td class="r">96.50</td><td class="r" id="demoFixSatz">2.6&#8202;%</td><td class="r">2.51</td><td class="r">6600</td></tr>
-                        <tr><td>6</td><td>R-2026-105</td><td>SBB Cargo</td><td class="r">2'304.55</td><td class="r">8.1&#8202;%</td><td class="r">186.67</td><td class="r">4200</td></tr>
-                        <tr class="is-hidden" id="demoNewRow"><td>7</td><td id="demoNewNr"></td><td id="demoNewLief"></td><td class="r" id="demoNewNetto"></td><td class="r" id="demoNewSatz"></td><td class="r" id="demoNewMwst"></td><td class="r" id="demoNewKonto"></td></tr>
-                        <tr class="sheet__total"><td>8</td><td>Total</td><td id="demoCellCount">23 giustificativi</td><td class="r" id="demoCellTotal">48'620.00</td><td></td><td class="r" id="demoCellMwst">3'916.57</td><td></td></tr>
-                      </table>
-                    </div>
-                    <!-- Generated artifact of the Kanzlei case: the
-                         Prüfbericht, as the product would actually show it. A
-                         .docx is rendered by LibreOffice to a PDF and rasterised
-                         by pdf.js (ArtifactsPanel.tsx -> PaperViewer.tsx), so
-                         this has to read as a Word document printed to paper:
-                         a title block, running text, no dots, no pills, no
-                         monospace, and it appears as ONE page, not row by row.
-                         EVERY finding is real and was checked against the
-                         published source — BGE 128 III 92 (= 4C.214/2001)
-                         affirms the faktische Organstellung of the PARENT'S
-                         BOARD MEMBER, not of the parent company; BGE 141 III 159
-                         E. 2 holds the exact opposite of Rz. 11; Art. 725 OR
-                         became Art. 725b OR for Überschuldung on 1.1.2023 and
-                         now requires two ZwischenABSCHLÜSSE rather than a
-                         Zwischenbilanz; the Geschäftsnummer in Rz. 10 is
-                         invented, the 4A_ series runs to roughly 700 a year.
-                         Do not "improve" these strings without re-checking the
-                         sources: the case is shown to lawyers who know it. -->
-                    <div class="report" id="demoReport">
-                      <div class="report__page">
-                        <div class="report__head">
-                          <div class="report__kanzlei">Rapporto di verifica interno</div>
-                          <!-- Bewusst kein <h1>: das hier ist der Titel eines
-                               nachgebauten Dokuments im Demo-Fenster, nicht die
-                               Überschrift der Seite. Als h1 stünde eine erfundene
-                               Mandatsbezeichnung gleichberechtigt neben dem
-                               eigentlichen Seitentitel. -->
-                          <div class="report__title">Verifica delle citazioni, azione di responsabilità</div>
-                          <div class="report__sub">Mandato 2026-118 · Tribunale cantonale di Zugo · 6 agosto 2026</div>
-                        </div>
-                        <p class="report__lead">Sono state verificate le cinque referenze portanti dell'atto. Una regge; quattro sono da correggere nella forma citata.</p>
-
-                        <p class="report__f"><b>n. 7 · DTF 128 III 29 consid. 3a — <span class="v-ok">confermato</span></b><br>
-                        Coincidente. Originale consid. 3a: «Auch Personen, die tatsächlich Organen vorbehaltene Entscheide treffen oder die eigentliche Geschäftsführung besorgen und so die Willensbildung der Gesellschaft massgebend mitbestimmen …». Prassi costante, da ultimo confermata nella sentenza del TF 4A_268/2018 consid. 5.</p>
-
-                        <p class="report__f"><b>n. 9 · DTF 128 III 92 (4C.214/2001) — <span class="v-warn">da correggere</span></b><br>
-                        Regesto: «Faktische Organstellung des Verwaltungsrats der Muttergesellschaft aufgrund tatsächlicher organtypischer Zuständigkeit in der Tochtergesellschaft». È stata ammessa la qualità di organo della persona fisica, non quella della società madre stessa. Pertinente per il convenuto 2, non per la convenuta 1.</p>
-
-                        <p class="report__f"><b>n. 10 · TF 4A_1122/2016 — <span class="v-bad">non reperibile</span></b><br>
-                        Nessuna referenza con questo numero d'incarto. La serie di numeri della I Corte di diritto civile raggiunge circa 700 all'anno; 4A_700/2016 esiste, 4A_740/2016 no. Stralciare o sostituire la citazione.</p>
-
-                        <p class="report__f"><b>n. 11 · DTF 141 III 159 (4A_530/2014) — <span class="v-bad">contraddice</span></b><br>
-                        Regesto: «Eine juristische Person kann sich im Schlichtungsverfahren nicht von faktischen Organen vertreten lassen.» La sentenza dice il contrario dell'affermazione.</p>
-
-                        <p class="report__f"><b>n. 13 · art. 725 cpv. 2 CO — <span class="v-warn">superato</span></b><br>
-                        Dal 1.1.2023 l'art. 725b CO disciplina l'eccedenza di debiti; l'art. 725 CO concerne ora il rischio d'insolvenza. Sono inoltre dovuti due conti intermedi ai valori di continuazione e di alienazione, non più un bilancio intermedio.</p>
-
-                        <div class="report__foot">
-                          <span>Verifica delle citazioni · mandato 2026-118</span>
-                          <span>Pagina 1 di 2</span>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="stabs">
-                      <span class="stabs__add">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                      </span>
-                      <span class="stabs__tab is-active">Kreditoren Q3</span>
-                    </div>
-                  </div>
-                  <div class="app__cards">
-                    <div class="app__card is-open">
-                      <div class="app__card-head">Avanzamento<span class="app__card-count" id="demoTodoCount"></span>
-                        <svg class="app__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
-                      </div>
-                      <ul class="app__card-body app__todos" id="demoTodos"></ul>
-                    </div>
-                    <div class="app__card is-open">
-                      <div class="app__card-head">Modificati<span class="app__card-count" id="demoModCount"></span>
-                        <svg class="app__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
-                      </div>
-                      <div class="app__card-body" id="demoFiles"></div>
-                    </div>
-                    <div class="app__card is-open">
-                      <div class="app__card-head">Contesto
-                        <svg class="app__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
-                      </div>
-                      <div class="app__card-body">
-                        <div class="app__sublabel">Skills</div>
-                        <div class="app__file">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-                          <span id="demoCtxSkill">registrazione-creditori</span>
-                        </div>
-                        <!-- ArtifactsPanel fills this from the files the agent
-                             READ, one row per file with a file-type glyph. It
-                             never lists a folder and never shows a count, so
-                             neither do we. A case that reads no workspace file
-                             hides the whole section (see engine.js). -->
-                        <div class="app__sublabel app__sublabel--gap" id="demoCtxWorkLabel">File di lavoro</div>
-                        <div class="app__file" id="demoCtxWorkRow">
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-                          <span id="demoCtxWork">R-2026-106.pdf</span>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </aside>
-              </div>
-
-              <!-- scripted cursor -->
-              <div class="demo__cursor" id="demoCursor" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="M5 2.5v17l4.5-4.2 3.2 6.2 2.8-1.4-3.2-6.1h6.2z" fill="#141413" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/></svg>
-              </div>
-            </div>
+      <div class="cards spin__panels">
+        <article class="ptile card--sq" id="agent" data-tilt>
+          <div class="card__vis"><ul class="miniwall miniwall--15"><li class="tile tile--sq hint" tabindex="0" data-hint-t="Word" data-hint="Kontexus crea e modifica lettere, rapporti e contratti nel design aziendale." aria-label="Word"><span class="tile__face"><img src="../assets/icons-hd/docx.svg" alt=""></span></li><li class="tile hint" tabindex="0" data-hint-t="OneDrive & SharePoint" data-hint="Kontexus cerca e legge file in OneDrive e su SharePoint." aria-label="OneDrive & SharePoint"><span class="tile__face"><img src="../assets/icons-hd/microsoft_files.svg" alt=""></span></li><li class="tile tile--sq hint" tabindex="0" data-hint-t="bexio" data-hint="Kontexus registra fatture dei fornitori e spese, crea offerte e fatture e analizza la contabilità." aria-label="bexio"><span class="tile__face"><img src="../assets/icons-hd/bexio.svg" alt=""></span></li><li class="tile hint" tabindex="0" data-hint-t="Posta Outlook" data-hint="Kontexus legge le vostre e-mail e gli allegati e prepara le risposte come bozza." aria-label="Posta Outlook"><span class="tile__face"><img src="../assets/icons-hd/microsoft_mail.svg" alt=""></span></li><li class="tile hint" tabindex="0" data-hint-t="Salesforce" data-hint="Con il vostro account Salesforce, Kontexus legge account, contatti e opportunità, senza modificarli." aria-label="Salesforce"><span class="tile__face"><img src="../assets/icons-hd/salesforce.svg" alt=""></span></li><li class="tile tile--sq hint" tabindex="0" data-hint-t="Excel" data-hint="Kontexus crea cartelle di lavoro con formule e calcola con i numeri delle vostre tabelle." aria-label="Excel"><span class="tile__face"><img src="../assets/icons-hd/xlsx.svg" alt=""></span></li><li class="tile hint" tabindex="0" data-hint-t="Calendario Outlook" data-hint="Kontexus cerca orari liberi e crea appuntamenti." aria-label="Calendario Outlook"><span class="tile__face"><img src="../assets/icons-hd/microsoft_calendar.svg" alt=""></span></li><li class="tile hint" tabindex="0" data-hint-t="Microsoft Teams" data-hint="Kontexus legge i messaggi dei canali e delle chat e risponde." aria-label="Microsoft Teams"><span class="tile__face"><img src="../assets/icons-hd/microsoft_teams.svg" alt=""></span></li><li class="tile tile--sq hint" tabindex="0" data-hint-t="HubSpot" data-hint="Con il vostro account HubSpot, Kontexus legge e modifica contatti, aziende, deal e ticket." aria-label="HubSpot"><span class="tile__face"><img src="../assets/icons-hd/hubspot.svg" alt=""></span></li><li class="tile hint" tabindex="0" data-hint-t="Notion" data-hint="Con il vostro account Notion, Kontexus legge pagine e database e ne crea di nuovi." aria-label="Notion"><span class="tile__face"><img src="../assets/icons-hd/notion.svg" alt=""></span></li><li class="tile hint" tabindex="0" data-hint-t="MeisterTask" data-hint="Kontexus legge progetti, attività e tempi registrati, e crea, sposta, completa e commenta attività." aria-label="MeisterTask"><span class="tile__face"><img src="../assets/icons-hd/meistertask.png" alt=""></span></li><li class="tile tile--sq hint" tabindex="0" data-hint-t="Mailchimp" data-hint="Kontexus gestisce i vostri contatti e prepara newsletter come bozza." aria-label="Mailchimp"><span class="tile__face"><img src="../assets/icons-hd/mailchimp.svg" alt=""></span></li><li class="tile tile--sq hint" tabindex="0" data-hint-t="Zapier" data-hint="Kontexus esegue le azioni che avete abilitato in Zapier per gli assistenti IA." aria-label="Zapier"><span class="tile__face"><img src="../assets/icons-hd/zapier.svg" alt=""></span></li><li class="tile tile--sq hint" tabindex="0" data-hint-t="Webling" data-hint="Kontexus legge soci, fatture e registrazioni della vostra associazione e gestisce i soci." aria-label="Webling"><span class="tile__face"><img src="../assets/icons-hd/webling.png" alt=""></span></li><li class="tile hint" tabindex="0" data-hint-t="Fundraiso" data-hint="Kontexus cerca fondazioni per scopo, regione e dimensione e mostra chi finanziano." aria-label="Fundraiso"><span class="tile__face"><img src="../assets/icons-hd/fundraiso.svg" alt=""></span></li></ul></div>
+          <div class="card__txt">
+            <h3>File e collegamenti</h3>
+            <p>Kontexus legge cartelle e crea file Word, Excel e PDF. In bexio, Outlook, Teams e altre applicazioni legge e scrive con la vostra approvazione. Un incarico può collegare più applicazioni, ad esempio registrare in bexio le fatture da Outlook.</p>
           </div>
-        </div>
-
-      <div class="xform" id="xform">
-        <div class="xform__sticky">
-          <div class="app xform__frame" aria-label="La stessa finestra di lavoro, commutabile tra vista desktop e smartphone — la stessa conversazione continua.">
-
-            <!-- desktop layer: live clone of the demo window above (scaled to fit) -->
-            <div class="xform__desktop" aria-hidden="true">
-              <div class="xf-chrome">
-                <span class="dot dot--r"></span><span class="dot dot--y"></span><span class="dot dot--g"></span>
-                <span class="xf-chrome__url">kontexus.ch</span>
-              </div>
-              <div class="xf-viewport">
-              <div class="xf-stage" id="xfStage">
-                <div class="app xf-clone" id="xfClone"></div>
-                <div class="demo__cursor xf-cursor" id="xfCursor">
-                  <svg viewBox="0 0 24 24"><path d="M5 2.5v17l4.5-4.2 3.2 6.2 2.8-1.4-3.2-6.1h6.2z" fill="#141413" stroke="#ffffff" stroke-width="1.4" stroke-linejoin="round"/></svg>
-                </div>
-              </div>
-              </div>
-            </div>
-
-            <!-- phone layer: the real Kontexus mobile layout, full loop -->
-            <div class="xform__phoneLayer" id="phoneLayer" aria-hidden="true">
-              <div class="phone__notch"></div>
-              <div class="mchrome">
-                <span class="mbtn mbtn--border">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><line x1="4" y1="6.5" x2="20" y2="6.5"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17.5" x2="20" y2="17.5"/></svg>
-                </span>
-                <span class="mbtn">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
-                </span>
-              </div>
-              <div class="phone__body">
-                <div class="phone__fs" id="phFs"></div>
-                <div class="phone__pdf" id="phPdf"></div>
-                <div class="phone__chat" id="phoneChat"></div>
-              </div>
-              <div class="mcomposer">
-                <div class="mcomposer__box">
-                  <div class="mcomposer__ta"><span class="txt"></span><span class="app__caret"></span></div>
-                  <div class="mcomposer__row">
-                    <span class="app__plusbtn">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                    </span>
-                    <span class="app__ctrl-spacer"></span>
-                    <span class="app__modelsel">
-                      <svg class="app__swiss" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="4.5" fill="#D52B1E"/><path d="M10 6h4v4h4v4h-4v4h-4v-4H6v-4h4z" fill="#fff"/></svg>
-                      Swiss Pro
-                    </span>
-                    <span class="app__micbtn">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
-                    </span>
-                    <span class="app__sendbtn" id="phSend">
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
-                    </span>
-                  </div>
-                </div>
-                <p class="app__disclaimer">L'IA può commettere errori. Verificate le informazioni importanti.</p>
-              </div>
-
-              <!-- mobile sidebar overlay, like the real app -->
-              <div class="phone__sideview" id="phSide">
-                <div class="phone__sidehead">
-                  <span class="app__wordmark">Kontexus</span>
-                  <span class="mbtn">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
-                  </span>
-                </div>
-                <div class="app__navrow" data-ph="new">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-                  <span class="lbl">Nuova chat</span>
-                </div>
-                <div class="app__navrow">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8.6 17.7 5 20v-3.3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v5.7a2 2 0 0 1-2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v7.7a2 2 0 0 1-2 2h-1V22l-3.6-2.3H12"/></svg>
-                  <span class="lbl">Chats</span>
-                </div>
-                <div class="app__navrow" data-ph="files">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-                  <span class="lbl">File</span>
-                </div>
-                <div class="app__sectlabel">Chats</div>
-                <div class="app__convs">
-                  <span>NDA Muster AG</span>
-                  <span class="is-active">Fatture Q3</span>
-                  <span>Verbale di direzione</span>
-                  <span>Rapporto annuale</span>
-                </div>
-                <div class="app__profile">
-                  <span class="app__avatar">N</span>
-                  <span class="app__profile-name">Niklas</span>
-                  <svg class="app__chev-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 15 12 9 18 15"/></svg>
-                </div>
-              </div>
-
-              <!-- mobile activity overlay (Attività), like MobileOverlay in the app -->
-              <div class="phone__activityview" id="phActivity">
-                <div class="phone__sheethead">
-                  <div class="app__work-title" style="text-align:left;padding:0">Attività</div>
-                  <span class="mbtn">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
-                  </span>
-                </div>
-                <div class="phone__activitybody" id="phActivityBody"></div>
-              </div>
-
-              <!-- full-screen artifacts overlay, like MobileOverlay in the app -->
-              <div class="phone__sheetview" id="phSheet">
-                <div class="phone__sheethead">
-                  <div>
-                    <div class="app__fileview-name" id="phSheetName">rechnungen_q3.xlsx</div>
-                    <div class="app__fileview-dir" id="phSheetDir">Q3</div>
-                  </div>
-                  <span class="mbtn">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
-                  </span>
-                </div>
-                <div class="phone__sheetbody" id="phSheetBody"></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Case selector. The window above plays whichever case is active;
-               these are real buttons, not decoration, so they stay outside the
-               aria-hidden replica and carry a tablist role. Switching restarts
-               the loop from its opening beat on whichever device is on screen. -->
-          <div class="uctabs" role="tablist" aria-label="Use Case wählen">
-            <button class="uctabs__tab is-active" type="button" role="tab" aria-selected="true" data-case="0">Treuhand</button>
-            <button class="uctabs__tab" type="button" role="tab" aria-selected="false" data-case="1">Kanzlei</button>
-            <button class="uctabs__tab" type="button" role="tab" aria-selected="false" data-case="2">Vertrieb</button>
-          </div>
-          <p class="uctabs__note">Visualizzazione dell'interfaccia Kontexus, in versione accelerata. La demo mostra il flusso, non i tempi reali. Nel prodotto ci vuole più tempo e i dettagli possono variare.</p>
-
-        </div>
-      </div>
-    </section>
-
-
-
-    <!-- ======================= WIRKUNG (Rechner) ======================= -->
-    <section class="section" id="wirkung">
-      <div class="container">
-        <!-- Kopf und Rechner stehen nebeneinander, nicht übereinander: seit der
-             Chart weg ist, trägt der Rechner die Sektion allein — zentriert
-             unter einem zentrierten Kopf wirkte sie leer. -->
-        <div class="wirkung__duo">
-        <div class="section__head reveal">
-          <p class="overline">Fate il calcolo</p>
-          <h2 class="section__title">Che cosa significa<br><span class="grad grad--green">da voi.</span></h2>
-          <p class="section__lead">
-            I vostri numeri non li conosciamo. Impostate le tre ipotesi che contano. Il calcolo lo facciamo noi.
-          </p>
-        </div>
-
-        <div class="calc reveal">
-          <span class="wtag">FIG 05 — Il vostro potenziale di risparmio</span>
-          <label class="calc__label" for="calcRange">
-            Collaboratori che lavorano con documenti
-            <b id="calcN">25</b>
-          </label>
-          <input type="range" id="calcRange" min="5" max="250" step="5" value="25" aria-describedby="calcNote">
-          <label class="calc__label" for="calcHours">
-            Ore risparmiate per persona a settimana
-            <b id="calcHrs">5</b>
-          </label>
-          <input type="range" id="calcHours" min="1" max="15" step="1" value="5" aria-describedby="calcNote">
-          <label class="calc__label" for="calcRate">
-            Costo pieno all'ora
-            <b id="calcRt">CHF 80</b>
-          </label>
-          <input type="range" id="calcRate" min="40" max="200" step="5" value="80" aria-describedby="calcNote">
-          <div class="calc__out">
-            <div class="calc__stat">
-              <span id="calcH">5'750</span>
-              <small>ore all'anno</small>
-            </div>
-            <div class="calc__stat calc__stat--chf">
-              <span id="calcF">CHF 460'000</span>
-              <small>costi pieni all'anno</small>
-            </div>
-          </div>
-          <p class="chart__note" id="calcNote">Calcolato su 46 settimane lavorative. Tutto il resto lo impostate voi sopra.</p>
-        </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================= PREISE ======================= -->
-    <section class="section" id="preise">
-      <div class="container">
-        <div class="section__head reveal">
-          <p class="overline">Prezzi</p>
-          <h2 class="section__title">Un prezzo per utente.<br><span class="grad">Nessuna sorpresa.</span></h2>
-          <p class="section__lead">
-            Per utente e al mese. I crediti coprono token, memoria e collegamenti: un unico credito, senza clausole nascoste.
-          </p>
-        </div>
-
-        <div class="grid grid--3 pricing">
-          <article class="card price reveal">
-            <h3>Start</h3>
-            <p class="price__desc">Per iniziare: l'agente nel quotidiano, ricette standard, Microsoft 365.</p>
-            <div class="price__amount">CHF 60<span>/ utente / mese</span></div>
-            <div class="price__credits"><b>2'000</b> crediti al mese</div>
-            <a href="https://kontexus.ch/register?plan=starter" class="btn btn--ghost price__cta">Registrati</a>
-          </article>
-
-          <article class="card price price--hot reveal">
-            <span class="model__badge">Popolare</span>
-            <h3>Team</h3>
-            <p class="price__desc">Per il lavoro quotidiano con i documenti, più collegamenti, più volume.</p>
-            <div class="price__amount">CHF 120<span>/ utente / mese</span></div>
-            <div class="price__credits"><b>4'500</b> crediti al mese</div>
-            <a href="https://kontexus.ch/register?plan=team" class="btn btn--primary price__cta">Registrati</a>
-          </article>
-
-          <article class="card price reveal">
-            <h3>Pro</h3>
-            <p class="price__desc">Per un uso intensivo, ricette proprie e maggiori volumi di dati.</p>
-            <div class="price__amount">CHF 200<span>/ utente / mese</span></div>
-            <div class="price__credits"><b>8'000</b> crediti al mese</div>
-            <a href="https://kontexus.ch/register?plan=pro" class="btn btn--ghost price__cta">Registrati</a>
-          </article>
-        </div>
-
-
-        <p class="pricing__note reveal">Crediti condivisi nel team, il credito non utilizzato non scade pro capite. Un unico conto per token, memoria e collegamenti a pagamento. Livello modificabile in qualsiasi momento. Prezzi indicativi non vincolanti, IVA esclusa.</p>
-
-        <article class="card onprem reveal">
-          <div class="onprem__text">
-            <h3>Enterprise</h3>
-            <p>Kontexus secondo le vostre esigenze: istanza cloud dedicata oppure interamente on-premise sui vostri server. Controllo totale, utenti illimitati, introduzione a cura del nostro team. Modelli propri su richiesta.</p>
-          </div>
-          <a href="mailto:axel@llmify.ch?subject=Enterprise%20Kontexus" class="btn btn--primary onprem__cta">Contattateci</a>
         </article>
 
+        <article class="ptile card--sq" id="rechte" data-tilt>
+          <div class="card__vis">
+<!-- v6: the permissions of one connector, as in the app (Customize/ConnectorToolsPanel:
+                 groups «Lettura» and «Modifica», each with Disattivato / Chiedi / Consentito) -->
+            <div class="perm" aria-hidden="true">
+              <div class="perm__hd"><img src="../assets/icons-hd/microsoft_calendar.svg" alt=""><b>Calendario Outlook</b></div>
+              <div class="perm__row"><div class="perm__l"><b>Lettura</b><span>Strumenti che si limitano a recuperare dati.</span></div><div class="seg" data-to="2"><i class="seg__th"></i><span>Disattivato</span><span>Chiedi</span><span>Consentito</span></div></div>
+              <div class="perm__row"><div class="perm__l"><b>Modifica</b><span>Strumenti che creano, modificano o inviano dati.</span></div><div class="seg" data-to="1"><i class="seg__th"></i><span>Disattivato</span><span>Chiedi</span><span>Consentito</span></div></div>
+            </div>
+            <div class="perm perm--2" aria-hidden="true">
+              <div class="perm__hd"><img src="../assets/icons-hd/bexio.svg" alt=""><b>bexio</b></div>
+              <div class="perm__row"><div class="perm__l"><b>Lettura</b><span>Strumenti che si limitano a recuperare dati.</span></div><div class="seg" data-to="2"><i class="seg__th"></i><span>Disattivato</span><span>Chiedi</span><span>Consentito</span></div></div>
+              <div class="perm__row"><div class="perm__l"><b>Modifica</b><span>Strumenti che creano, modificano o inviano dati.</span></div><div class="seg" data-to="0"><i class="seg__th"></i><span>Disattivato</span><span>Chiedi</span><span>Consentito</span></div></div>
+            </div>
+          </div>
+          <div class="card__txt">
+            <!-- DRAFT text, needs approval -->
+            <h3>Decidete voi cosa può fare Kontexus</h3>
+            <p>Per ogni applicazione impostate cosa Kontexus può fare senza chiedere, cosa chiede prima e cosa resta bloccato.</p>
+          </div>
+        </article>
+
+        <article class="ptile card--sq" id="freigabe" data-tilt>
+          <div class="card__vis">
+            <!-- v6: the approval card in its chat, as in the app: the request, a step, then the card -->
+            <div class="chatx" aria-hidden="true">
+              <div class="chatx__b">Fissa una riunione con il team di progetto Meier AG.</div>
+              <div class="chatx__st"><img src="../assets/icons-hd/microsoft_directory.svg" alt="">Gruppo cercato nella directory</div>
+              <div class="chatx__st"><img src="../assets/icons-hd/microsoft_calendar.svg" alt="">Orari liberi cercati in Outlook</div>
+            </div>
+            <div class="ask">
+              <div class="ask__head hint" tabindex="0" data-hint-t="Approvazione" data-hint="Le nostre connessioni leggono senza chiedere conferma; i servizi di altri fornitori chiedono conferma anche per leggere. Tutto ciò che scrive in un'applicazione o invia qualcosa attende la vostra approvazione.">
+                <span class="tile"><span class="tile__face"><img src="../assets/icons-hd/microsoft_calendar.svg" alt=""></span></span>
+                <div><div class="ask__q">Inviare l'invito in Outlook</div><div class="ask__h">Martedì, 14:00–15:00, a 5 persone</div></div>
+              </div>
+              <div class="ask__foot"><span class="pb pb--ghost">Rifiuta</span><span class="pb pb--ghost pb--mid">Sempre in questa chat</span><span class="pb pb--dark">Consenti</span></div>
+            </div>
+          </div>
+          <div class="card__txt">
+            <h3>Chiede prima di agire</h3>
+            <p>Prima che Kontexus scriva in un'applicazione o invii qualcosa, chiede conferma, e solo la vostra approvazione avvia l'operazione.</p>
+          </div>
+        </article>
+
+        <article class="ptile card--sq" id="souveraenitaet" data-tilt>
+          <div class="card__vis"><ul class="miniwall"><li class="tile tile--empty" aria-hidden="true"><span class="tile__face"></span></li><li class="tile tile--empty" aria-hidden="true"><span class="tile__face"></span></li><li class="tile tile--empty" aria-hidden="true"><span class="tile__face"></span></li><li class="tile tile--empty" aria-hidden="true"><span class="tile__face"></span></li><li class="tile tile--leaf hint" tabindex="0" data-hint-t="Elettricità al 100 % rinnovabile" data-hint="I centri dati di Kontexus funzionano solo con elettricità rinnovabile." aria-label="Elettricità al 100 % rinnovabile"><span class="tile__face leaf"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19c0-8 5-13 14-14-.5 9-5.5 14-13 14"/><path d="M5 19c3-4 6-7 10-9" fill="none"/></svg><span>100&nbsp;%</span></span></li><li class="tile tile--empty" aria-hidden="true"><span class="tile__face"></span></li><li class="tile tile--flag is-active hint" tabindex="0" data-hint-t="Gestito in Svizzera" data-hint="Di norma Kontexus usa solo il modello in Svizzera. Un modello globale viene impiegato solo se la vostra organizzazione lo autorizza." aria-label="Gestito in Svizzera"><span class="tile__face"><svg class="flag" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#FF0000"/><path fill="#fff" d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z"/></svg></span></li><li class="tile tile--empty" aria-hidden="true"><span class="tile__face"></span></li></ul></div>
+          <div class="card__txt">
+            <h3>Archiviato ed elaborato in Svizzera</h3>
+            <p>Piattaforma e modello linguistico standard girano in centri dati svizzeri. Nessun contenuto nell'addestramento dei modelli, ogni istanza tecnicamente isolata. I centri dati funzionano con elettricità al 100 % rinnovabile.</p>
+          </div>
+        </article>
       </div>
-    </section>
+        </div>
+          </div>
+      </div>
+    </div>
+  </section>
 
+  <!-- ======================= PREISE ======================= -->
+  <!-- old links to #wirkung (the dropped calculator) land on the prices -->
+  <span id="wirkung"></span>
+  <section class="section" data-wall id="preise">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="overline">Prezzi</p>
+        <h2 class="section__title">Un prezzo per utente,<br><span class="grad">un credito per il team.</span></h2>
+        <p class="section__lead">Per utente e al mese. I crediti coprono token, memoria e collegamenti: un unico credito, senza clausole nascoste.</p>
+      </div>
 
-  </main>
+      <div class="prices">
+        <article class="ptile" data-tilt>
+          <h3>Start</h3>
+          <p class="ptile__desc">Per iniziare e per un uso occasionale.</p>
+          <div class="ptile__amount">CHF 60<span>/ utente / mese</span></div>
+          <div class="ptile__credits"><b>2'000</b> crediti al mese</div>
+          <div class="ptile__spacer"></div>
+          <a href="https://kontexus.ch/register?plan=starter" class="btn btn--ghost">Registrati</a>
+        </article>
 
-  <!-- ======================= FOOTER ======================= -->
-  <footer class="footer">
-    <div class="container footer__inner">
-      <!-- Bewusst ohne Linkspalten: die Navigation oben führt zu denselben
-           Abschnitten, ein zweites Menü im Fuss wiederholt sie nur. Bleiben
-           die drei Dinge, die hier wirklich hingehören — wer wir sind, woher
-           wir kommen, wie man uns erreicht. -->
+        <article class="ptile is-active" data-tilt>
+          <span class="ptile__clip" aria-hidden="true"><span class="gloss"></span></span>
+          <span class="ptile__badge">Popolare</span>
+          <h3>Team</h3>
+          <p class="ptile__desc">Per il lavoro quotidiano.</p>
+          <div class="ptile__amount">CHF 120<span>/ utente / mese</span></div>
+          <div class="ptile__credits"><b>4'500</b> crediti al mese</div>
+          <div class="ptile__spacer"></div>
+          <a href="https://kontexus.ch/register?plan=team" class="btn btn--primary">Registrati</a>
+        </article>
+
+        <article class="ptile" data-tilt>
+          <h3>Pro</h3>
+          <p class="ptile__desc">Per un uso intensivo e grandi quantità di dati.</p>
+          <div class="ptile__amount">CHF 200<span>/ utente / mese</span></div>
+          <div class="ptile__credits"><b>8'000</b> crediti al mese</div>
+          <div class="ptile__spacer"></div>
+          <a href="https://kontexus.ch/register?plan=pro" class="btn btn--ghost">Registrati</a>
+        </article>
+
+        <article class="ptile ptile--ent" data-tilt>
+          <h3>Enterprise</h3>
+          <p class="ptile__text">Kontexus secondo le vostre esigenze: istanza cloud dedicata oppure interamente on-premise sui vostri server. Controllo totale, utenti illimitati, introduzione a cura del nostro team. Modelli propri su richiesta.</p>
+          <div class="ptile__spacer"></div>
+          <a href="mailto:axel@llmify.ch?subject=Enterprise%20Kontexus" class="btn btn--primary">Contattateci</a>
+        </article>
+      </div>
+
+      <p class="pricing__note">I crediti sono condivisi per organizzazione: ciò che una persona non usa, lo usa un'altra. Un unico conto per token, memoria e collegamenti a pagamento. Livello modificabile in qualsiasi momento. Prezzi indicativi non vincolanti, IVA esclusa.</p>
+    </div>
+  </section>
+
+  <!-- ======================= FAQ ======================= -->
+  <section class="section" data-wall id="faq" aria-labelledby="faq-t">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="overline">Domande</p>
+        <h2 class="section__title" id="faq-t">Domande frequenti</h2>
+      </div>
+      <div class="ptile faq">
+        <details><summary><h3>Che cos'è Kontexus?</h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><p>Kontexus è la postazione di lavoro IA di LLMify AG di Cham. Svolge il lavoro d'ufficio ricorrente direttamente nelle vostre applicazioni, ad esempio in bexio, Microsoft 365 o Salesforce, e lavora con i vostri file Word, Excel e PDF.</p></details>
+        <details><summary><h3>Kontexus è un'IA svizzera?</h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><p>Kontexus è sviluppato da LLMify AG a Cham e gestito in Svizzera. Il modello standard è un modello liberamente disponibile (open weight): non lo abbiamo addestrato noi, ma lo gestiamo noi stessi in Svizzera. Per la protezione dei dati è questo il punto decisivo, perché così i vostri dati non lasciano la Svizzera.</p></details>
+        <details><summary><h3>Qual è la differenza rispetto a ChatGPT o Microsoft Copilot?</h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><p>Kontexus gira in Svizzera e lavora con i vostri dati e nei vostri programmi. Documenti di questo tipo, come fatture, contratti o elenchi di indirizzi, spesso non si possono semplicemente inserire in ChatGPT. Kontexus li legge là dove si trovano da voi, attraverso i programmi di diversi fornitori. Con il modello standard, che gira in Svizzera, restano in Svizzera, e prima che qualcosa esca, Kontexus chiede conferma.</p></details>
+        <details><summary><h3>Con quali software lavora Kontexus?</h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><p>Con software svizzeri come bexio, Zefix e le verifiche IVA, con Microsoft 365 (Outlook, Calendario, Teams, OneDrive e SharePoint), con Salesforce, HubSpot, Mailchimp, Notion e altri servizi, nonché con file Word, Excel, PowerPoint e PDF. Se usate un altro sistema, discutiamo volentieri il collegamento.</p></details>
+        <details><summary><h3>Dove si trovano i nostri dati?</h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><p>Kontexus gira in Svizzera. Lo standard è un modello che gestiamo in Svizzera: elabora in Svizzera e i vostri dati restano qui. Un modello di frontiera di un fornitore internazionale è opzionale e disattivabile per la vostra azienda; la regola «Solo modelli svizzeri» blocca i modelli all'estero per tutti i membri. Se collegate un servizio con server all'estero, ad esempio Salesforce o HubSpot, i dati che elaborate con esso vanno a questo fornitore.</p></details>
+        <details><summary><h3>Kontexus invia qualcosa senza chiedere?</h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><p>Non senza il vostro permesso. Per ogni applicazione stabilite se Kontexus chiede conferma prima di scrivere o inviare qualcosa; in tal caso un'e-mail, ad esempio, attende la vostra approvazione.</p></details>
+        <details><summary><h3>Quanto costa Kontexus?</h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><p>Start costa CHF 60, Team CHF 120 e Pro CHF 200 per utente al mese, IVA esclusa. Enterprise con istanza cloud propria oppure on-premise è disponibile su richiesta.</p></details>
+        <details><summary><h3>Come iniziamo?</h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><p>Vi registrate su kontexus.ch e scegliete un livello. Per Enterprise o per domande sull'introduzione scriveteci.</p></details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ======================= FOOTER ======================= -->
+
+<div class="alps" aria-hidden="true"><div class="alps__far"></div><div class="alps__near"></div></div>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__inner">
       <div class="footer__brand">
         <img class="footer__logo" src="../assets/full_logo_black.png" alt="LLMify" width="2487" height="584" loading="lazy">
         <p>IA sovrana per la Svizzera.</p>
-        <img class="footer__eth" src="../assets/eth-startup-horizontal.png" alt="Start-up dell'ETH di Zurigo" width="195" height="52" loading="lazy">
+        <img class="footer__eth" src="../assets/eth-startup-tight.png" alt="Start-up dell'ETH di Zurigo" width="2518" height="401" loading="lazy">
       </div>
       <div class="footer__col">
         <h4>Indirizzo</h4>
@@ -1234,28 +516,27 @@
       </div>
       <div class="footer__col">
         <h4>Contatto</h4>
-        <a href="mailto:axel@llmify.ch">axel@llmify.ch</a>
+        <a href="mailto:info@llmify.ch">info@llmify.ch</a>
         <a href="https://www.linkedin.com/company/llmify" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="https://kontexus.ch">Accedi</a>
       </div>
     </div>
-    <div class="container footer__legal">
+    <div class="footer__legal">
       <span>© <span id="year">2026</span> LLMify AG</span>
       <span class="footer__legallinks">
-        <!-- Absoluter Pfad: tools/i18n.py setzt in den Sprachfassungen
-             /fr/npo/, /it/npo/ und /en/npo/ ein. -->
         <a href="/it/npo/">Per il non profit</a>
+        <a href="https://kontexus.ch" class="footer__login">Accedi</a>
         <a href="#impressum" data-legal="impressum">Impressum</a>
         <a href="#datenschutz" data-legal="datenschutz">Privacy</a>
       </span>
-      <span class="langsw langsw--footer" aria-label="Lingua"><a href="../index.html" lang="de">DE</a><a href="../fr/index.html" lang="fr">FR</a><a href="index.html" class="is-active" aria-current="true">IT</a><a href="../en/index.html" lang="en">EN</a></span>
+      <span class="langsw"><a href="../" lang="de">DE</a><a href="../fr/" lang="fr">FR</a><a href="./" class="is-active" aria-current="true">IT</a><a href="../en/" lang="en">EN</a></span>
     </div>
-  </footer>
+  </div>
+</footer>
 
-  <!-- Rechtstexte. Native <dialog>: Fokusfalle, Escape und Backdrop kommen vom
-       Browser, das Skript in main.js öffnet und schliesst nur. Der Text steht
-       im DOM, ist also für Crawler sichtbar, auch wenn der Dialog zu ist. -->
-  <dialog class="legal" id="impressum" aria-labelledby="impressum-t">
+
+<!-- Rechtstexte: verbatim from index.html. Native <dialog>: focus trap, Escape
+     and backdrop come from the browser; page.js only opens them. -->
+<dialog class="legal" id="impressum" aria-labelledby="impressum-t">
     <form method="dialog" class="legal__close">
       <button aria-label="Chiudi">&times;</button>
     </form>
@@ -1321,15 +602,11 @@
     </div>
   </dialog>
 
-  <!-- Case scripts only register a factory on window.KXCases; the engine calls
-       them. It therefore has to come LAST — after main.js, because the
-       generated /en /fr /it pages inject their window.I18N immediately before
-       the main.js tag, and a case reads those strings when it is built. -->
-  <script src="../js/demo/case-treuhand.js"></script>
-  <script src="../js/demo/case-kanzlei.js"></script>
-  <script src="../js/demo/case-vertrieb.js"></script>
-  <script>window.I18N = {"msg1": "Recupera le fatture creditori Q3 da Outlook, salvale nello spazio di lavoro, contabilizzale e registrale in bexio.", "todos": ["Analisi casella di posta", "Salvataggio giustificativi", "Lettura giustificativi", "Attribuzione IVA & conti", "Registrazione in bexio", "Creazione riepilogo"], "s1": ["Casella di posta analizzata — 23 fatture in <code>Kreditoren/Q3</code>", "23 allegati PDF caricati in <code>Spazio di lavoro/Q3</code>", "23 giustificativi letti (anche scansionati)", "Tre aliquote IVA attribuite, conti secondo il piano contabile PMI", "23 fatture creditori registrate in bexio", "<code>rechnungen_q3.xlsx</code> creato"], "answer1": "Fatto. 23 fatture recuperate da Outlook, contabilizzate e registrate in bexio. Totale <b>CHF 48'620</b> netto, <b>CHF 3'916.57</b> di IVA su tre aliquote: 8.1 % normale, 3.8 % alloggio, 2.6 % alimentari. <b>Attenzione:</b> su R-2026-104 c'era 8.1 %, per l'asporto vale 2.6 %. Corretto e annotato nel foglio.", "msg2": "Ho aggiunto R-2026-106 di Kanzlei Berger. Completa il resto dal giustificativo.", "s2": ["Giustificativo <code>R-2026-106.pdf</code> letto", "Riga 7 completata, totale aggiornato", "Registrato in bexio — conto <code>6530</code>"], "answer2": "Completato: <b>CHF 850.00</b> netto, 8.1 %, conto <b>6530</b> (spese di consulenza). Nuovo totale: <b>CHF 49'470</b> netto da 24 giustificativi; la riga del totale si ricalcola per formula. Registrato in bexio.", "steps": "Passaggi", "done": "Fatto", "files": "file", "docs": "giustificativi", "cases": [{"tab": "Fiduciaria", "title": "Dal giustificativo alla <span class=\"grad\">registrazione completata.</span>"}, {"tab": "Studio legale", "title": "Dalla citazione alla <span class=\"grad\">fonte verificata.</span>", "convs": ["Sequestro Ferrand", "Azione di responsabilità", "ABV Aeberhard", "Due diligence Regie"], "fsFolders": ["Mandati", "Modelli", "Pubblicazioni"], "msg1": "Verifica le citazioni nell'atto di causa. Le sentenze esistono e sostengono quanto affermato? Depositami il risultato come rapporto di verifica.", "todos": ["Lettura dell'atto", "Recupero delle referenze", "Confronto dei regesti", "Risoluzione dei numeri d'incarto", "Confronto dei considerandi", "Verifica della versione della norma", "Stesura del rapporto"], "steps1": [{"t": "<code>Klageschrift_Verantwortlichkeit.docx</code> letto — 5 referenze portanti", "icon": "term"}, {"t": "DTF 128 III 29 consultata — la definizione sostiene il n. 7 alla lettera", "icon": "escha"}, {"t": "DTF 128 III 92 (4C.214/2001): il regesto indica il <b>consiglio d'amministrazione</b> della madre, non la madre", "icon": "escha"}, {"t": "TF 4A_1122/2016 — nessuna referenza con questo numero d'incarto", "icon": "escha"}, {"t": "DTF 141 III 159 consid. 2 dice il contrario del n. 11", "icon": "escha"}, {"t": "Art. 725 CO verificato via Fedlex — dal 1.1.2023 l'eccedenza di debiti è all'art. 725b", "icon": "fedlex"}, {"t": "<code>Zitatpruefung_Klageschrift.docx</code> creato", "icon": "pencil", "file": "Zitatpruefung_Klageschrift.docx"}], "answer1": "Cinque referenze portanti verificate — una regge, quattro non nella forma citata. Il <b>n. 10</b> cita il TF 4A_1122/2016; questo numero d'incarto non esiste. Il <b>n. 11</b> rovescia la DTF 141 III 159 — il regesto esclude proprio la rappresentanza da parte di organi di fatto nella procedura di conciliazione. Il <b>n. 9</b> si fonda sulla DTF 128 III 92; è stata ammessa la qualità di organo del <i>consiglio d'amministrazione</i> della società madre, non della società madre stessa. Il <b>n. 13</b> cita l'art. 725 cpv. 2 CO — dal 1.1.2023 l'eccedenza di debiti è all'<b>art. 725b CO</b>, e sono dovuti due conti intermedi anziché un bilancio intermedio.", "msg2": "Il n. 10 resta senza appoggio. Esiste una sentenza vera sul rapporto di gruppo, e cosa stabilisce sulla qualità di organo di fatto?", "steps2": [{"t": "Ricerca a testo integrale: organo di fatto nel gruppo, cash pool", "icon": "escha"}, {"t": "TF <code>4A_268/2018</code> del 18.11.2019 consultata — consid. 5 letto integralmente", "icon": "escha"}, {"t": "Regesto e consid. 5 confrontati con l'affermazione del n. 12", "icon": "escha"}], "answer2": "TF <b>4A_268/2018</b> del 18 novembre 2019 (Swissair/SAirGroup). Consid. 5, testo originale: «Während insbesondere eine blosse Einflussnahme von Organen einer Muttergesellschaft auf diejenigen der Tochter regelmässig keine Organverantwortung gegenüber der Tochtergesellschaft begründet, entsteht eine faktische Organschaft in der Tochtergesellschaft jedenfalls dann, wenn sich (übertragene oder usurpierte) Zuständigkeiten bilden.» Contro nove amministratori della capogruppo l'azione è rimasta respinta per difetto di legittimazione passiva; l'istanza precedente aveva invece riconosciuto i membri della direzione del gruppo quali organi di fatto della filiale. Sono state giudicate esclusivamente persone fisiche — sulla qualità di organo della società madre stessa la sentenza non si pronuncia. Per il <b>n. 12</b> ciò significa: la competenza trasferita o usurpata va allegata concretamente, la mera direzione di gruppo non basta secondo questo tenore."}, {"tab": "Vendite", "title": "Dalla domanda nel canale alla <span class=\"grad\">risposta nel canale.</span>", "convs": ["Offerta Bucher AG", "Situazione Meier AG", "Rapporto settimanale", "Listino 2026"], "fsFolders": ["Offerte", "Clienti", "Listini"], "msg1": "Nel canale Vendite Sandra chiede a che punto siamo con la Meier AG. Verifica e rispondile lì.", "todos": ["Lettura della richiesta", "Esame della corrispondenza", "Ricerca dell'offerta", "Verifica delle partite aperte", "Risposta in Teams"], "steps1": [{"t": "Canale <code>Vendite</code> letto — richiesta di Sandra Keller", "icon": "teams"}, {"t": "Casella di posta analizzata — 14 e-mail con la Meier AG da aprile", "icon": "outlook"}, {"t": "<code>Offerte_Meier_2026-04.pdf</code> trovato in SharePoint", "icon": "sharepoint"}, {"t": "Partite aperte recuperate da bexio — 2 fatture, aperte dal 29.05", "icon": "bexio"}, {"t": "Risposta nel thread <code>Vendite</code> — con il link all'offerta", "icon": "teams"}], "answer1": "Sandra ha la risposta nel canale. Situazione Meier AG: l'offerta del 14.04 per <b>CHF 42'800</b> è partita, senza riscontro dal 04.05; due fatture per <b>CHF 6'240</b> sono aperte dal 29.05. L'offerta è collegata nel messaggio, così pure l'ultimo contatto e-mail. Nello spazio di lavoro non c'è nulla — tutto sta nel canale.", "msg2": "Fissa un appuntamento di richiamo e invita Sandra e la signora Meier.", "steps2": [{"t": "Verificate le finestre libere da te e da Sandra — signora Meier esterna, nessun accesso al calendario", "icon": "calendar"}, {"t": "Appuntamento creato giovedì 13.08, ore 14:00 — riunione Teams", "icon": "calendar"}, {"t": "Appuntamento annotato nel thread", "icon": "teams"}], "answer2": "Giovedì 13.08, <b>14:00–14:30</b>, come riunione Teams. Sandra Keller e M. Meier sono invitate; importo dell'offerta e partite aperte figurano nell'ordine del giorno. L'appuntamento è annotato anche nel thread."}], "workspace": "Spazio di lavoro", "fsFolders": ["Rapporti", "Dossier HR", "Contratti"]};</script>
-  <script src="../js/main.js"></script>
-  <script src="../js/demo/engine.js"></script>
+<script>window.HERO_BASE = "../assets/";</script>
+<script>window.HERO_I18N = {"Fragen": "Domande", "die mitarbeitet.": "che collabora.", "So arbeitet Kontexus": "Come lavora Kontexus", "Beispiel: Kontexus erledigt einen Auftrag": "Esempio: Kontexus svolge un incarico", "Womit kann ich helfen?": "Come posso aiutarti?", "Beispiel wählen": "Scegliere un esempio", "Anbindungen von Kontexus, mit den Pfeiltasten wählen": "Collegamenti di Kontexus, selezionare con i tasti freccia", "Mehr als ein Chat": "Più di una chat", "Kontexus arbeitet direkt": "Kontexus lavora direttamente", "Kontexus liest Ihre Mails und Anhänge und legt Antworten als Entwurf an.": "Kontexus legge le vostre e-mail e gli allegati e prepara le risposte come bozza.", "Kontexus erstellt Arbeitsmappen mit Formeln und rechnet mit den Zahlen Ihrer Tabellen.": "Kontexus crea cartelle di lavoro con formule e calcola con i numeri delle vostre tabelle.", "Kontexus sucht freie Zeiten und legt Termine an.": "Kontexus cerca orari liberi e crea appuntamenti.", "Kontexus liest Kanal- und Chatnachrichten und beantwortet sie.": "Kontexus legge i messaggi dei canali e delle chat e risponde.", "Kontexus liest Projekte, Aufgaben und erfasste Zeit und legt Aufgaben an, verschiebt, erledigt und kommentiert sie.": "Kontexus legge progetti, attività e tempi registrati, e crea, sposta, completa e commenta attività.", "Kontexus pflegt Ihre Kontakte und legt Newsletter als Entwurf an.": "Kontexus gestisce i vostri contatti e prepara newsletter come bozza.", "Kontexus führt die Aktionen aus, die Sie in Zapier für KI-Assistenten freigegeben haben.": "Kontexus esegue le azioni che avete abilitato in Zapier per gli assistenti IA.", "Kontexus sucht Stiftungen nach Zweck, Region und Grösse und zeigt, wen sie finanzieren.": "Kontexus cerca fondazioni per scopo, regione e dimensione e mostra chi finanziano.", "Tools, die nur Daten abrufen.": "Strumenti che si limitano a recuperare dati.", "Aus": "Disattivato", "Nachfragen": "Chiedi", "Erlaubt": "Consentito", "Ändern": "Modifica", "Tools, die Daten anlegen, ändern oder versenden.": "Strumenti che creano, modificano o inviano dati.", "Sie bestimmen, was Kontexus darf": "Decidete voi cosa può fare Kontexus", "Pro Anwendung stellen Sie ein, was Kontexus ohne Rückfrage darf, was es zuerst fragt und was gesperrt bleibt.": "Per ogni applicazione impostate cosa Kontexus può fare senza chiedere, cosa chiede prima e cosa resta bloccato.", "Finden Sie einen Termin mit dem Projektteam Meier AG.": "Fissa una riunione con il team di progetto Meier AG.", "Gruppe im Verzeichnis nachgeschlagen": "Gruppo cercato nella directory", "Freie Zeiten in Outlook gesucht": "Orari liberi cercati in Outlook", "Einladung in Outlook senden": "Inviare l'invito in Outlook", "Dienstag, 14:00–15:00, an 5 Personen": "Martedì, 14:00–15:00, a 5 persone", "Ablehnen": "Rifiuta", "Immer in diesem Chat": "Sempre in questa chat", "Zulassen": "Consenti", "Fragt, bevor er handelt": "Chiede prima di agire", "100 % erneuerbarer Strom": "Elettricità al 100 % rinnovabile", "Die Rechenzentren von Kontexus laufen nur mit erneuerbarem Strom.": "I centri dati di Kontexus funzionano solo con elettricità rinnovabile.", "Plattform und Standard-Sprachmodell laufen in Schweizer Rechenzentren. Keine Inhalte im Modelltraining, jede Instanz technisch abgeschottet. Die Rechenzentren laufen mit 100 % erneuerbarem Strom.": "Piattaforma e modello linguistico standard girano in centri dati svizzeri. Nessun contenuto nell'addestramento dei modelli, ogni istanza tecnicamente isolata. I centri dati funzionano con elettricità al 100 % rinnovabile.", "Ein Preis pro Nutzer,": "Un prezzo per utente,", "ein Guthaben fürs Team.": "un credito per il team.", "Häufige Fragen": "Domande frequenti", "Was ist Kontexus?": "Che cos'è Kontexus?", "Ist Kontexus eine Schweizer KI?": "Kontexus è un'IA svizzera?", "Was ist der Unterschied zu ChatGPT oder Microsoft Copilot?": "Qual è la differenza rispetto a ChatGPT o Microsoft Copilot?", "Mit welcher Software arbeitet Kontexus?": "Con quali software lavora Kontexus?", "Wo liegen unsere Daten?": "Dove si trovano i nostri dati?", "Verschickt Kontexus etwas, ohne zu fragen?": "Kontexus invia qualcosa senza chiedere?", "Was kostet Kontexus?": "Quanto costa Kontexus?", "Wie fangen wir an?": "Come iniziamo?", "Sie registrieren sich auf kontexus.ch und wählen eine Stufe. Für Enterprise oder Fragen zur Einführung schreiben Sie uns.": "Vi registrate su kontexus.ch e scegliete un livello. Per Enterprise o per domande sull'introduzione scriveteci.", "Adresse": "Indirizzo", "Treuhand": "Fiduciaria", "Erfassen Sie die Lieferantenrechnungen aus dem Posteingang in bexio.": "Registra in bexio le fatture dei fornitori dalla posta in arrivo.", "Rechnungen in Outlook gefunden": "Fatture trovate in Outlook", "Posteingang seit 1. November: 14 Mails mit Rechnung als PDF-Anhang": "Posta in arrivo dal 1° novembre: 14 e-mail con fattura in allegato PDF", "MWST-Nummern und Kurse geprüft": "Numeri IVA e cambi verificati", "14 Lieferanten im UID-Register gültig, 2 Rechnungen in EUR zum ESTV-Monatsmittelkurs umgerechnet": "14 fornitori validi nel registro IDI, 2 fatture in EUR convertite al corso medio mensile dell'AFC", "Lieferantenrechnungen in bexio vorbereitet": "Fatture dei fornitori preparate in bexio", "14 Rechnungen bereit zum Erfassen, wartet auf Freigabe": "14 fatture pronte da registrare, in attesa di approvazione", "14 Rechnungen über total CHF 18'420.35 sind vorbereitet, 2 davon aus EUR umgerechnet. Alle Lieferanten haben eine gültige MWST-Nummer. Soll ich sie in bexio erfassen?": "14 fatture per un totale di CHF 18'420.35 sono preparate, 2 delle quali convertite da EUR. Tutti i fornitori hanno un numero IVA valido. Le registro in bexio?", "Vertrieb": "Vendite", "Sandra fragt in Teams nach dem Stand bei der Meier AG. Antworten Sie ihr mit den Angaben aus Salesforce.": "Sandra chiede in Teams a che punto è la Meier AG. Rispondile con i dati di Salesforce.", "Frage in Teams gelesen": "Domanda letta in Teams", "Kanal «Vertrieb», Nachricht von Sandra": "Canale «Vendite», messaggio di Sandra", "Opportunity in Salesforce gelesen": "Opportunità letta in Salesforce", "«Meier AG – Ausbau»: Phase Verhandlung, CHF 48'000, Abschluss geplant 15. Dezember": "«Meier AG – Ampliamento»: fase Negoziazione, CHF 48'000, chiusura prevista il 15 dicembre", "Antwort in Teams vorbereitet": "Risposta preparata in Teams", "Antwort an Sandra, wartet auf Freigabe": "Risposta a Sandra, in attesa di approvazione", "Die Opportunity steht in der Verhandlung, Volumen CHF 48'000, geplanter Abschluss am 15. Dezember. Die Antwort an Sandra ist geschrieben. Soll ich sie im Kanal posten?": "L'opportunità è in fase di negoziazione, volume CHF 48'000, chiusura prevista il 15 dicembre. La risposta a Sandra è scritta. La pubblico nel canale?", "Finanzen": "Finanze", "Bereiten Sie die Zahlen Q3 für die Verwaltungsratssitzung vor.": "Prepara le cifre del Q3 per la seduta del consiglio d'amministrazione.", "Saldenliste aus bexio berechnet": "Bilancio di verifica calcolato da bexio", "Q3 2026 mit Vorjahr Q3 2025, aus dem Journal": "Q3 2026 con l'anno precedente Q3 2025, dal giornale", "Diagramme erstellt": "Grafici creati", "Wasserfall Betriebsergebnis, Umsatz nach Monat": "Grafico a cascata del risultato operativo, fatturato per mese", "Präsentation erstellt": "Presentazione creata", "VR_Q3_2026.pptx, 6 Folien in der Firmenvorlage": "VR_Q3_2026.pptx, 6 diapositive nel modello aziendale", "Der Umsatz Q3 liegt bei CHF 2.41 Mio., 6 % über Vorjahr, das Betriebsergebnis bei CHF 312'000, beides aus dem Journal in bexio berechnet. Die Präsentation hat 6 Folien mit Wasserfall und Monatsverlauf.": "Il fatturato del Q3 è di CHF 2.41 mio., il 6 % sopra l'anno precedente, il risultato operativo di CHF 312'000, entrambi calcolati dal giornale in bexio. La presentazione ha 6 diapositive con cascata e andamento mensile.", "Büro": "Ufficio", "Finden Sie nächste Woche einen Termin mit dem Projektteam Meier AG.": "Fissa una riunione la prossima settimana con il team di progetto Meier AG.", "Gruppe «Projekt Meier AG»: 5 Mitglieder": "Gruppo «Progetto Meier AG»: 5 membri", "Gemeinsam frei: Dienstag, 1. Dezember, 14:00–15:00": "Tutti disponibili: martedì 1° dicembre, 14:00–15:00", "Termin in Outlook vorbereitet": "Appuntamento preparato in Outlook", "Einladung an das Team, wartet auf Freigabe": "Invito al team, in attesa di approvazione", "Alle 5 Mitglieder sind am Dienstag, 1. Dezember, von 14:00 bis 15:00 frei. Der Termin ist vorbereitet. Soll ich die Einladung senden?": "Tutti e 5 i membri sono liberi martedì 1° dicembre dalle 14:00 alle 15:00. L'appuntamento è preparato. Invio l'invito?", "NPO": "Non profit", "Finden Sie Stiftungen für unser Jugendprojekt im Kanton Bern.": "Trova fondazioni per il nostro progetto giovanile nel Cantone di Berna.", "Stiftungen in Fundraiso gesucht": "Fondazioni cercate in Fundraiso", "Zweck Jugend, Region Bern: 18 Stiftungen": "Scopo gioventù, regione Berna: 18 fondazioni", "Vergabungen verglichen": "Contributi concessi confrontati", "6 Stiftungen haben in den letzten 3 Jahren ähnliche Organisationen finanziert": "6 fondazioni hanno finanziato organizzazioni simili negli ultimi 3 anni", "Einträge in Notion vorbereitet": "Voci preparate in Notion", "6 Stiftungen für die Datenbank «Gesuche», wartet auf Freigabe": "6 fondazioni per il database «Richieste», in attesa di approvazione", "18 Stiftungen passen zu Zweck und Region, 6 davon haben bereits ähnliche Organisationen unterstützt, mit Vergabungen zwischen CHF 5'000 und CHF 40'000. Soll ich die 6 in Ihrer Notion-Datenbank «Gesuche» anlegen?": "18 fondazioni corrispondono a scopo e regione, 6 delle quali hanno già sostenuto organizzazioni simili, con contributi tra CHF 5'000 e CHF 40'000. Creo le 6 nel vostro database Notion «Richieste»?", "Verein": "Associazione", "Nehmen Sie die neuen Mitglieder in den Newsletter auf.": "Aggiungi i nuovi soci alla newsletter.", "Neue Mitglieder in Webling gelesen": "Nuovi soci letti in Webling", "37 Eintritte seit 1. Oktober, 34 mit E-Mail-Adresse": "37 adesioni dal 1° ottobre, 34 con indirizzo e-mail", "Liste in Mailchimp abgeglichen": "Lista confrontata in Mailchimp", "Liste «Newsletter»: 5 der 34 sind bereits eingetragen": "Lista «Newsletter»: 5 dei 34 sono già iscritti", "Kontakte in Mailchimp vorbereitet": "Contatti preparati in Mailchimp", "29 neue Mitglieder fehlen noch im Newsletter, 3 haben keine E-Mail-Adresse in Webling. Die 29 erhalten eine Bestätigungsmail, bevor sie eingetragen sind. Soll ich sie hinzufügen?": "29 nuovi soci mancano ancora nella newsletter, 3 non hanno un indirizzo e-mail in Webling. I 29 ricevono un'e-mail di conferma prima di essere iscritti. Li aggiungo?", "Projekte": "Progetti", "Legen Sie für Lukas die Aufgabe zur Location aus dem Protokoll in MeisterTask an.": "Crea in MeisterTask l'attività di Lukas sulla location, presa dal verbale.", "Protokoll in OneDrive gelesen": "Verbale letto in OneDrive", "Sitzung Kundenanlass vom 26. November: 3 Pendenzen für Lukas": "Riunione evento clienti del 26 novembre: 3 pendenze per Lukas", "Projekt in MeisterTask gelesen": "Progetto letto in MeisterTask", "Projekt «Kundenanlass 2027», Abschnitt «Offen»": "Progetto «Evento clienti 2027», sezione «Aperto»", "Aufgabe in MeisterTask vorbereitet": "Attività preparata in MeisterTask", "«Location buchen» mit Checkliste, wartet auf Freigabe": "«Prenotare la location» con lista di controllo, in attesa di approvazione", "Die Aufgabe «Location buchen» für Lukas ist vorbereitet, mit den 3 Pendenzen als Checkliste. Soll ich sie in MeisterTask anlegen?": "L'attività «Prenotare la location» per Lukas è preparata, con le 3 pendenze come lista di controllo. La creo in MeisterTask?", "KMU": "PMI", "Prüfen Sie die Meier AG im Handelsregister, bevor wir den Vertrag senden.": "Verifica la Meier AG nel registro di commercio prima che inviamo il contratto.", "Eintrag im Handelsregister gelesen": "Iscrizione nel registro di commercio letta", "Meier AG: aktiv, Aktienkapital CHF 100'000, 2 Personen mit Kollektivunterschrift zu zweien": "Meier AG: attiva, capitale azionario CHF 100'000, 2 persone con firma collettiva a due", "MWST-Nummer im UID-Register geprüft": "Numero IVA verificato nel registro IDI", "CHE-Nummer mit MWST-Zusatz gültig": "Numero CHE con aggiunta IVA valido", "Mail in Outlook vorbereitet": "E-mail preparata in Outlook", "Vertrag an Ihren Kontakt bei der Meier AG, Entwurf wartet auf Freigabe": "Contratto al vostro contatto presso la Meier AG, bozza in attesa di approvazione", "Die Meier AG ist aktiv, und ihre MWST-Nummer ist gültig. Unterschreiben müssen zwei Personen gemeinsam, darauf weist die Mail hin. Soll ich sie senden?": "La Meier AG è attiva e il suo numero IVA è valido. Devono firmare due persone insieme, l'e-mail lo segnala. La invio?", "Kanzlei": "Studio legale", "Prüfen Sie die Gesetzeszitate in unserem Memo zur Überschuldung.": "Verifica le citazioni di legge nel nostro memo sull'eccedenza di debiti.", "Memo in SharePoint gelesen": "Memo letto in SharePoint", "Memo_Ueberschuldung.docx, 9 Seiten, 6 Gesetzeszitate": "Memo_Ueberschuldung.docx, 9 pagine, 6 citazioni di legge", "Zitate in Fedlex geprüft": "Citazioni verificate in Fedlex", "Art. 725 OR: die Überschuldung steht seit 1.1.2023 in Art. 725b OR": "Art. 725 CO: dal 1.1.2023 l'eccedenza di debiti è all'art. 725b CO", "Korrektur im Memo eingetragen": "Correzione inserita nel memo", "Neue Fassung Memo_Ueberschuldung_v2.docx": "Nuova versione Memo_Ueberschuldung_v2.docx", "5 von 6 Zitaten stimmen. Die Überschuldung regelt seit 1. Januar 2023 Art. 725b OR und nicht mehr Art. 725. Die Korrektur steht in der neuen Fassung des Memos.": "5 citazioni su 6 sono corrette. Dal 1° gennaio 2023 l'eccedenza di debiti è disciplinata dall'art. 725b CO e non più dall'art. 725. La correzione figura nella nuova versione del memo.", "Marketing": "Marketing", "Ergänzen Sie die neuen Leads in HubSpot mit Branche und Website.": "Completa i nuovi lead in HubSpot con settore e sito web.", "Neue Firmen in HubSpot gelesen": "Nuove aziende lette in HubSpot", "12 Firmen seit Montag, bei allen fehlen Branche und Website": "12 aziende da lunedì, a tutte mancano settore e sito web", "Websites im Web gesucht": "Siti web cercati nel web", "9 von 12 Websites gefunden und gelesen, jede Branche mit Quelle belegt": "9 siti web su 12 trovati e letti, ogni settore documentato con la fonte", "Änderungen in HubSpot vorbereitet": "Modifiche preparate in HubSpot", "9 Firmen mit Branche und Website, wartet auf Freigabe": "9 aziende con settore e sito web, in attesa di approvazione", "Für 9 der 12 neuen Firmen habe ich Branche und Website gefunden, jeweils mit Quelle. Für die übrigen 3 gibt es keine auffindbare Website. Soll ich die 9 Einträge in HubSpot ergänzen?": "Per 9 delle 12 nuove aziende ho trovato settore e sito web, ciascuno con la fonte. Per le altre 3 non si trova alcun sito web. Completo le 9 voci in HubSpot?", "Architektur": "Architettura", "Erstellen Sie den Grundriss für das 2. OG nach dem Raumprogramm.": "Crea la pianta del 2° piano secondo il programma degli spazi.", "Raumprogramm gelesen": "Programma degli spazi letto", "Raumprogramm.xlsx: 14 Räume, total 612 m²": "Raumprogramm.xlsx: 14 locali, totale 612 m²", "Grundriss und Modell erstellt": "Pianta e modello creati", "Grundriss als DXF, Gebäudemodell als IFC": "Pianta in DXF, modello dell'edificio in IFC", "Plan geprüft": "Piano verificato", "Erschliessung in Ordnung, keine Kollisionen, 1 Büro 3 m² unter Vorgabe": "Distribuzione in ordine, nessuna collisione, 1 ufficio 3 m² sotto il requisito", "Der Grundriss enthält alle 14 Räume. Ein Büro ist 3 m² kleiner als im Raumprogramm verlangt. Das IFC-Modell lässt sich in Archicad und Revit öffnen.": "La pianta contiene tutti i 14 locali. Un ufficio è di 3 m² più piccolo di quanto richiesto dal programma degli spazi. Il modello IFC si può aprire in Archicad e Revit.", "Kommunikation": "Comunicazione", "Vertonen Sie unsere Medienmitteilung und planen Sie einen LinkedIn-Beitrag dazu.": "Registra una versione audio del nostro comunicato stampa e pianifica un post LinkedIn al riguardo.", "Stimme in ElevenLabs gewählt": "Voce scelta in ElevenLabs", "Stimme «Deutsch, ruhig» aus Ihrer Bibliothek": "Voce «Italiano, calma» dalla vostra libreria", "Text vertont": "Testo convertito in audio", "Medienmitteilung, 2:40 Minuten": "Comunicato stampa, 2:40 minuti", "Aktion in Zapier vorbereitet": "Azione preparata in Zapier", "«LinkedIn-Beitrag planen», wartet auf Freigabe": "«Pianificare post LinkedIn», in attesa di approvazione", "Die Audiofassung ist 2 Minuten 40 Sekunden lang. Den LinkedIn-Beitrag plane ich über die Aktion, die Sie in Zapier freigegeben haben. Soll ich sie ausführen?": "La versione audio dura 2 minuti e 40 secondi. Pianifico il post LinkedIn tramite l'azione che avete abilitato in Zapier. La eseguo?", "Anlass": "Evento", "Tragen Sie die Anmeldungen zum Kundenanlass in Airtable ein.": "Inserisci in Airtable le iscrizioni all'evento clienti.", "Anmeldungen in Outlook gelesen": "Iscrizioni lette in Outlook", "22 Antworten auf die Einladung, 19 Zusagen": "22 risposte all'invito, 19 conferme", "Basis «Anlässe» in Airtable durchsucht": "Base «Eventi» consultata in Airtable", "Tabelle «Gäste»: 4 der 19 sind bereits eingetragen": "Tabella «Ospiti»: 4 dei 19 sono già inseriti", "Einträge in Airtable vorbereitet": "Voci preparate in Airtable", "15 neue Gäste, wartet auf Freigabe": "15 nuovi ospiti, in attesa di approvazione", "19 Personen haben zugesagt, 4 davon stehen bereits in der Tabelle «Gäste». Soll ich die 15 neuen Einträge in Airtable anlegen?": "19 persone hanno confermato, 4 delle quali figurano già nella tabella «Ospiti». Creo le 15 nuove voci in Airtable?", "Administration": "Amministrazione", "Füllen Sie das Formular zur Lieferantenregistrierung mit unseren Firmendaten aus.": "Compila il modulo di registrazione fornitori con i dati della nostra azienda.", "Eigenen Eintrag im Handelsregister gelesen": "Propria iscrizione nel registro di commercio letta", "UID, Sitz und zeichnungsberechtigte Personen": "IDI, sede e persone con diritto di firma", "Formular gelesen": "Modulo letto", "Lieferantenregistrierung.pdf, 18 Felder": "Lieferantenregistrierung.pdf, 18 campi", "Formular ausgefüllt": "Modulo compilato", "Lieferantenregistrierung_ausgefuellt.pdf, 14 von 18 Feldern": "Lieferantenregistrierung_ausgefuellt.pdf, 14 campi su 18", "14 von 18 Feldern sind ausgefüllt, mit den Angaben aus dem Handelsregister. Offen sind Bankverbindung, Kontaktperson, Telefon und E-Mail. Unterschreiben müssen die zeichnungsberechtigten Personen.": "14 campi su 18 sono compilati con i dati del registro di commercio. Restano aperti coordinate bancarie, persona di contatto, telefono ed e-mail. Devono firmare le persone con diritto di firma.", "Airtable": "Airtable", "Kontexus durchsucht und liest mit Ihrem Airtable-Konto Basen und Tabellen und legt Einträge an oder ändert sie.": "Con il vostro account Airtable, Kontexus cerca e legge basi e tabelle e crea o modifica voci.", "Kontexus erfasst Lieferantenrechnungen und Spesen, erstellt Offerten und Rechnungen und wertet die Buchhaltung aus.": "Kontexus registra fatture dei fornitori e spese, crea offerte e fatture e analizza la contabilità.", "CAD": "CAD", "Kontexus erstellt Grundrisse als DXF und Gebäudemodelle als IFC und prüft sie.": "Kontexus crea piante in DXF e modelli di edifici in IFC e li verifica.", "Diagramme": "Grafici", "Kontexus erstellt Balken-, Wasserfall- und Gantt-Diagramme sowie Organigramme im Firmendesign.": "Kontexus crea grafici a barre, a cascata e di Gantt nonché organigrammi nel design aziendale.", "Word": "Word", "Kontexus erstellt und bearbeitet Briefe, Berichte und Verträge im Firmendesign.": "Kontexus crea e modifica lettere, rapporti e contratti nel design aziendale.", "ElevenLabs": "ElevenLabs", "Kontexus vertont mit Ihrem ElevenLabs-Konto Texte.": "Con il vostro account ElevenLabs, Kontexus converte testi in audio.", "Fedlex": "Fedlex", "Kontexus beantwortet Rechtsfragen mit belegten Normen aus dem Bundesrecht und prüft Gesetzeszitate.": "Kontexus risponde a domande giuridiche con norme documentate del diritto federale e verifica le citazioni di legge.", "Fundraiso": "Fundraiso", "HubSpot": "HubSpot", "Kontexus liest und bearbeitet mit Ihrem HubSpot-Konto Kontakte, Firmen, Deals und Tickets.": "Con il vostro account HubSpot, Kontexus legge e modifica contatti, aziende, deal e ticket.", "MeisterTask": "MeisterTask", "Mailchimp": "Mailchimp", "Outlook Kalender": "Calendario Outlook", "Microsoft Verzeichnis": "Directory Microsoft", "Kontexus schlägt Personen, Gruppen und Kontakte in Ihrem Microsoft 365 nach.": "Kontexus cerca persone, gruppi e contatti nel vostro Microsoft 365.", "OneDrive & SharePoint": "OneDrive & SharePoint", "Kontexus durchsucht und liest Dateien in OneDrive und auf SharePoint.": "Kontexus cerca e legge file in OneDrive e su SharePoint.", "Outlook Mail": "Posta Outlook", "Microsoft Teams": "Microsoft Teams", "MWST": "IVA", "Kontexus prüft MWST-Nummern im UID-Register und rechnet Fremdwährungen zum ESTV-Kurs um.": "Kontexus verifica i numeri IVA nel registro IDI e converte le valute estere al corso dell'AFC.", "Notion": "Notion", "Kontexus liest mit Ihrem Notion-Konto Seiten und Datenbanken und legt neue an.": "Con il vostro account Notion, Kontexus legge pagine e database e ne crea di nuovi.", "PDF": "PDF", "Kontexus erstellt gestaltete PDF-Dokumente und füllt PDF-Formulare aus.": "Kontexus crea documenti PDF impaginati e compila moduli PDF.", "PowerPoint": "PowerPoint", "Kontexus erstellt Präsentationen aus Inhalten oder Daten in Ihrer Firmenvorlage.": "Kontexus crea presentazioni da contenuti o dati nel vostro modello aziendale.", "Salesforce": "Salesforce", "Kontexus liest mit Ihrem Salesforce-Konto Accounts, Kontakte und Opportunities, ohne sie zu ändern.": "Con il vostro account Salesforce, Kontexus legge account, contatti e opportunità, senza modificarli.", "Webling": "Webling", "Kontexus liest Mitglieder, Rechnungen und Buchungen Ihres Vereins und pflegt Mitglieder.": "Kontexus legge soci, fatture e registrazioni della vostra associazione e gestisce i soci.", "Websuche": "Ricerca web", "Kontexus durchsucht das Web und belegt jede Aussage mit der Quelle.": "Kontexus cerca nel web e documenta ogni affermazione con la fonte.", "Excel": "Excel", "Zapier": "Zapier", "Handelsregister": "Registro di commercio", "Kontexus liest Status, Kapital und eingetragene Personen von Schweizer Firmen.": "Kontexus legge stato, capitale e persone iscritte delle aziende svizzere.", "Ihre Anwendung fehlt?": "Manca la vostra applicazione?", "Wir besprechen die Anbindung gern.": "Discutiamo volentieri il collegamento.", "Ein Klick auf die Kachel öffnet eine E-Mail.": "Un clic sul riquadro apre un'e-mail.", "Ihre Anwendung fehlt? Anbindung anfragen": "Manca la vostra applicazione? Richiedere un collegamento", "Betrieben in der Schweiz": "Gestito in Svizzera", "Plattform und Sprachmodell laufen standardmässig in der Schweiz. Dort liegen auch die Dateien Ihres Arbeitsbereichs.": "Piattaforma e modello linguistico girano di norma in Svizzera. Lì si trovano anche i file del vostro spazio di lavoro.", "14 Lieferantenrechnungen in bexio erfassen": "Registrare 14 fatture dei fornitori in bexio", "14 Rechnungen, total CHF 18'420.35": "14 fatture, totale CHF 18'420.35", "Dienstag, 1. Dezember, 14:00–15:00, an das Team": "Martedì 1° dicembre, 14:00–15:00, al team", "Mail in Outlook senden": "Inviare l'e-mail in Outlook", "Vertrag an Ihren Kontakt bei der Meier AG": "Contratto al vostro contatto presso la Meier AG", "6 Einträge in Notion anlegen": "Creare 6 voci in Notion", "Datenbank «Gesuche»": "Database «Richieste»", "29 Kontakte in Mailchimp hinzufügen": "Aggiungere 29 contatti in Mailchimp", "Liste «Newsletter», mit Bestätigungsmail": "Lista «Newsletter», con e-mail di conferma", "Antwort in Teams posten": "Pubblicare la risposta in Teams", "Kanal «Vertrieb», Antwort an Sandra": "Canale «Vendite», risposta a Sandra", "9 Firmen in HubSpot ergänzen": "Completare 9 aziende in HubSpot", "Branche und Website, je mit Quelle": "Settore e sito web, ciascuno con la fonte", "Aktion in Zapier ausführen": "Eseguire l'azione in Zapier", "«LinkedIn-Beitrag planen»": "«Pianificare post LinkedIn»", "15 Gäste in Airtable anlegen": "Creare 15 ospiti in Airtable", "Basis «Anlässe», Tabelle «Gäste»": "Base «Eventi», tabella «Ospiti»", "Aufgabe in MeisterTask anlegen": "Creare l'attività in MeisterTask", "«Location buchen», für Lukas, fällig 18. Dezember": "«Prenotare la location», per Lukas, scadenza 18 dicembre", "Drei Offerten einholen": "Chiedere tre offerte", "Besichtigung vereinbaren": "Fissare un sopralluogo", "Vertrag prüfen lassen": "Far verificare il contratto", "Erfassen Sie die Rechnungen aus dem Posteingang in bexio.": "Registra in bexio le fatture dalla posta in arrivo.", "Machen Sie aus den Q3-Zahlen in bexio eine Präsentation.": "Prepara una presentazione con le cifre del Q3 da bexio.", "Prüfen Sie die Meier AG, bevor wir den Vertrag mailen.": "Verifica la Meier AG prima che inviamo il contratto per e-mail.", "Prüfen Sie die Zitate in unserem Memo auf SharePoint.": "Verifica le citazioni nel nostro memo su SharePoint.", "Suchen Sie Stiftungen und legen Sie sie in Notion an.": "Cercate fondazioni e inseritele in Notion.", "Nehmen Sie die neuen Webling-Mitglieder in den Newsletter auf.": "Aggiungi i nuovi soci Webling alla newsletter.", "Beantworten Sie Sandras Frage in Teams mit dem Stand aus Salesforce.": "Rispondete alla domanda di Sandra in Teams con lo stato da Salesforce.", "Ergänzen Sie die neuen Leads in HubSpot aus dem Web.": "Completa dal web i nuovi lead in HubSpot.", "Erstellen Sie den Grundriss nach dem Raumprogramm in Excel.": "Crea la pianta secondo il programma degli spazi in Excel.", "Vertonen Sie die Mitteilung und planen Sie einen LinkedIn-Beitrag.": "Registra una versione audio del comunicato e pianifica un post LinkedIn.", "Tragen Sie die Anmeldungen aus der Mail in Airtable ein.": "Inserisci in Airtable le iscrizioni ricevute per e-mail.", "Füllen Sie das Formular mit unseren Registerdaten aus.": "Compila il modulo con i nostri dati del registro di commercio.", "Legen Sie die Aufgabe aus dem Protokoll in MeisterTask an.": "Crea in MeisterTask l'attività dal verbale.", "Antworten Sie Sandra in Teams mit dem Stand aus Salesforce.": "Rispondi a Sandra in Teams con lo stato da Salesforce.", "14 Rechnungen, total CHF 18'420.35.": "14 fatture, totale CHF 18'420.35.", "6 Folien, Umsatz Q3 CHF 2.41 Mio.": "6 diapositive, fatturato Q3 CHF 2.41 mio.", "Die Meier AG ist aktiv, die Mail ist bereit.": "La Meier AG è attiva, l'e-mail è pronta.", "5 von 6 Zitaten stimmen, eines korrigiert.": "5 citazioni su 6 corrette, una rettificata.", "6 passende Stiftungen sind vorbereitet.": "6 fondazioni adatte sono preparate.", "29 Kontakte sind vorbereitet.": "29 contatti sono preparati.", "Dienstag, 14:00–15:00, passt allen 5.": "Martedì, 14:00–15:00, va bene a tutti e 5.", "Deal in Verhandlung, CHF 48'000. Antwort ist bereit.": "Deal in negoziazione, CHF 48'000. La risposta è pronta.", "9 von 12 Firmen sind vorbereitet.": "9 aziende su 12 sono preparate.", "Grundriss mit allen 14 Räumen erstellt.": "Pianta con tutti i 14 locali creata.", "Audio 2:40 Minuten, Beitrag ist vorbereitet.": "Audio di 2:40 minuti, il post è preparato.", "15 neue Gäste sind vorbereitet.": "15 nuovi ospiti sono preparati.", "14 von 18 Feldern sind ausgefüllt.": "14 campi su 18 sono compilati.", "Die Aufgabe mit 3 Punkten ist vorbereitet.": "L'attività con 3 punti è preparata.", "14 Rechnungen über total CHF 18'420.35 sind vorbereitet. Soll ich sie in bexio erfassen?": "14 fatture per un totale di CHF 18'420.35 sono preparate. Le registro in bexio?", "In Verhandlung, CHF 48'000, Abschluss am 15. Dezember. Soll ich Sandra antworten?": "In negoziazione, CHF 48'000, chiusura il 15 dicembre. Rispondo a Sandra?", "Umsatz Q3 CHF 2.41 Mio., 6 % über Vorjahr. Die Präsentation hat 6 Folien.": "Fatturato Q3 CHF 2.41 mio., il 6 % sopra l'anno precedente. La presentazione ha 6 diapositive.", "Alle 5 sind am Dienstag, 1. Dezember, 14:00–15:00 frei. Soll ich die Einladung senden?": "Tutti e 5 sono liberi martedì 1° dicembre, 14:00–15:00. Invio l'invito?", "6 von 18 passenden Stiftungen sind vorbereitet. Soll ich sie in Notion anlegen?": "6 delle 18 fondazioni adatte sono preparate. Le creo in Notion?", "29 neue Mitglieder fehlen im Newsletter. Soll ich sie hinzufügen?": "29 nuovi soci mancano nella newsletter. Li aggiungo?", "«Location buchen» mit 3 Punkten ist vorbereitet. Soll ich die Aufgabe anlegen?": "«Prenotare la location» con 3 punti è preparata. Creo l'attività?", ": Beispiel zeigen": ": mostrare un esempio", "Checkliste": "Lista di controllo", "Beispiel": "Esempio", "Ein Klick auf die Kachel zeigt ein Beispiel.": "Un clic sul riquadro mostra un esempio.", "Kontexus arbeitet direkt in Ihren Anwendungen und Dateien.": "Kontexus lavora direttamente nelle vostre applicazioni e nei vostri file.", "Dateien und Anbindungen": "File e collegamenti", "Kontexus liest Ordner und erstellt Word, Excel und PDF. In bexio, Outlook, Teams und weiteren Anwendungen liest und schreibt es mit Ihrer Freigabe. Ein Auftrag kann dabei mehrere Anwendungen verbinden, etwa Rechnungen aus Outlook in bexio erfassen.": "Kontexus legge cartelle e crea file Word, Excel e PDF. In bexio, Outlook, Teams e altre applicazioni legge e scrive con la vostra approvazione. Un incarico può collegare più applicazioni, ad esempio registrare in bexio le fatture da Outlook.", "Bevor Kontexus in eine Anwendung schreibt oder etwas versendet, fragt es nach, und erst Ihre Freigabe löst den Vorgang aus.": "Prima che Kontexus scriva in un'applicazione o invii qualcosa, chiede conferma, e solo la vostra approvazione avvia l'operazione.", "Standardmässig nutzt Kontexus nur das Modell in der Schweiz. Ein globales Modell kommt nur zum Einsatz, wenn Ihre Organisation es freigibt.": "Di norma Kontexus usa solo il modello in Svizzera. Un modello globale viene impiegato solo se la vostra organizzazione lo autorizza.", "Gespeichert und gerechnet in der Schweiz": "Archiviato ed elaborato in Svizzera", "Credits werden pro Organisation gepoolt: Was eine Person nicht braucht, nutzt eine andere. Ein Konto für Tokens, Speicher und kostenpflichtige Anschlüsse. Stufe jederzeit wechselbar. Unverbindliche Richtpreise, exkl. MwSt.": "I crediti sono condivisi per organizzazione: ciò che una persona non usa, lo usa un'altra. Un unico conto per token, memoria e collegamenti a pagamento. Livello modificabile in qualsiasi momento. Prezzi indicativi non vincolanti, IVA esclusa.", "Kontexus ist der KI-Arbeitsplatz der LLMify AG aus Cham. Er erledigt wiederkehrende Büroarbeit direkt in Ihren Anwendungen, zum Beispiel in bexio, Microsoft 365 oder Salesforce, und arbeitet mit Ihren Word-, Excel- und PDF-Dateien.": "Kontexus è la postazione di lavoro IA di LLMify AG di Cham. Svolge il lavoro d'ufficio ricorrente direttamente nelle vostre applicazioni, ad esempio in bexio, Microsoft 365 o Salesforce, e lavora con i vostri file Word, Excel e PDF.", "Kontexus wird von der LLMify AG in Cham entwickelt und in der Schweiz betrieben. Das Standardmodell ist ein frei verfügbares Modell (Open Weight): Wir haben es nicht selbst trainiert, betreiben es aber selbst in der Schweiz. Für den Datenschutz ist das der entscheidende Punkt, denn Ihre Daten verlassen die Schweiz damit nicht.": "Kontexus è sviluppato da LLMify AG a Cham e gestito in Svizzera. Il modello standard è un modello liberamente disponibile (open weight): non lo abbiamo addestrato noi, ma lo gestiamo noi stessi in Svizzera. Per la protezione dei dati è questo il punto decisivo, perché così i vostri dati non lasciano la Svizzera.", "Kontexus läuft in der Schweiz und arbeitet mit Ihren Daten und in Ihren Programmen. Solche Unterlagen, etwa Rechnungen, Verträge oder Adresslisten, lassen sich oft nicht einfach in ChatGPT eingeben. Kontexus liest sie dort, wo sie bei Ihnen liegen, über die Programme verschiedener Anbieter hinweg. Mit dem Standardmodell, das in der Schweiz läuft, bleiben sie in der Schweiz, und bevor etwas rausgeht, fragt Kontexus nach.": "Kontexus gira in Svizzera e lavora con i vostri dati e nei vostri programmi. Documenti di questo tipo, come fatture, contratti o elenchi di indirizzi, spesso non si possono semplicemente inserire in ChatGPT. Kontexus li legge là dove si trovano da voi, attraverso i programmi di diversi fornitori. Con il modello standard, che gira in Svizzera, restano in Svizzera, e prima che qualcosa esca, Kontexus chiede conferma.", "Mit Schweizer Software wie bexio, Zefix und den Abfragen zur MWST, mit Microsoft 365 (Outlook, Kalender, Teams, OneDrive und SharePoint), mit Salesforce, HubSpot, Mailchimp, Notion und weiteren Diensten sowie mit Word-, Excel-, PowerPoint- und PDF-Dateien. Nutzen Sie ein anderes System, besprechen wir die Anbindung gern.": "Con software svizzeri come bexio, Zefix e le verifiche IVA, con Microsoft 365 (Outlook, Calendario, Teams, OneDrive e SharePoint), con Salesforce, HubSpot, Mailchimp, Notion e altri servizi, nonché con file Word, Excel, PowerPoint e PDF. Se usate un altro sistema, discutiamo volentieri il collegamento.", "Kontexus läuft in der Schweiz. Standard ist ein Modell, das wir in der Schweiz betreiben: Es rechnet in der Schweiz, und Ihre Daten bleiben hier. Ein Frontier-Modell eines internationalen Anbieters ist optional und für Ihre Firma abschaltbar; die Regel «Nur Schweizer Modelle» sperrt Modelle im Ausland für alle Mitglieder. Binden Sie einen Dienst mit Servern im Ausland an, zum Beispiel Salesforce oder HubSpot, gehen die Daten, die Sie damit bearbeiten, an diesen Anbieter.": "Kontexus gira in Svizzera. Lo standard è un modello che gestiamo in Svizzera: elabora in Svizzera e i vostri dati restano qui. Un modello di frontiera di un fornitore internazionale è opzionale e disattivabile per la vostra azienda; la regola «Solo modelli svizzeri» blocca i modelli all'estero per tutti i membri. Se collegate un servizio con server all'estero, ad esempio Salesforce o HubSpot, i dati che elaborate con esso vanno a questo fornitore.", "Start kostet CHF 60, Team CHF 120 und Pro CHF 200 pro Nutzer und Monat, exkl. MwSt. Enterprise mit eigener Cloud-Instanz oder On-Premise gibt es auf Anfrage.": "Start costa CHF 60, Team CHF 120 e Pro CHF 200 per utente al mese, IVA esclusa. Enterprise con istanza cloud propria oppure on-premise è disponibile su richiesta.", "Preise ansehen": "Vedere i prezzi", "Kontexus: Schweizer KI, die in Ihren Anwendungen arbeitet | LLMify": "Kontexus: IA svizzera che lavora nelle vostre applicazioni | LLMify", "Kontexus ist Schweizer KI für Ihr Büro: ein KI-Arbeitsplatz, der in bexio, Outlook, Teams und Ihren Dateien arbeitet und vor jeder Änderung Ihre Freigabe einholt. Betrieben in der Schweiz.": "Kontexus è un'IA svizzera per il vostro ufficio: una postazione di lavoro IA che lavora in bexio, Outlook, Teams e nei vostri file e chiede la vostra approvazione prima di ogni modifica. Gestito in Svizzera.", "Ihr KI-Arbeitsplatz aus der Schweiz, direkt in Ihren Anwendungen.": "La vostra postazione di lavoro IA dalla Svizzera, direttamente nelle vostre applicazioni.", "Für den Einstieg und gelegentliche Nutzung.": "Per iniziare e per un uso occasionale.", "Für die tägliche Arbeit.": "Per il lavoro quotidiano.", "Für intensive Nutzung und grosse Datenmengen.": "Per un uso intensivo e grandi quantità di dati.", "in Ihren Anwendungen.": "nelle vostre applicazioni.", "Beispielablauf": "Esempio di svolgimento", "Anbindung an Kontexus": "Collegamento di un'applicazione a Kontexus", "Nicht ohne Ihre Erlaubnis. Pro Anwendung legen Sie fest, ob Kontexus vor dem Schreiben oder Versenden nachfragt; dann wartet zum Beispiel eine E-Mail auf Ihre Freigabe.": "Non senza il vostro permesso. Per ogni applicazione stabilite se Kontexus chiede conferma prima di scrivere o inviare qualcosa; in tal caso un'e-mail, ad esempio, attende la vostra approvazione.", "Unsere eigenen Anschlüsse lesen ohne Rückfrage, Dienste anderer Anbieter fragen auch beim Lesen zuerst. Was in eine Anwendung schreibt oder etwas versendet, wartet auf Sie.": "Le nostre connessioni leggono senza chiedere conferma; i servizi di altri fornitori chiedono conferma anche per leggere. Tutto ciò che scrive in un'applicazione o invia qualcosa attende la vostra approvazione.", "29 neue Kontakte, Bestätigung ausstehend, mit Bestätigungsmail, wartet auf Freigabe": "29 nuovi contatti, conferma in sospeso, con e-mail di conferma, in attesa di approvazione"};</script>
+<script src="../js/hero.js?v=20261201n"></script>
+<script src="../js/stackbg.js?v=20261201n"></script>
+<script src="../js/page.js?v=20261201n"></script>
+<script src="../js/v6.js?v=20261201n"></script>
 </body>
 </html>

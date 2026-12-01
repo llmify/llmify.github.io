@@ -3,7 +3,7 @@
    background without a label, no subtitle and no buttons («Preise» is in the bar), the steps close together as in
    the app. No input field: it looked as if one could type into it. One design for every
    stacked width; the desktop wall is the other. All rules are scoped to .is-stack, so they
-   never touch the wall. Loaded after hero.css by page-v6.html (the preview) and page-m4.html. */
+   never touch the wall. Loaded after hero.css. */
 
 /* every stacked width, flat windows included */
 @media all {

@@ -1,12 +1,11 @@
-/* page-v6.html: «Mehr als ein Chat» with the Kontexus X as the one thing that moves.
+/* «Mehr als ein Chat» with the Kontexus X as the one thing that moves.
    Tiles are things (apps, files, the Swiss operation); the X is Kontexus at work. The X
    sits small left of the content like the winch of a lift: it turns with the scroll, a thin
    cable runs up from it, and its marks run with the turn, so the X seems to take us down.
    On the way, the pieces of each card come out of it one by one: an app here, a line of
    text, the next app there. When a card is complete, the X stands as an X. No box around
    the content, no tile grid in the background. Without the script or with reduced motion
-   the three cards stay side by side as on page.html.
-   (The gear version is page-v6-zahnrad.html with v6z.css/js.) */
+   the blocks stay side by side. */
 
 /* calm background below the hero: the tile wall stays the hero's own */
 #produkt::before { display: none; }

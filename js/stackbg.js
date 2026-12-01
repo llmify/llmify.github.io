@@ -2,8 +2,7 @@
    background. It can also hold app tiles, barely visible, with those of the running
    example lit; that is switched off for now (ICONS is empty). Tiles only go into cells that touch no text (logo, title, sentence, button, the
    request, the steps, the answer, the Swiss line), so nothing gets harder to read. The
-   example's applications take the free cells nearest the steps. Used by page-v6.html (the
-   preview); hero.js builds the hero, this only adds the layer behind it. */
+   example's applications take the free cells nearest the steps. hero.js builds the hero, this only adds the layer behind it. */
 (function () {
   'use strict';
   var hero = document.getElementById('hero'), mcard = document.getElementById('mcard');

@@ -1,14 +1,12 @@
-/* The hero of page.html: the script of variant-c.html without its prototype tools
-   (tuning panel, «Anordnen» drag mode with its layout in localStorage, #vh= test
-   hook), then changed by hand for this page: the «+» tile and the phone layout
-   (buildStackWall, buildLandBand). The two files have diverged; a change to the hero
-   in variant-c.html has to be carried over here by hand. */
+/* The hero of the home page: the use cases playing in a Kontexus window, on wide screens
+   inside a wall of app tiles that light up with each case, elsewhere stacked under the
+   title (hero-m4.css). The texts are German; translated pages pass window.HERO_I18N. */
 (function () {
   'use strict';
 
   /* ---------------- Language ----------------
      The texts below are German. A translated page sets window.HERO_I18N, a table from each
-     German text to its translation (written by i18n_v7.py); tr() looks a text up, and before
+     German text to its translation (written by tools/i18n.py); tr() looks a text up, and before
      the hero starts every table below is translated in place. */
   var I18N = window.HERO_I18N || null;
   function tr(s) { return I18N && typeof s === 'string' && Object.prototype.hasOwnProperty.call(I18N, s) ? I18N[s] : s; }
@@ -67,7 +65,7 @@
       steps:[
         ['webling','Neue Mitglieder in Webling gelesen','37 Eintritte seit 1. Oktober, 34 mit E-Mail-Adresse'],
         ['mailchimp','Liste in Mailchimp abgeglichen','Liste «Newsletter»: 5 der 34 sind bereits eingetragen'],
-        ['mailchimp','Kontakte in Mailchimp vorbereitet','29 neue Kontakte als «pending» mit Bestätigungsmail, wartet auf Freigabe']],
+        ['mailchimp','Kontakte in Mailchimp vorbereitet','29 neue Kontakte, Bestätigung ausstehend, mit Bestätigungsmail, wartet auf Freigabe']],
       result:'29 neue Mitglieder fehlen noch im Newsletter, 3 haben keine E-Mail-Adresse in Webling. Die 29 erhalten eine Bestätigungsmail, bevor sie eingetragen sind. Soll ich sie hinzufügen?' },
     { id:'projekt-meistertask', title:'Projekte', featured:true,
       prompt:'Legen Sie für Lukas die Aufgabe zur Location aus dem Protokoll in MeisterTask an.',
@@ -117,7 +115,6 @@
         ['elevenlabs','Text vertont','Medienmitteilung, 2:40 Minuten'],
         ['zapier','Aktion in Zapier vorbereitet','«LinkedIn-Beitrag planen», wartet auf Freigabe']],
       result:'Die Audiofassung ist 2 Minuten 40 Sekunden lang. Den LinkedIn-Beitrag plane ich über die Aktion, die Sie in Zapier freigegeben haben. Soll ich sie ausführen?' },
-    /* DRAFT, not from the approved content: needs the user's approval (gives the Airtable tile a case) */
     { id:'anlass-gaeste', title:'Anlass', featured:false,
       prompt:'Tragen Sie die Anmeldungen zum Kundenanlass in Airtable ein.',
       connectors:['microsoft_mail','airtable'],
@@ -126,7 +123,6 @@
         ['airtable','Basis «Anlässe» in Airtable durchsucht','Tabelle «Gäste»: 4 der 19 sind bereits eingetragen'],
         ['airtable','Einträge in Airtable vorbereitet','15 neue Gäste, wartet auf Freigabe']],
       result:'19 Personen haben zugesagt, 4 davon stehen bereits in der Tabelle «Gäste». Soll ich die 15 neuen Einträge in Airtable anlegen?' },
-    /* DRAFT, not from the approved content: needs the user's approval (gives the PDF tile a case) */
     { id:'formular-lieferant', title:'Administration', featured:false,
       prompt:'Füllen Sie das Formular zur Lieferantenregistrierung mit unseren Firmendaten aus.',
       connectors:['zefix','pdf'],
@@ -141,7 +137,7 @@
      (Airtable, ElevenLabs, HubSpot, Notion, Salesforce, Zapier) run at their provider:
      nothing here may suggest that they run in Switzerland. */
   var TIPS = {
-    airtable:['Airtable','Kontexus durchsucht und liest mit Ihrem Airtable-Konto Basen und Tabellen und legt Einträge an oder ändert sie.'], /* DRAFT text, needs approval */
+    airtable:['Airtable','Kontexus durchsucht und liest mit Ihrem Airtable-Konto Basen und Tabellen und legt Einträge an oder ändert sie.'],
     bexio:['bexio','Kontexus erfasst Lieferantenrechnungen und Spesen, erstellt Offerten und Rechnungen und wertet die Buchhaltung aus.'],
     cad:['CAD','Kontexus erstellt Grundrisse als DXF und Gebäudemodelle als IFC und prüft sie.'],
     charts:['Diagramme','Kontexus erstellt Balken-, Wasserfall- und Gantt-Diagramme sowie Organigramme im Firmendesign.'],
@@ -171,7 +167,8 @@
   /* the «+» tile: for an application that is not on the wall (page version only). The
      claim follows the NPO page's FAQ: «besprechen wir die Anbindung gern». */
   var PLUS = ['Ihre Anwendung fehlt?', 'Wir besprechen die Anbindung gern.', 'Ein Klick auf die Kachel öffnet eine E-Mail.', 'Ihre Anwendung fehlt? Anbindung anfragen'];
-  var PLUS_MAIL = 'mailto:info@llmify.ch?subject=Anbindung%20an%20Kontexus';
+  /* the subject in the page's language (the table has the key «Anbindung an Kontexus») */
+  var PLUS_MAIL = 'mailto:info@llmify.ch?subject=' + encodeURIComponent(tr('Anbindung an Kontexus'));
   var PLUS_SVG = '<svg class="plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16" fill="none" stroke="#3674d9" stroke-width="2.4" stroke-linecap="round"/></svg>';
   var SWISS = ['Betrieben in der Schweiz','Plattform und Sprachmodell laufen standardmässig in der Schweiz. Dort liegen auch die Dateien Ihres Arbeitsbereichs.'];
 
@@ -215,7 +212,7 @@
   var hero = $('hero'), wall = $('wall'), grid = $('grid'), copy = $('copy'), screen = $('screen');
   var mcard = $('mcard');
   var body = $('stagebody'), picker = $('picker'), tip = $('tip');
-  /* a translated page lives one folder down (preview/fr/ …): window.HERO_BASE is then '../' */
+  /* the folder that holds icons-hd/: window.HERO_BASE, set by the page (assets/, or ../assets/ on fr/ it/ en/) */
   function src(icon) { return (window.HERO_BASE || '') + 'icons-hd/' + icon + (SVG.indexOf(icon) >= 0 ? '.svg' : '.png'); }
   function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
   function bold(s) { return esc(s).replace(/CHF [\d'.]+(?: Mio\.)?/g, function (m) { return '<b>' + m.replace(/\.$/, '') + '</b>' + (/\.$/.test(m) && !/Mio\.$/.test(m) ? '.' : ''); }); }
@@ -940,8 +937,7 @@
       var gl = st[0] !== 'websearch' && SQUARE.indexOf(st[0]) < 0 ? ' gl' : '';
       return '<li class="mc__row"><span class="mc__st mc__lg' + gl + '">' + rowIcon(st[0]) + '<span class="spin">' + SPIN + '</span></span><span class="mc__rt">' + esc(st[1]) + '</span></li>';
     }).join('');
-    /* lab variant m4 (page-m4.html, body.m4): no card around the chat, so the request and
-       the answer are shown in full, as on the desktop */
+    /* body.m4 (not used on the site): the request and the answer in full, as on the desktop */
     var full = document.body.classList.contains('m4');
     return '<div class="mc__prompt">' + esc(full ? c.prompt : TASK3[c.id] || TASK[c.id] || c.prompt) + '</div>' +
       '<ol class="mc__list">' + rows + '</ol>' +
