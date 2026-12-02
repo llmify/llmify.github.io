@@ -11,8 +11,8 @@
 <meta property="og:description" content="Kontexus ist Schweizer KI für Ihr Büro: ein KI-Arbeitsplatz, der in bexio, Outlook, Teams und Ihren Dateien arbeitet. Betrieben in der Schweiz.">
 <meta property="og:url" content="https://llmify.ch/">
 <meta property="og:image" content="https://llmify.ch/assets/og/kontexus-de.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
 <meta property="og:image:alt" content="Kontexus von LLMify: der KI-Arbeitsplatz aus der Schweiz.">
 <meta property="og:site_name" content="LLMify">
 <meta property="og:locale" content="de_CH">
@@ -26,11 +26,11 @@
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/Manrope-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/page.css?v=20261201n">
-<link rel="stylesheet" href="css/hero.css?v=20261201n">
-<link rel="stylesheet" href="css/hero-m4.css?v=20261201n">
-<link rel="stylesheet" href="css/hollow.css?v=20261201n">
-<link rel="stylesheet" href="css/v6.css?v=20261201n">
+<link rel="stylesheet" href="css/page.css?v=20261202b">
+<link rel="stylesheet" href="css/hero.css?v=20261202b">
+<link rel="stylesheet" href="css/hero-m4.css?v=20261202b">
+<link rel="stylesheet" href="css/hollow.css?v=20261202b">
+<link rel="stylesheet" href="css/v6.css?v=20261202b">
 <!-- Strukturierte Daten. Drei Knoten: die Website, die Firma und das Produkt,
        das sie verkauft. Die Preise spiegeln den Abschnitt #preise — wer sie dort
        ändert, muss sie hier nachziehen, sonst widerspricht die Seite sich
@@ -227,7 +227,8 @@
         "@type": "Answer",
         "text": "Sie registrieren sich auf kontexus.ch und wählen eine Stufe. Für Enterprise oder Fragen zur Einführung schreiben Sie uns."
       }
-    }
+    },
+    { "@type": "Question", "name": "Welche Aufgaben erledigt Kontexus zum Beispiel?", "acceptedAnswer": { "@type": "Answer", "text": "Einige Aufträge, wie sie Teams Kontexus geben, und die Anwendungen, mit denen es sie erledigt: «Erfassen Sie die Lieferantenrechnungen aus dem Posteingang in bexio.» Kontexus sucht die Rechnungen im Outlook-Posteingang, prüft MWST-Nummern und Wechselkurse und bereitet die Lieferantenrechnungen in bexio vor. «Sandra fragt in Teams nach dem Stand bei der Meier AG. Antworten Sie ihr mit den Angaben aus Salesforce.» Kontexus liest die Frage in Microsoft Teams, holt den Stand der Opportunity aus Salesforce und bereitet die Antwort im Teams-Kanal vor. «Bereiten Sie die Zahlen Q3 für die Verwaltungsratssitzung vor.» Kontexus berechnet die Saldenliste aus bexio, erstellt die Diagramme und baut daraus eine PowerPoint-Präsentation. «Finden Sie nächste Woche einen Termin mit dem Projektteam Meier AG.» Kontexus schlägt das Projektteam im Microsoft-Verzeichnis nach, sucht freie Zeiten im Outlook-Kalender und bereitet die Einladung in Outlook vor. «Finden Sie Stiftungen für unser Jugendprojekt im Kanton Bern.» Kontexus sucht passende Stiftungen in Fundraiso, vergleicht ihre Vergabungen und legt die Treffer als Einträge in Notion an. «Nehmen Sie die neuen Mitglieder in den Newsletter auf.» Kontexus liest die neuen Mitglieder aus Webling, gleicht sie mit der Liste in Mailchimp ab und trägt die neuen Kontakte in Mailchimp ein. «Legen Sie für Lukas die Aufgabe zur Location aus dem Protokoll in MeisterTask an.» Kontexus liest das Protokoll in OneDrive und legt die Aufgabe für Lukas im passenden MeisterTask-Projekt an. «Prüfen Sie die Meier AG im Handelsregister, bevor wir den Vertrag senden.» Kontexus liest den Eintrag im Handelsregister, prüft die MWST-Nummer im UID-Register und bereitet die Mail mit dem Vertrag in Outlook vor. «Prüfen Sie die Gesetzeszitate in unserem Memo zur Überschuldung.» Kontexus liest das Memo aus SharePoint, prüft jedes Zitat in Fedlex und trägt die Korrekturen im Word-Dokument ein. «Ergänzen Sie die neuen Leads in HubSpot mit Branche und Website.» Kontexus liest die neuen Firmen in HubSpot, sucht Branche und Website im Web und ergänzt die Einträge in HubSpot. «Erstellen Sie den Grundriss für das 2. OG nach dem Raumprogramm.» Kontexus liest das Raumprogramm aus Excel, erstellt Grundriss und Gebäudemodell als CAD-Dateien und prüft den Plan. «Vertonen Sie unsere Medienmitteilung und planen Sie einen LinkedIn-Beitrag dazu.» Kontexus vertont die Medienmitteilung mit ElevenLabs und plant den LinkedIn-Beitrag über eine Aktion in Zapier. «Tragen Sie die Anmeldungen zum Kundenanlass in Airtable ein.» Kontexus liest die Anmeldungen in Outlook, gleicht sie mit der Gästeliste in Airtable ab und trägt die neuen Gäste dort ein. «Füllen Sie das Formular zur Lieferantenregistrierung mit unseren Firmendaten aus.» Kontexus liest den eigenen Eintrag im Handelsregister und füllt das PDF-Formular mit diesen Angaben aus. Bevor Kontexus in eine Anwendung schreibt oder etwas versendet, fragt es nach, wenn Sie das so eingestellt haben." } }
   ]
 }
 </script>
@@ -494,6 +495,7 @@
         <details><summary><h3>Verschickt Kontexus etwas, ohne zu fragen?</h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><p>Nicht ohne Ihre Erlaubnis. Pro Anwendung legen Sie fest, ob Kontexus vor dem Schreiben oder Versenden nachfragt; dann wartet zum Beispiel eine E-Mail auf Ihre Freigabe.</p></details>
         <details><summary><h3>Was kostet Kontexus?</h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><p>Start kostet CHF 60, Team CHF 120 und Pro CHF 200 pro Nutzer und Monat, exkl. MwSt. Enterprise mit eigener Cloud-Instanz oder On-Premise gibt es auf Anfrage.</p></details>
         <details><summary><h3>Wie fangen wir an?</h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><p>Sie registrieren sich auf kontexus.ch und wählen eine Stufe. Für Enterprise oder Fragen zur Einführung schreiben Sie uns.</p></details>
+        <!-- faq-beispiele: start (tools/faq_beispiele.py) --><details><summary><h3>Welche Aufgaben erledigt Kontexus zum Beispiel?</h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><p>Einige Aufträge, wie sie Teams Kontexus geben, und die Anwendungen, mit denen es sie erledigt:</p><ul class="faq__list"><li>«Erfassen Sie die Lieferantenrechnungen aus dem Posteingang in bexio.» <span class="faq__apps">Kontexus sucht die Rechnungen im Outlook-Posteingang, prüft MWST-Nummern und Wechselkurse und bereitet die Lieferantenrechnungen in bexio vor.</span></li><li>«Sandra fragt in Teams nach dem Stand bei der Meier AG. Antworten Sie ihr mit den Angaben aus Salesforce.» <span class="faq__apps">Kontexus liest die Frage in Microsoft Teams, holt den Stand der Opportunity aus Salesforce und bereitet die Antwort im Teams-Kanal vor.</span></li><li>«Bereiten Sie die Zahlen Q3 für die Verwaltungsratssitzung vor.» <span class="faq__apps">Kontexus berechnet die Saldenliste aus bexio, erstellt die Diagramme und baut daraus eine PowerPoint-Präsentation.</span></li><li>«Finden Sie nächste Woche einen Termin mit dem Projektteam Meier AG.» <span class="faq__apps">Kontexus schlägt das Projektteam im Microsoft-Verzeichnis nach, sucht freie Zeiten im Outlook-Kalender und bereitet die Einladung in Outlook vor.</span></li><li>«Finden Sie Stiftungen für unser Jugendprojekt im Kanton Bern.» <span class="faq__apps">Kontexus sucht passende Stiftungen in Fundraiso, vergleicht ihre Vergabungen und legt die Treffer als Einträge in Notion an.</span></li><li>«Nehmen Sie die neuen Mitglieder in den Newsletter auf.» <span class="faq__apps">Kontexus liest die neuen Mitglieder aus Webling, gleicht sie mit der Liste in Mailchimp ab und trägt die neuen Kontakte in Mailchimp ein.</span></li><li>«Legen Sie für Lukas die Aufgabe zur Location aus dem Protokoll in MeisterTask an.» <span class="faq__apps">Kontexus liest das Protokoll in OneDrive und legt die Aufgabe für Lukas im passenden MeisterTask-Projekt an.</span></li><li>«Prüfen Sie die Meier AG im Handelsregister, bevor wir den Vertrag senden.» <span class="faq__apps">Kontexus liest den Eintrag im Handelsregister, prüft die MWST-Nummer im UID-Register und bereitet die Mail mit dem Vertrag in Outlook vor.</span></li><li>«Prüfen Sie die Gesetzeszitate in unserem Memo zur Überschuldung.» <span class="faq__apps">Kontexus liest das Memo aus SharePoint, prüft jedes Zitat in Fedlex und trägt die Korrekturen im Word-Dokument ein.</span></li><li>«Ergänzen Sie die neuen Leads in HubSpot mit Branche und Website.» <span class="faq__apps">Kontexus liest die neuen Firmen in HubSpot, sucht Branche und Website im Web und ergänzt die Einträge in HubSpot.</span></li><li>«Erstellen Sie den Grundriss für das 2. OG nach dem Raumprogramm.» <span class="faq__apps">Kontexus liest das Raumprogramm aus Excel, erstellt Grundriss und Gebäudemodell als CAD-Dateien und prüft den Plan.</span></li><li>«Vertonen Sie unsere Medienmitteilung und planen Sie einen LinkedIn-Beitrag dazu.» <span class="faq__apps">Kontexus vertont die Medienmitteilung mit ElevenLabs und plant den LinkedIn-Beitrag über eine Aktion in Zapier.</span></li><li>«Tragen Sie die Anmeldungen zum Kundenanlass in Airtable ein.» <span class="faq__apps">Kontexus liest die Anmeldungen in Outlook, gleicht sie mit der Gästeliste in Airtable ab und trägt die neuen Gäste dort ein.</span></li><li>«Füllen Sie das Formular zur Lieferantenregistrierung mit unseren Firmendaten aus.» <span class="faq__apps">Kontexus liest den eigenen Eintrag im Handelsregister und füllt das PDF-Formular mit diesen Angaben aus.</span></li></ul><p>Bevor Kontexus in eine Anwendung schreibt oder etwas versendet, fragt es nach, wenn Sie das so eingestellt haben.</p></details><!-- faq-beispiele: end -->
       </div>
     </div>
   </section>
@@ -605,9 +607,9 @@
   </dialog>
 
 <script>window.HERO_BASE = "assets/";</script>
-<script src="js/hero.js?v=20261201n"></script>
-<script src="js/stackbg.js?v=20261201n"></script>
-<script src="js/page.js?v=20261201n"></script>
-<script src="js/v6.js?v=20261201n"></script>
+<script src="js/hero.js?v=20261202b"></script>
+<script src="js/stackbg.js?v=20261202b"></script>
+<script src="js/page.js?v=20261202b"></script>
+<script src="js/v6.js?v=20261202b"></script>
 </body>
 </html>
