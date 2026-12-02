@@ -3,8 +3,13 @@
 Das Bild, das LinkedIn, Slack, WhatsApp, Mail-Programme und Suchmaschinen zeigen, wenn
 jemand einen Link auf llmify.ch teilt. 1200 × 630 Pixel, eine Fassung pro Sprache:
 
-- `assets/og-image.png` (Deutsch, auch für die NPO-Seite)
-- `assets/og-image-fr.png`, `assets/og-image-it.png`, `assets/og-image-en.png`
+- `assets/og/kontexus-de.png` (Deutsch, auch für die NPO-Seite)
+- `assets/og/kontexus-fr.png`, `assets/og/kontexus-it.png`, `assets/og/kontexus-en.png`
+
+`assets/og-image.png` ist eine Kopie der deutschen Fassung für alte Verweise von aussen.
+LinkedIn und andere speichern ein Vorschaubild unter seiner Adresse: wer das Bild ändert,
+gibt ihm einen neuen Dateinamen (z. B. `kontexus-de-2.png`) und passt die Verweise an
+(`index.html` zweimal, `npo/index.html`, `tools/i18n.py`).
 
 Die Vorlage ist `og.html` in diesem Ordner, die Sprache kommt über `?lang=fr|it|en`.
 `tools/i18n.py` setzt auf den Sprachseiten das passende Bild.
@@ -20,7 +25,7 @@ Lokalen Server im Wurzelverzeichnis starten (`python3 -m http.server 8000`), dan
 ```bash
 C="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 for l in de fr it en; do
-  f=assets/og-image.png; [ $l != de ] && f=assets/og-image-$l.png
+  f=assets/og/kontexus-$l.png
   "$C" --headless=new --hide-scrollbars --force-device-scale-factor=1 \
     --window-size=1200,630 --virtual-time-budget=4000 \
     --screenshot="$PWD/$f" "http://localhost:8000/tools/og/og.html?lang=$l"
