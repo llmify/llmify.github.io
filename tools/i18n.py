@@ -310,6 +310,9 @@ def main():
         html = html.replace('<meta property="og:locale" content="de_CH">', '<meta property="og:locale" content="' + cfg['og_locale'] + '">', 1)
         # the FAQ belongs to this page, not to the German one
         html = html.replace('"@id": "' + SITE + '#faq"', '"@id": "' + page_url + '#faq"')
+        # the social preview image in this language (tools/og/)
+        html = html.replace('<meta property="og:image" content="' + SITE + 'assets/og-image.png">',
+                            '<meta property="og:image" content="' + SITE + 'assets/og-image-' + lang + '.png">', 1)
         # inLanguage in the JSON-LD: a language tag, not text, so T does not reach it
         html = html.replace('"inLanguage": "de-CH"', '"inLanguage": "' + cfg['html_lang'] + '"')
         # the NPO page has its own language versions (tools/i18n_npo.py)

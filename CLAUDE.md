@@ -31,6 +31,7 @@ assets/fonts/      Inter und Space Grotesk, selbst gehostet; Manrope für die Ap
 css/styles.css     Das frühere Design-System, nur noch für 404.html.
 tools/i18n.py      Erzeugt en/ fr/ it/ aus index.html.
 tools/i18n/        strings_fr|it|en.json: Übersetzungen für Hero, Blöcke und hero.js.
+tools/og/          Vorlage des Vorschaubilds (og:image) und wie man es neu erzeugt.
 tools/check_i18n.py  Meldet deutschen Text auf den übersetzten Seiten.
 npo/index.html     Seite für NPOs, Deutsch, in sich geschlossen (CSS und Skript in der Seite).
 tools/i18n_npo.py  Erzeugt fr/npo/, it/npo/ und en/npo/ aus npo/index.html.
