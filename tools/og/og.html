@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<!-- The social preview image (og:image), 1200 x 630. Rendered by a screenshot of this
+     page at exactly that size: tools/og/README.md. ?lang=fr|it|en for the other languages.
+     Everything that matters sits in the middle 630 px, because many apps crop the
+     preview to a square. No ETH mark: the ETH label belongs to the company, never to
+     advertising for the product. -->
+<style>
+@font-face { font-family: "Space Grotesk"; src: url("../../assets/fonts/SpaceGrotesk-latin.woff2") format("woff2"); font-weight: 300 700; }
+@font-face { font-family: "Inter"; src: url("../../assets/fonts/Inter-latin.woff2") format("woff2"); font-weight: 100 900; }
+html, body { margin: 0; }
+body { width: 1200px; height: 630px; overflow: hidden; background: #f7f7f5; font-family: Inter, system-ui, sans-serif; position: relative; }
+/* the faint tile wall of the hero, a few app tiles in it */
+.wall { position: absolute; left: -5px; top: -35px; display: grid; grid-template-columns: repeat(12, 88px); grid-auto-rows: 88px; gap: 14px; }
+.t { border-radius: 22%; background: rgba(255,255,255,.55); box-shadow: inset 0 0 0 1px rgba(20,24,34,.05); display: grid; place-items: center; overflow: hidden; }
+.t img { width: 60%; height: 60%; object-fit: contain; opacity: .9; }
+.t.sq img { width: 100%; height: 100%; }
+.t.app { background: #fff; box-shadow: inset 0 0 0 1px rgba(20,24,34,.06), 0 10px 22px -14px rgba(20,24,34,.35); }
+.t.lit { box-shadow: 0 0 0 2px #3674d9, 0 0 0 7px rgba(54,116,217,.13), 0 12px 24px -14px rgba(54,116,217,.6); }
+.t.flag { background: #ff0000; }
+.t.flag svg { width: 56%; height: 56%; }
+.mid { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 600px; text-align: center; }
+.logo { width: 300px; display: block; margin: 0 auto 26px; }
+h1 { font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 64px; line-height: 1.04; letter-spacing: -0.03em; margin: 0; color: #15171c; }
+h1 span { display: block; background: linear-gradient(90deg, #3674d9, #6b9fff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ch { margin-top: 26px; display: inline-flex; align-items: center; gap: 10px; font-size: 21px; color: #5b6270; }
+.ch i { width: 22px; height: 22px; border-radius: 4px; background: #ff0000; display: grid; place-items: center; }
+.ch i svg { width: 15px; height: 15px; }
+</style></head>
+<body>
+<div class="wall" id="wall"></div>
+<div class="mid">
+<svg class="logo" viewBox="-327.798 -86.53 504.823 112.16" role="img" aria-label="Kontexus">
+              <defs>
+                <linearGradient id="kxgrad-hero" gradientUnits="userSpaceOnUse" x1="-36" y1="-36" x2="36" y2="36">
+                  <stop offset="0" stop-color="#6B9FFF"/><stop offset="1" stop-color="#6BA5F2"/>
+                </linearGradient>
+                <radialGradient id="kxglow-hero"><stop offset="0" stop-color="#6B9FFF" stop-opacity="0.45"/><stop offset="1" stop-color="#6B9FFF" stop-opacity="0"/></radialGradient>
+              </defs>
+              <g transform="translate(0,-30.45) scale(1.28)">
+                <circle class="kx-glow" cx="0" cy="0" r="26" fill="url(#kxglow-hero)"/>
+              </g>
+              <g class="kx-word"><path fill="#2A2A2A" transform="translate(-322.06,0)" d="M19.467 -16.051V-33.551H21.675L39.622 -54.59H56.448L32.837 -27.236H29.423ZM6.263 0V-72.754H20.808V0ZM40.344 0 23.905 -23.987 33.629 -34.31 57.509 0ZM87.117 1.068Q78.917 1.068 72.924 -2.46Q66.931 -5.989 63.69 -12.324Q60.448 -18.658 60.448 -27.057Q60.448 -35.524 63.69 -41.87Q66.931 -48.216 72.924 -51.745Q78.917 -55.273 87.117 -55.273Q95.339 -55.273 101.317 -51.745Q107.296 -48.216 110.537 -41.87Q113.779 -35.524 113.779 -27.057Q113.779 -18.658 110.537 -12.324Q107.296 -5.989 101.317 -2.46Q95.339 1.068 87.117 1.068ZM87.117 -10.397Q91.053 -10.397 93.697 -12.581Q96.341 -14.765 97.661 -18.549Q98.981 -22.334 98.981 -27.109Q98.981 -31.932 97.661 -35.701Q96.341 -39.469 93.697 -41.639Q91.053 -43.808 87.117 -43.808Q83.178 -43.808 80.544 -41.639Q77.909 -39.469 76.589 -35.712Q75.269 -31.955 75.269 -27.109Q75.269 -22.334 76.589 -18.549Q77.909 -14.765 80.544 -12.581Q83.178 -10.397 87.117 -10.397ZM137.095 -31.626V0H122.55V-54.59H136.287L136.517 -40.969H135.633Q137.786 -47.811 142.167 -51.542Q146.548 -55.273 153.449 -55.273Q159.123 -55.273 163.338 -52.808Q167.553 -50.344 169.885 -45.739Q172.218 -41.135 172.218 -34.72V0H157.673V-32.198Q157.673 -37.305 155.038 -40.208Q152.403 -43.111 147.753 -43.111Q144.651 -43.111 142.239 -41.752Q139.827 -40.393 138.461 -37.835Q137.095 -35.276 137.095 -31.626ZM210.29 -54.59V-43.492H177.971V-54.59ZM185.5 -67.578H200.045V-15.949Q200.045 -13.324 201.21 -12.08Q202.375 -10.837 205.038 -10.837Q205.894 -10.837 207.396 -11.045Q208.897 -11.253 209.686 -11.448L211.778 -0.526Q209.347 0.195 206.953 0.478Q204.558 0.761 202.357 0.761Q194.162 0.761 189.831 -3.22Q185.5 -7.202 185.5 -14.669ZM242.99 1.068Q234.639 1.068 228.59 -2.357Q222.542 -5.782 219.299 -12.08Q216.056 -18.379 216.056 -27.011Q216.056 -35.435 219.277 -41.793Q222.499 -48.151 228.391 -51.712Q234.283 -55.273 242.25 -55.273Q247.581 -55.273 252.219 -53.574Q256.857 -51.874 260.365 -48.442Q263.872 -45.011 265.845 -39.812Q267.818 -34.613 267.818 -27.59V-23.487H222.064V-32.672H260.722L253.924 -30.197Q253.924 -34.479 252.615 -37.642Q251.307 -40.806 248.738 -42.552Q246.17 -44.298 242.353 -44.298Q238.537 -44.298 235.877 -42.529Q233.217 -40.76 231.828 -37.734Q230.439 -34.708 230.439 -30.861V-24.399Q230.439 -19.641 232.033 -16.403Q233.627 -13.164 236.517 -11.536Q239.406 -9.908 243.22 -9.908Q245.795 -9.908 247.9 -10.641Q250.005 -11.374 251.52 -12.813Q253.036 -14.252 253.828 -16.361L266.991 -13.914Q265.669 -9.398 262.409 -6.026Q259.148 -2.655 254.24 -0.793Q249.331 1.068 242.99 1.068Z"/></g>
+              <g class="kx-word"><path fill="#2A2A2A" transform="translate(52.03,0)" d="M25.054 0.684Q19.407 0.684 15.167 -1.781Q10.927 -4.246 8.595 -8.862Q6.263 -13.478 6.263 -19.87V-54.59H20.808V-22.391Q20.808 -17.285 23.454 -14.382Q26.1 -11.479 30.75 -11.479Q33.879 -11.479 36.266 -12.838Q38.654 -14.197 40.02 -16.78Q41.385 -19.362 41.385 -22.964V-54.59H55.953V0H42.194L41.987 -13.621H42.847Q40.671 -6.733 36.267 -3.025Q31.864 0.684 25.054 0.684ZM88.61 1.068Q82.035 1.068 76.965 -0.814Q71.895 -2.696 68.687 -6.269Q65.479 -9.841 64.528 -14.892L78.09 -17.231Q79.158 -13.413 81.847 -11.508Q84.537 -9.602 89.031 -9.602Q93.24 -9.602 95.687 -11.214Q98.134 -12.826 98.134 -15.288Q98.134 -17.445 96.403 -18.82Q94.672 -20.194 91.06 -20.94L81.667 -22.881Q73.778 -24.509 69.88 -28.377Q65.981 -32.245 65.981 -38.37Q65.981 -43.602 68.838 -47.386Q71.695 -51.169 76.831 -53.221Q81.967 -55.273 88.841 -55.273Q95.312 -55.273 100.033 -53.485Q104.755 -51.697 107.661 -48.445Q110.568 -45.192 111.581 -40.739L98.67 -38.454Q97.806 -41.254 95.44 -43.038Q93.074 -44.821 89.071 -44.821Q85.433 -44.821 82.977 -43.288Q80.52 -41.755 80.52 -39.244Q80.52 -37.176 82.108 -35.747Q83.696 -34.318 87.574 -33.506L97.356 -31.553Q105.27 -29.951 109.133 -26.303Q112.995 -22.655 112.995 -16.807Q112.995 -11.451 109.871 -7.431Q106.746 -3.41 101.252 -1.171Q95.758 1.068 88.61 1.068Z"/></g>
+              <g transform="translate(0,-30.45) scale(1.28)">
+                <g stroke="url(#kxgrad-hero)" stroke-width="9.67" stroke-linecap="round" fill="none">
+                  <line class="kx-arm" x1="15.322" y1="-15.322" x2="27.542" y2="-27.542"/>
+                  <line class="kx-arm" x1="15.322" y1="15.322" x2="27.542" y2="27.542"/>
+                  <line class="kx-arm" x1="-15.322" y1="15.322" x2="-27.542" y2="27.542"/>
+                  <line class="kx-arm" x1="-15.322" y1="-15.322" x2="-27.542" y2="-27.542"/>
+                </g>
+                <circle class="kx-dot" cx="0" cy="0" r="8.954" fill="url(#kxgrad-hero)"/>
+              </g>
+              <g transform="translate(0,-30.45) scale(1.28)">
+                <circle class="kx-spark" data-sx="36" data-sy="-36" cx="0" cy="0" r="3.1" fill="#6B9FFF"/>
+                <circle class="kx-spark" data-sx="36" data-sy="36" cx="0" cy="0" r="3.1" fill="#6B9FFF"/>
+                <circle class="kx-spark" data-sx="-36" data-sy="36" cx="0" cy="0" r="3.1" fill="#6B9FFF"/>
+                <circle class="kx-spark" data-sx="-36" data-sy="-36" cx="0" cy="0" r="3.1" fill="#6B9FFF"/>
+              </g>
+            </svg>
+<h1 id="h1">Souveräne KI,<span>die mitarbeitet.</span></h1>
+<div class="ch"><i><svg viewBox="0 0 32 32"><path fill="#fff" d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z"/></svg></i><span id="ch">Betrieben in der Schweiz</span></div>
+</div>
+<script>
+var T = {
+  fr: ['IA souveraine,', 'qui collabore.', 'Exploité en Suisse'],
+  it: ['IA sovrana,', 'che collabora.', 'Gestito in Svizzera'],
+  en: ['Sovereign AI', 'that works with you.', 'Operated in Switzerland']
+};
+var lang = new URLSearchParams(location.search).get('lang');
+if (T[lang]) {
+  document.getElementById('h1').innerHTML = T[lang][0] + '<span>' + T[lang][1] + '</span>';
+  document.getElementById('ch').textContent = T[lang][2];
+  document.documentElement.lang = lang;
+}
+/* 12 x 7 cells; apps only at the outer edges, the middle stays empty */
+var SQ = ['bexio','mwst','xlsx','docx','zefix','hubspot','mailchimp','pptx','pdf','zapier','fedlex','webling'];
+var APPS = { '0,1':'microsoft_mail', '0,3':'bexio', '0,5':'microsoft_teams', '1,6':'xlsx', '1,0':'salesforce', '1,4':'docx',
+  '10,1':'zefix', '11,3':'microsoft_calendar', '10,5':'notion', '11,0':'mwst', '10,6':'pdf', '11,5':'hubspot', '10,3':'mailchimp', '1,2':'flag' };
+var LIT = { '0,3':1, '0,1':1, '11,0':1 };
+var w = document.getElementById('wall'), html = '';
+for (var r = 0; r < 7; r++) for (var c = 0; c < 12; c++) {
+  var k = c + ',' + r, a = APPS[k];
+  if (a === 'flag') { html += '<div class="t app flag"><svg viewBox="0 0 32 32"><path fill="#fff" d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z"/></svg></div>'; continue; }
+  /* empty tiles fade out towards the text in the middle */
+  if (!a) { var dx = (c - 5.5) / 6, dy = (r - 3) / 3.5, d = Math.min(1, Math.sqrt(dx * dx + dy * dy)); html += '<div class="t" style="opacity:' + Math.max(0, (d - .45) / .55).toFixed(2) + '"></div>'; continue; }
+  var ext = ['mwst','zefix','fedlex','xlsx','docx','pptx','pdf'].indexOf(a) >= 0 ? '.png' : '.svg';
+  if (['mwst','zefix','xlsx','docx','pptx','pdf'].indexOf(a) >= 0) ext = '.svg';
+  html += '<div class="t app' + (SQ.indexOf(a) >= 0 ? ' sq' : '') + (LIT[k] ? ' lit' : '') + '"><img src="../../assets/icons-hd/' + a + ext + '" alt=""></div>';
+}
+w.innerHTML = html;
+</script>
+</body></html>

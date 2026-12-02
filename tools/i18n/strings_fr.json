@@ -297,7 +297,6 @@
  "Start kostet CHF 60, Team CHF 120 und Pro CHF 200 pro Nutzer und Monat, exkl. MwSt. Enterprise mit eigener Cloud-Instanz oder On-Premise gibt es auf Anfrage.": "Start coûte CHF 60, Team CHF 120 et Pro CHF 200 par utilisateur et par mois, hors TVA. Enterprise avec instance cloud dédiée ou on-premise est disponible sur demande.",
  "Preise ansehen": "Voir les tarifs",
  "Kontexus: Schweizer KI, die in Ihren Anwendungen arbeitet | LLMify": "Kontexus : l’IA suisse qui travaille dans vos applications | LLMify",
- "Kontexus ist Schweizer KI für Ihr Büro: ein KI-Arbeitsplatz, der in bexio, Outlook, Teams und Ihren Dateien arbeitet und vor jeder Änderung Ihre Freigabe einholt. Betrieben in der Schweiz.": "Kontexus est une IA suisse pour votre bureau : un poste de travail IA qui travaille dans bexio, Outlook, Teams et vos fichiers et demande votre validation avant chaque modification. Exploité en Suisse.",
  "Ihr KI-Arbeitsplatz aus der Schweiz, direkt in Ihren Anwendungen.": "Votre poste de travail IA suisse, directement dans vos applications.",
  "Für den Einstieg und gelegentliche Nutzung.": "Pour débuter et pour un usage occasionnel.",
  "Für die tägliche Arbeit.": "Pour le travail quotidien.",
@@ -307,5 +306,6 @@
  "Anbindung an Kontexus": "Connexion d’une application à Kontexus",
  "Nicht ohne Ihre Erlaubnis. Pro Anwendung legen Sie fest, ob Kontexus vor dem Schreiben oder Versenden nachfragt; dann wartet zum Beispiel eine E-Mail auf Ihre Freigabe.": "Pas sans votre autorisation. Pour chaque application, vous définissez si Kontexus demande avant d'écrire ou d'envoyer quelque chose ; un e-mail, par exemple, attend alors votre validation.",
  "Unsere eigenen Anschlüsse lesen ohne Rückfrage, Dienste anderer Anbieter fragen auch beim Lesen zuerst. Was in eine Anwendung schreibt oder etwas versendet, wartet auf Sie.": "Nos propres connexions lisent sans validation ; les services d'autres fournisseurs demandent votre accord même pour lire. Toute écriture dans une application et tout envoi attendent votre accord.",
- "29 neue Kontakte, Bestätigung ausstehend, mit Bestätigungsmail, wartet auf Freigabe": "29 nouveaux contacts, confirmation en attente, avec e-mail de confirmation, en attente de validation"
+ "29 neue Kontakte, Bestätigung ausstehend, mit Bestätigungsmail, wartet auf Freigabe": "29 nouveaux contacts, confirmation en attente, avec e-mail de confirmation, en attente de validation",
+ "Kontexus ist Schweizer KI für Ihr Büro: ein KI-Arbeitsplatz, der in bexio, Outlook, Teams und Ihren Dateien arbeitet. Betrieben in der Schweiz.": "Kontexus est une IA suisse pour votre bureau : un poste de travail IA qui travaille dans bexio, Outlook, Teams et vos fichiers. Exploité en Suisse."
 }
