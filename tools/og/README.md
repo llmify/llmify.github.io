@@ -1,7 +1,8 @@
 # Vorschaubild (og:image)
 
 Das Bild, das LinkedIn, Slack, WhatsApp, Mail-Programme und Suchmaschinen zeigen, wenn
-jemand einen Link auf llmify.ch teilt. 1200 × 630 Pixel, eine Fassung pro Sprache:
+jemand einen Link auf llmify.ch teilt. 1200 × 630 Pixel Layout, mit doppelter Auflösung
+gespeichert (2400 × 1260), damit es auf hochauflösenden Bildschirmen scharf ist. Eine Fassung pro Sprache:
 
 - `assets/og/kontexus-de.png` (Deutsch, auch für die NPO-Seite)
 - `assets/og/kontexus-fr.png`, `assets/og/kontexus-it.png`, `assets/og/kontexus-en.png`
@@ -26,7 +27,7 @@ Lokalen Server im Wurzelverzeichnis starten (`python3 -m http.server 8000`), dan
 C="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 for l in de fr it en; do
   f=assets/og/kontexus-$l.png
-  "$C" --headless=new --hide-scrollbars --force-device-scale-factor=1 \
+  "$C" --headless=new --hide-scrollbars --force-device-scale-factor=2 \
     --window-size=1200,630 --virtual-time-budget=4000 \
     --screenshot="$PWD/$f" "http://localhost:8000/tools/og/og.html?lang=$l"
 done

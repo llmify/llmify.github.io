@@ -32,6 +32,7 @@ css/styles.css     Das frühere Design-System, nur noch für 404.html.
 tools/i18n.py      Erzeugt en/ fr/ it/ aus index.html.
 tools/i18n/        strings_fr|it|en.json: Übersetzungen für Hero, Blöcke und hero.js.
 tools/og/          Vorlage des Vorschaubilds (og:image) und wie man es neu erzeugt.
+tools/faq_beispiele.py  Schreibt die Fälle aus js/hero.js als Liste in die FAQ (sichtbar und im JSON-LD).
 tools/check_i18n.py  Meldet deutschen Text auf den übersetzten Seiten.
 npo/index.html     Seite für NPOs, Deutsch, in sich geschlossen (CSS und Skript in der Seite).
 tools/i18n_npo.py  Erzeugt fr/npo/, it/npo/ und en/npo/ aus npo/index.html.
@@ -113,7 +114,7 @@ Bearbeiten nicht kaputtmachen darf:
   Einträge und es entsteht ein Mischsatz. Bis August 2026 stand in der
   französischen Fassung «in der Cloud suisse», weil dieser Eintrag fehlte.
 
-Die Fälle des Heros stehen als `CASES` in `js/hero.js`, auf Deutsch. Die
+Die Fälle des Heros stehen als `CASES` in `js/hero.js`, auf Deutsch. Weil der Hero sie per JavaScript baut und die Crawler der KI-Assistenten meist kein JavaScript ausführen, stehen sie zusätzlich als FAQ-Eintrag «Welche Aufgaben erledigt Kontexus zum Beispiel?» im HTML. Nach einer Änderung an `CASES`: `python3 tools/faq_beispiele.py`, dann `python3 tools/i18n.py`. Die
 übersetzte Seite bekommt ihre Tabelle aus `tools/i18n/` als `window.HERO_I18N`
 mit, und `hero.js` übersetzt damit (`?i18ndump` in der Adresse listet alle
 Texte des Skripts). Ein Text, der dort fehlt, bleibt still deutsch, und
