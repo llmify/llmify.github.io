@@ -36,7 +36,8 @@
        damit sie von Änderungen an der Startseite unabhängig bleibt. -->
   <!-- Strukturierte Daten. Preis und Texte spiegeln die Seite: wer sie dort
        ändert, zieht sie hier nach. Firma und Produkt sind auf der Startseite
-       beschrieben und werden hier über ihre @id genannt. -->
+       beschrieben und werden hier über ihre @id genannt. primaryImageOfPage ist
+       das quadratische Vorschaubild für Google (tools/og/README.md). -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -62,6 +63,12 @@
         },
         "publisher": {
           "@id": "https://llmify.ch/#organization"
+        },
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://llmify.ch/assets/og/kontexus-fr-quadrat.png",
+          "width": 1200,
+          "height": 1200
         },
         "audience": {
           "@type": "Audience",
