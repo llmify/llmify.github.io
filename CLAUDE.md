@@ -151,9 +151,10 @@ Weiterleitung auf die Startseite wertet Google ohnehin als soft 404.
 
 ## Strukturierte Daten
 
-Der `@graph` im Kopf von `index.html` hat drei Knoten: `WebSite`,
-`Organization` (`#organization`) und die `SoftwareApplication` Kontexus
-(`#kontexus`). Die Unterseiten hängen sich per `@id` daran, statt eine eigene
+Der `@graph` im Kopf von `index.html` hat vier Knoten: `WebSite`, `WebPage`
+(`#webpage`, trägt das quadratische Vorschaubild für Google, siehe
+`tools/og/README.md`), `Organization` (`#organization`) und die
+`SoftwareApplication` Kontexus (`#kontexus`). Die Unterseiten hängen sich per `@id` daran, statt eine eigene
 Firma zu behaupten.
 
 Daneben steht ein zweiter Block, `FAQPage`, mit den acht Fragen aus `#faq`,

@@ -31,14 +31,19 @@
 <link rel="stylesheet" href="css/hero-m4.css?v=20261203u">
 <link rel="stylesheet" href="css/hollow.css?v=20261203u">
 <link rel="stylesheet" href="css/v6.css?v=20261203u">
-<!-- Strukturierte Daten. Drei Knoten: die Website, die Firma und das Produkt,
-       das sie verkauft. Die Preise spiegeln den Abschnitt #preise — wer sie dort
+<!-- Strukturierte Daten. Vier Knoten: die Website, diese Seite, die Firma und
+       das Produkt, das sie verkauft. Die Preise spiegeln den Abschnitt #preise — wer sie dort
        ändert, muss sie hier nachziehen, sonst widerspricht die Seite sich
        selbst und Google wertet das ab.
 
        Das "url" der SoftwareApplication zeigt auf #produkt, weil unter
        kontexus.ch die Anmeldemaske der Anwendung liegt und keine
        Beschreibung. Sobald es dort eine Produktseite gibt, gehört es zurück.
+
+       Das Vorschaubild steht zweimal: breit (1200 x 630, für LinkedIn und
+       andere, wie og:image) und quadratisch. Google zeigt neben dem Suchergebnis
+       ein kleines Quadrat und verkleinert das breite Bild darin bis zur
+       Unlesbarkeit; primaryImageOfPage nennt ihm deshalb das quadratische.
 
        Keine Kommentare im Block selbst: JSON-LD ist striktes JSON. -->
   <script type="application/ld+json">
@@ -54,13 +59,26 @@
         "publisher": { "@id": "https://llmify.ch/#organization" }
       },
       {
+        "@type": "WebPage",
+        "@id": "https://llmify.ch/#webpage", "url": "https://llmify.ch/",
+        "inLanguage": "de-CH",
+        "isPartOf": { "@id": "https://llmify.ch/#website" },
+        "about": { "@id": "https://llmify.ch/#kontexus" },
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://llmify.ch/assets/og/kontexus-de-quadrat.png",
+          "width": 1200,
+          "height": 1200
+        }
+      },
+      {
         "@type": ["Organization", "Corporation"],
         "@id": "https://llmify.ch/#organization",
         "name": "LLMify AG",
         "legalName": "LLMify AG",
         "url": "https://llmify.ch/",
         "logo": "https://llmify.ch/assets/full_logo_black.png",
-        "image": "https://llmify.ch/assets/og/kontexus-de-2.png",
+        "image": ["https://llmify.ch/assets/og/kontexus-de-quadrat.png", "https://llmify.ch/assets/og/kontexus-de-2.png"],
         "email": "axel@llmify.ch",
         "description": "LLMify AG baut und betreibt Kontexus, den KI-Arbeitsplatz für Schweizer Unternehmen. Sitz in Cham (Zug), Start-up der ETH Zürich.",
         "foundingDate": "2025-03-19",
@@ -108,6 +126,7 @@
         "installUrl": "https://kontexus.ch",
         "sameAs": ["https://kontexus.ch"],
         "inLanguage": "de-CH",
+        "image": ["https://llmify.ch/assets/og/kontexus-de-quadrat.png", "https://llmify.ch/assets/og/kontexus-de-2.png"],
         "description": "KI-Arbeitsplatz, betrieben in der Schweiz: ein Agent, der produktiv auf Ihren Dateien arbeitet und an Ihre Schweizer Anwendungen angebunden ist.",
         "publisher": { "@id": "https://llmify.ch/#organization" },
         "provider": { "@id": "https://llmify.ch/#organization" },

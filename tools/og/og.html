@@ -2,6 +2,8 @@
 <html lang="de"><head><meta charset="utf-8">
 <!-- The social preview image (og:image), 1200 x 630. Rendered by a screenshot of this
      page at exactly that size: tools/og/README.md. ?lang=fr|it|en for the other languages.
+     ?fmt=square gives the 1200 x 1200 version for Google, which shows its thumbnail
+     next to a search result as a small square and shrinks the wide image to fit.
      Everything that matters sits in the middle 630 px, because many apps crop the
      preview to a square. No ETH mark: the ETH label belongs to the company, never to
      advertising for the product. -->
@@ -26,6 +28,14 @@ h1 span { display: block; background: linear-gradient(90deg, #3674d9, #6b9fff); 
 .ch { margin-top: 28px; display: inline-flex; align-items: center; gap: 12px; font-size: 28px; font-weight: 500; color: #3d434f; }
 .ch i { width: 30px; height: 30px; border-radius: 5px; background: #ff0000; display: grid; place-items: center; }
 .ch i svg { width: 100%; height: 100%; }
+/* square: tiles only along the border, logo and headline as large as the inner area allows */
+.square body { height: 1200px; }
+.square .wall { left: -9px; top: -9px; }
+.square .mid { width: 1000px; }
+.square .logo { width: 560px; margin-bottom: 56px; }
+.square h1 { font-size: 118px; white-space: nowrap; }
+.square .ch { margin-top: 56px; gap: 20px; font-size: 50px; }
+.square .ch i { width: 54px; height: 54px; border-radius: 9px; }
 </style></head>
 <body>
 <div class="wall" id="wall"></div>
@@ -67,7 +77,8 @@ var T = {
   it: ['IA sovrana,', 'che collabora.', 'Gestito in Svizzera'],
   en: ['Sovereign AI', 'that works with you.', 'Operated in Switzerland']
 };
-var lang = new URLSearchParams(location.search).get('lang');
+var q = new URLSearchParams(location.search), lang = q.get('lang'), square = q.get('fmt') === 'square';
+if (square) document.documentElement.className = 'square';
 if (T[lang]) {
   document.getElementById('h1').innerHTML = T[lang][0] + '<span>' + T[lang][1] + '</span>';
   document.getElementById('ch').textContent = T[lang][2];
@@ -78,16 +89,29 @@ var SQ = ['bexio','mwst','xlsx','docx','zefix','hubspot','mailchimp','pptx','pdf
 var APPS = { '0,1':'microsoft_mail', '0,3':'bexio', '0,5':'microsoft_teams', '1,6':'xlsx', '1,0':'salesforce', '1,4':'docx',
   '10,1':'zefix', '11,3':'microsoft_calendar', '10,5':'notion', '11,0':'mwst', '10,6':'pdf', '11,5':'hubspot', '10,3':'mailchimp', '1,2':'flag' };
 var LIT = { '0,3':1, '0,1':1, '11,0':1 };
+/* square: 12 x 12 cells, apps in the outer ring only */
+if (square) {
+  APPS = { '0,0':'mwst', '2,0':'salesforce', '5,0':'microsoft_calendar', '8,0':'zefix', '11,0':'hubspot',
+    '0,2':'microsoft_mail', '11,2':'notion', '0,5':'flag', '11,4':'mailchimp', '0,8':'bexio', '11,7':'xlsx',
+    '11,10':'pdf', '0,11':'microsoft_teams', '3,11':'docx', '6,11':'fedlex', '9,11':'pptx' };
+  LIT = { '0,2':1, '0,8':1, '0,0':1 };
+}
+var ROWS = square ? 12 : 7;
 var w = document.getElementById('wall'), html = '';
-for (var r = 0; r < 7; r++) for (var c = 0; c < 12; c++) {
+for (var r = 0; r < ROWS; r++) for (var c = 0; c < 12; c++) {
   var k = c + ',' + r, a = APPS[k];
   if (a === 'flag') { html += '<div class="t app flag"><svg viewBox="0 0 32 32"><path fill="#fff" d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z"/></svg></div>'; continue; }
   /* empty tiles fade out towards the text in the middle */
-  if (!a) { var dx = (c - 5.5) / 6, dy = (r - 3) / 3.5, d = Math.min(1, Math.sqrt(dx * dx + dy * dy)); html += '<div class="t" style="opacity:' + Math.max(0, (d - .45) / .55).toFixed(2) + '"></div>'; continue; }
+  if (!a) { var dx = (c - 5.5) / 6, dy = square ? (r - 5.5) / 6 : (r - 3) / 3.5, d = Math.min(1, Math.sqrt(dx * dx + dy * dy)); html += '<div class="t" style="opacity:' + Math.max(0, (d - .45) / .55).toFixed(2) + '"></div>'; continue; }
   var ext = ['mwst','zefix','fedlex','xlsx','docx','pptx','pdf'].indexOf(a) >= 0 ? '.png' : '.svg';
   if (['mwst','zefix','xlsx','docx','pptx','pdf'].indexOf(a) >= 0) ext = '.svg';
   html += '<div class="t app' + (SQ.indexOf(a) >= 0 ? ' sq' : '') + (LIT[k] ? ' lit' : '') + '"><img src="../../assets/icons-hd/' + a + ext + '" alt=""></div>';
 }
 w.innerHTML = html;
+/* square: a headline line longer than the inner area (English) gets a smaller size, not a third line */
+if (square) document.fonts.ready.then(function () {
+  var h = document.getElementById('h1'), fs = 118;
+  while (h.scrollWidth > 1000 && fs > 60) h.style.fontSize = (fs -= 2) + 'px';
+});
 </script>
 </body></html>
