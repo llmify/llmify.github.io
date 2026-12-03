@@ -537,3 +537,34 @@ main > .section:last-child { padding-bottom: var(--section); }
   .alt__cmp td:nth-of-type(1)::before { content: "Chat-Assistent: "; font-weight: 600; }
   .alt__cmp td:nth-of-type(2)::before { content: "Kontexus: "; font-weight: 600; color: var(--accent); }
 }
+
+/* topic pages (body.alt) on phones: the bar shows only the LLMify logo (hero.css and
+   v6.css, which shape the home page's bar, are not loaded here); «Anmelden» moves to the
+   footer */
+.alt .nav__logo { flex: none; }
+.alt .footer__login { display: none; }
+@media (max-width: 760px) {
+  .alt .nav__inner { gap: 12px; }
+  .alt .nav__links { display: none; }   /* only the logo: the page is read top to bottom */
+  .alt .nav__login { display: none; }
+  .alt .footer__login { display: inline; }
+}
+/* topic pages on phones: less air between sections, the fact table as label over text,
+   the cards a little tighter */
+@media (max-width: 760px) {
+  .alt .section { padding-top: 56px; }
+  .alt .alt__top { padding-top: 20px; }
+  .alt .section__head { margin-bottom: 26px; }
+  .alt__crumbs { margin-bottom: 14px; }
+  .alt__logo { margin-bottom: 14px; }
+  .alt__hero { margin-bottom: 32px; }
+  .alt__facts table, .alt__facts tbody, .alt__facts tr, .alt__facts th, .alt__facts td { display: block; width: auto; }
+  .alt__facts tr { padding: 11px 0; }
+  .alt__facts tr + tr { border-top: 1px solid var(--line-soft); }
+  .alt__facts th, .alt__facts td { padding: 0; }
+  .alt__facts tr + tr th, .alt__facts tr + tr td { border-top: 0; }
+  .alt__facts th { font-size: .8125rem; margin-bottom: 3px; }
+  .alt__grid { gap: 12px; }
+  .alt__q { padding: 18px 20px; }
+  .alt__orbit { gap: 20px; }
+}
