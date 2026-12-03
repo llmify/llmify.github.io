@@ -311,7 +311,7 @@ def main():
         # the FAQ belongs to this page, not to the German one
         html = html.replace('"@id": "' + SITE + '#faq"', '"@id": "' + page_url + '#faq"')
         # the social preview image in this language (tools/og/)
-        html = html.replace('<meta property="og:image" content="' + SITE + 'assets/og/kontexus-de.png">',
+        html = html.replace('<meta property="og:image" content="' + SITE + 'assets/og/kontexus-de-2.png">',
                             '<meta property="og:image" content="' + SITE + 'assets/og/kontexus-' + lang + '.png">', 1)
         # inLanguage in the JSON-LD: a language tag, not text, so T does not reach it
         html = html.replace('"inLanguage": "de-CH"', '"inLanguage": "' + cfg['html_lang'] + '"')
