@@ -568,3 +568,7 @@ main > .section:last-child { padding-bottom: var(--section); }
   .alt__q { padding: 18px 20px; }
   .alt__orbit { gap: 20px; }
 }
+
+/* footer: the short notice that the brands shown belong to their owners */
+.footer__marks { flex-basis: 100%; order: 10; font-size: .75rem; color: var(--faint); }
+p.footer__marks { margin: 14px 0 0; }
