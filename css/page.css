@@ -186,7 +186,7 @@ main > .section:last-child { padding-bottom: var(--section); }
 .footer__inner { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, .8fr); gap: 32px 48px; align-items: start; padding-bottom: 36px; }
 .footer__logo { height: 28px; width: auto; display: block; }
 .footer__brand p { font-size: .9rem; color: var(--muted); margin-top: 10px; }
-.footer__eth { height: 56px; width: auto; margin-top: 24px; opacity: .8; display: block; }
+.footer__eth { height: 30px; width: auto; margin-top: 22px; opacity: .8; display: block; }   /* the mark without its transparent margin (assets/eth-startup-tight.png) */
 .footer__col h4 { font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); margin-bottom: 16px; }
 .footer__col a { display: block; width: fit-content; color: var(--muted); margin-bottom: 10px; transition: color .15s ease; }
 .footer__col a:hover { color: var(--text); }
@@ -388,4 +388,152 @@ main > .section:last-child { padding-bottom: var(--section); }
 @media (min-width: 901px) {
   #produkt .cards { container-type: inline-size; }
   #produkt .card--sq { aspect-ratio: auto; min-height: calc((100cqw - 48px) / 3); }
+}
+
+/* ---------- Topic pages (chatgpt-alternative-schweiz/): the answer first, then facts ---------- */
+.alt__top { padding-top: 48px; }
+.alt__crumbs { font-size: .8125rem; color: var(--faint); margin-bottom: 22px; }
+.alt__crumbs a { color: var(--muted); }
+.alt .section__head { max-width: 760px; }
+.alt h1.section__title { font-size: clamp(2rem, 4vw, 3rem); }
+.alt__ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.alt__facts { padding: 28px 34px; max-width: 900px; }
+.alt__h2 { font-family: var(--display); font-weight: 600; font-size: 1.125rem; margin: 0 0 14px; }
+.alt__facts table { width: 100%; border-collapse: collapse; font-size: .9375rem; line-height: 1.5; }
+.alt__facts th { text-align: left; vertical-align: top; width: 9.5em; padding: 11px 18px 11px 0; font-weight: 600; color: var(--text); }
+.alt__facts td { padding: 11px 0; color: var(--muted); }
+.alt__facts tr + tr th, .alt__facts tr + tr td { border-top: 1px solid var(--line-soft); }
+.alt__stand { margin: 14px 0 0; font-size: .8125rem; color: var(--faint); }
+.alt__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.alt__grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.alt__q { padding: 24px 26px; }
+.alt__q h3 { font-family: var(--display); font-weight: 600; font-size: 1.0625rem; margin: 0 0 8px; }
+.alt__q p { margin: 0; color: var(--muted); line-height: 1.55; }
+.alt__note { margin-top: 18px; color: var(--muted); }
+.alt__examples { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; max-width: 760px; }
+.alt__examples li { color: var(--muted); line-height: 1.55; padding-left: 16px; border-left: 2px solid var(--line-soft); }
+.alt__examples b { display: block; font-weight: 600; color: var(--text); }
+.alt .ptile:hover { --y: 0px; box-shadow: var(--card-shadow); }
+.alt .ptile:hover::before { opacity: 0; }
+@media (max-width: 900px) { .alt__grid, .alt__grid--3 { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .alt__facts { padding: 22px 20px; } .alt__facts th { width: 7.5em; } .alt__top { padding-top: 28px; } }
+
+/* topic page: the visual layer (app tiles as on the home page) */
+.alt__hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 48px; align-items: center; margin-bottom: 48px; }
+.alt__hero .section__head { margin: 0; }
+.alt__art { display: grid; grid-template-columns: repeat(3, 72px); gap: 14px; }
+.alt__art .atile { width: 72px; height: 72px; }
+.atile { position: relative; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 22%; background: #fff; overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(20,24,34,.07), 0 8px 18px -12px rgba(20,24,34,.35); }
+.atile img { width: 62%; height: 62%; object-fit: contain; }
+.atile--sq img { width: 100%; height: 100%; }
+.atile.is-lit { box-shadow: 0 0 0 2px var(--accent), 0 0 0 6px rgba(54,116,217,.12), 0 10px 20px -12px rgba(54,116,217,.55); }
+.atile--flag { background: #ff0000; }
+.atile--flag svg { width: 100%; height: 100%; }   /* the cross spans 20 of 32 units, as on the flag */
+.alt__groups { display: grid; gap: 30px; }
+.alt__group h3 { font-family: var(--display); font-weight: 600; font-size: 1rem; margin: 0 0 14px; }
+.alt__apps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 18px 14px; }
+.alt__apps li { width: 84px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; font-size: .75rem; line-height: 1.3; color: var(--muted); }
+.alt__exs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.alt__ex { padding: 22px 24px; }
+.alt__ask { margin: 0 0 14px; padding: 12px 14px; border-radius: 14px; background: #f1f1f1; font-size: .9375rem; line-height: 1.45; color: var(--text);
+  /* room for two lines in every card, so the steps of cards side by side start at the same height */
+  min-height: calc(2 * 1.45em + 24px); display: flex; align-items: center; }
+@media (max-width: 900px) { .alt__ask { min-height: 0; } }
+.alt__ex ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+.alt__ex li { display: flex; align-items: center; gap: 10px; font-size: .875rem; color: var(--muted); }
+.alt__ex li img { flex: none; border-radius: 6px; }
+.alt__q b { color: var(--text); }
+@media (max-width: 900px) {
+  .alt__hero { grid-template-columns: 1fr; gap: 28px; }
+  .alt__art { grid-template-columns: repeat(9, 1fr); gap: 8px; max-width: 520px; }
+  .alt__art .atile { width: 100%; height: auto; aspect-ratio: 1; }
+  .alt__exs { grid-template-columns: 1fr; }
+}
+.atile--plus { background: transparent; box-shadow: none; border: 1.5px dashed rgba(54,116,217,.45); color: var(--accent); text-decoration: none; }
+.atile--plus svg { width: 40%; height: 40%; }
+.atile--plus:hover { background: rgba(54,116,217,.06); }
+.alt__apps li:has(.atile--plus) span { color: var(--accent); }
+
+/* the connections circling the Kontexus X: two rings that turn slowly in opposite
+   directions, the tiles staying upright. Sizes follow the box (container units). */
+.alt__orbit { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 48px; align-items: center; }
+.orb { position: relative; width: 100%; max-width: 520px; aspect-ratio: 1; container-type: inline-size; justify-self: center; }
+.orb::before, .orb::after { content: ""; position: absolute; left: 50%; top: 50%; border-radius: 50%; transform: translate(-50%, -50%); border: 1px dashed rgba(54,116,217,.22); }
+.orb::before { width: 56cqw; height: 56cqw; }
+.orb::after { width: 88cqw; height: 88cqw; }
+.orb__ring { position: absolute; inset: 0; animation: orbspin 120s linear infinite; }
+.orb__ring--out { animation-duration: 180s; animation-direction: reverse; }
+.orb__t { position: absolute; left: 50%; top: 50%; --R: 28cqw;
+  transform: translate(-50%, -50%) rotate(var(--a)) translateX(var(--R)) rotate(calc(-1 * var(--a))); }
+.orb__ring--out .orb__t { --R: 44cqw; }
+.orb__t > .atile { width: 10.5cqw; height: 10.5cqw; animation: orbspin 120s linear infinite reverse; }
+.orb__ring--out .orb__t > .atile { width: 9cqw; height: 9cqw; animation-duration: 180s; animation-direction: normal; }
+.orb__core { position: absolute; left: 50%; top: 50%; width: 30cqw; height: 30cqw; transform: translate(-50%, -50%); display: grid; place-items: center;
+  border-radius: 50%; }
+.orb__x { width: 62%; height: 62%; }
+@keyframes orbspin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .orb__ring, .orb__t > .atile { animation: none !important; } }
+.alt__list { display: grid; gap: 18px; }
+.alt__list p { margin: 0; color: var(--muted); line-height: 1.55; }
+@media (max-width: 900px) { .alt__orbit { grid-template-columns: 1fr; gap: 28px; } .orb { max-width: 420px; } }
+.alt__logo { display: block; width: 200px; height: auto; margin: 0 0 22px; }
+@media (max-width: 760px) { .alt__logo { width: 170px; } }
+/* in the circle the dashed «+» tiles sit on the rings: give them the page ground so the
+   ring line does not show through */
+.orb .atile--plus { background: var(--bg); }
+/* the X in the circle pulses like the X at work on the home page (kxFlare/kxCore in
+   hero.css): the arms move out along their diagonal, the core swells, then both rest */
+.orb__arm { animation: orbFlare 2.4s cubic-bezier(.65,0,.35,1) infinite; }
+.orb__dot { transform-box: fill-box; transform-origin: center; animation: orbCore 2.4s cubic-bezier(.65,0,.35,1) infinite; }
+@keyframes orbFlare { 0%, 65%, 100% { transform: translate(0, 0); } 32% { transform: translate(var(--ox), var(--oy)); } }
+@keyframes orbCore { 0%, 65%, 100% { transform: scale(1); } 32% { transform: scale(1.25); } }
+@media (prefers-reduced-motion: reduce) { .orb__arm, .orb__dot { animation: none; } }
+
+/* topic page, top right: a small Kontexus window instead of the app tiles (the circle
+   further down shows the apps): a request, three steps, an approval card. The parts appear
+   one after the other once; with reduced motion they are simply there. */
+.alt__win { width: 380px; background: #fff; border: 1px solid var(--tile-line); border-radius: 18px; overflow: hidden;
+  box-shadow: 0 24px 48px -28px rgba(20,24,34,.35); }
+.alt__bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--line-soft); background: #fafafa; }
+.alt__bar i { width: 9px; height: 9px; border-radius: 50%; background: #e2e2e2; }
+.alt__bar span { margin-left: auto; margin-right: auto; font-size: .75rem; color: var(--faint); transform: translateX(-12px); }
+.alt__body { padding: 18px; display: grid; gap: 14px; }
+.alt__req { margin: 0 0 0 auto; max-width: 88%; padding: 10px 13px; border-radius: 14px; background: #f1f1f1; font-size: .875rem; line-height: 1.45; color: var(--text); }
+.alt__steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+.alt__steps li { display: flex; align-items: center; gap: 10px; font-size: .8125rem; color: var(--muted); }
+.alt__steps img { border-radius: 5px; flex: none; }
+.alt__ask2 { border: 1px solid var(--line); border-radius: 14px; padding: 12px; display: grid; gap: 12px; }
+.alt__askh { display: flex; gap: 10px; align-items: flex-start; }
+.alt__askh img { border-radius: 6px; flex: none; }
+.alt__askh b { display: block; font-size: .8125rem; font-weight: 600; color: var(--text); }
+.alt__askh span { display: block; font-size: .75rem; color: var(--muted); margin-top: 2px; }
+.alt__askb { display: flex; justify-content: flex-end; gap: 8px; }
+.alt__askb span { font-size: .75rem; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); color: var(--text); }
+.alt__askb .is-go { background: var(--text); border-color: var(--text); color: #fff; }
+.alt__req, .alt__steps li, .alt__ask2 { animation: altIn .5s ease both; }
+.alt__steps li:nth-child(1) { animation-delay: .5s; }
+.alt__steps li:nth-child(2) { animation-delay: .9s; }
+.alt__steps li:nth-child(3) { animation-delay: 1.3s; }
+.alt__ask2 { animation-delay: 1.8s; }
+@keyframes altIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .alt__req, .alt__steps li, .alt__ask2 { animation: none; } }
+@media (max-width: 900px) { .alt__win { width: 100%; max-width: 420px; } }
+
+/* topic page: chat tool against Kontexus */
+.alt__cmp { padding: 10px 30px; }
+.alt__cmp table { width: 100%; border-collapse: collapse; font-size: .9375rem; line-height: 1.5; }
+.alt__cmp thead th { text-align: left; padding: 16px 16px 12px 0; font-family: var(--display); font-weight: 600; color: var(--text); }
+.alt__cmp thead th:last-child { color: var(--accent); }
+.alt__cmp tbody th { text-align: left; vertical-align: top; width: 11em; padding: 14px 16px 14px 0; font-weight: 600; color: var(--text); }
+.alt__cmp td { vertical-align: top; padding: 14px 16px 14px 0; color: var(--muted); }
+.alt__cmp td:last-child { color: var(--text); }
+.alt__cmp tbody tr th, .alt__cmp tbody tr td { border-top: 1px solid var(--line-soft); }
+@media (max-width: 760px) {
+  .alt__cmp { padding: 6px 18px; }
+  .alt__cmp thead { display: none; }
+  .alt__cmp tbody tr { display: grid; gap: 4px; padding: 12px 0; border-top: 1px solid var(--line-soft); }
+  .alt__cmp tbody tr th, .alt__cmp tbody tr td { border: 0; padding: 0; width: auto; }
+  .alt__cmp td:nth-of-type(1)::before { content: "Chat-Assistent: "; font-weight: 600; }
+  .alt__cmp td:nth-of-type(2)::before { content: "Kontexus: "; font-weight: 600; color: var(--accent); }
 }
