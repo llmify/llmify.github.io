@@ -310,9 +310,13 @@ def main():
         html = html.replace('<meta property="og:locale" content="de_CH">', '<meta property="og:locale" content="' + cfg['og_locale'] + '">', 1)
         # the FAQ belongs to this page, not to the German one
         html = html.replace('"@id": "' + SITE + '#faq"', '"@id": "' + page_url + '#faq"')
-        # the social preview image in this language (tools/og/)
-        html = html.replace('<meta property="og:image" content="' + SITE + 'assets/og/kontexus-de-2.png">',
-                            '<meta property="og:image" content="' + SITE + 'assets/og/kontexus-' + lang + '-2.png">', 1)
+        # the WebPage node of the JSON-LD is this page, not the German one
+        html = html.replace('"@id": "' + SITE + '#webpage", "url": "' + SITE + '"',
+                            '"@id": "' + page_url + '#webpage", "url": "' + page_url + '"', 1)
+        # the social preview images in this language (tools/og/): og:image and the
+        # JSON-LD, wide and square
+        html = html.replace(SITE + 'assets/og/kontexus-de-2.png', SITE + 'assets/og/kontexus-' + lang + '-2.png')
+        html = html.replace(SITE + 'assets/og/kontexus-de-quadrat.png', SITE + 'assets/og/kontexus-' + lang + '-quadrat.png')
         # inLanguage in the JSON-LD: a language tag, not text, so T does not reach it
         html = html.replace('"inLanguage": "de-CH"', '"inLanguage": "' + cfg['html_lang'] + '"')
         # the NPO page has its own language versions (tools/i18n_npo.py)

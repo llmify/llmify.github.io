@@ -7,6 +7,13 @@ gespeichert (2400 × 1260), damit es auf hochauflösenden Bildschirmen scharf is
 - `assets/og/kontexus-de-2.png` (Deutsch, auch für die NPO-Seite)
 - `assets/og/kontexus-fr-2.png`, `assets/og/kontexus-it-2.png`, `assets/og/kontexus-en-2.png`
 
+Dazu eine quadratische Fassung, 1200 × 1200, pro Sprache `assets/og/kontexus-<lang>-quadrat.png`.
+Google zeigt neben einem Suchergebnis ein kleines Quadrat und hat das breite Bild darin
+so stark verkleinert, dass nichts mehr lesbar war. Das Quadrat steht nicht als og:image,
+sondern im JSON-LD von `index.html`: als `primaryImageOfPage` des `WebPage`-Knotens und
+als erstes Bild in `image` von Firma und Produkt. `tools/i18n.py` setzt auf den
+Sprachseiten beide Bilder der Sprache.
+
 `assets/og-image.png` ist eine Kopie der deutschen Fassung für alte Verweise von aussen.
 LinkedIn und andere speichern ein Vorschaubild unter seiner Adresse: wer das Bild ändert,
 gibt ihm einen neuen Dateinamen (z. B. `kontexus-de-2.png`) und passt die Verweise an
@@ -30,6 +37,17 @@ for l in de fr it en; do
   "$C" --headless=new --hide-scrollbars --force-device-scale-factor=2 \
     --window-size=1200,630 --virtual-time-budget=4000 \
     --screenshot="$PWD/$f" "http://localhost:8000/tools/og/og.html?lang=$l"
+done
+```
+
+Die quadratische Fassung, ohne doppelte Auflösung:
+
+```bash
+for l in de fr it en; do
+  "$C" --headless=new --hide-scrollbars --force-device-scale-factor=1 \
+    --window-size=1200,1200 --virtual-time-budget=4000 \
+    --screenshot="$PWD/assets/og/kontexus-$l-quadrat.png" \
+    "http://localhost:8000/tools/og/og.html?lang=$l&fmt=square"
 done
 ```
 
