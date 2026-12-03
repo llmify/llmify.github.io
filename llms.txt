@@ -48,6 +48,10 @@ These are demonstrations. Company names, people and amounts are invented.
 - **Does Kontexus send anything without asking?** Not without permission. For each application the customer decides whether Kontexus asks before writing or sending anything; an e-mail, for example, then waits for the user's approval.
 - **How do we start?** Register at https://kontexus.ch and choose a plan. For Enterprise or questions about the introduction, write to axel@llmify.ch.
 
+## Swiss alternative to ChatGPT and Copilot
+
+https://llmify.ch/chatgpt-alternative-schweiz/ (German) compares Kontexus with chat assistants such as ChatGPT and Microsoft Copilot for Swiss companies: where the model runs and who operates it, the US CLOUD Act (it does not apply to the platform and the default model, which LLMify runs in Switzerland; it can apply to requests to a global frontier model of a US provider, if a customer additionally uses one, and to data held in connected services of US providers such as Microsoft 365), which applications Kontexus works in, approval before anything is sent, and prices.
+
 ## For Swiss non-profits
 
 https://llmify.ch/npo/ presents Kontexus as Swiss AI for the office work of Swiss non-profit organisations (NPOs), associations (Vereine) and foundations (Stiftungen): three everyday examples (drafting grant applications with the Fundraiso foundation database, preparing newsletters in Mailchimp, drafting payment reminders for open invoices in Bexio), frequently asked questions, the Start plan at CHF 60 per user per month, and a 30-minute consultation, requested by e-mail. The page is available in German (https://llmify.ch/npo/), French (https://llmify.ch/fr/npo/), Italian (https://llmify.ch/it/npo/) and English (https://llmify.ch/en/npo/). The same content is available as a one-page PDF in German at https://llmify.ch/npo/Kontexus-fuer-NPOs.pdf.
