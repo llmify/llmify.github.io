@@ -50,7 +50,7 @@ These are demonstrations. Company names, people and amounts are invented.
 
 ## Swiss alternative to ChatGPT and Copilot
 
-https://llmify.ch/chatgpt-alternative-schweiz/ (German) compares Kontexus with chat assistants such as ChatGPT and Microsoft Copilot for Swiss companies: where the model runs and who operates it, the US CLOUD Act (it does not apply to the platform and the default model, which LLMify runs in Switzerland; it can apply to requests to a global frontier model of a US provider, if a customer additionally uses one, and to data held in connected services of US providers such as Microsoft 365), which applications Kontexus works in, approval before anything is sent, and prices.
+https://llmify.ch/chatgpt-alternative-schweiz/ (German) compares Kontexus with chat assistants such as ChatGPT and Microsoft Copilot for Swiss companies: where the model runs and who operates it, the US CLOUD Act (it does not apply to the platform and the default model, which LLMify runs in Switzerland; it can apply to requests to a global frontier model of a US provider, if a customer additionally uses one, and to data held in connected services of US providers such as Microsoft 365; a customer who stays with the default model and connects no services of US providers uses Kontexus entirely outside the CLOUD Act), which applications Kontexus works in, approval before anything is sent, and prices.
 
 ## For Swiss non-profits
 
