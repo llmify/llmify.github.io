@@ -343,7 +343,7 @@ def main():
         html = re.sub(r'https://llmify\.ch/npo/(?!Kontexus)', SITE + lang + '/npo/', html)
         html = html.replace('"item": "https://llmify.ch/"', '"item": "' + SITE + lang + '/index.html"')
         # the social preview image in this language (tools/og/)
-        html = html.replace(SITE + 'assets/og/kontexus-de.png', SITE + 'assets/og/kontexus-' + lang + '.png')
+        html = html.replace(SITE + 'assets/og/kontexus-de-2.png', SITE + 'assets/og/kontexus-' + lang + '-2.png')
         html = html.replace('src="img/', 'src="/npo/img/')
         html = html.replace('href="Kontexus-fuer-NPOs.pdf"', 'href="/npo/Kontexus-fuer-NPOs.pdf" hreflang="de"')
         html = html.replace('href="/"', 'href="' + home + '"')
