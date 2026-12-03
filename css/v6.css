@@ -114,7 +114,12 @@
   .spin.is-on .spin__wheel { width: 36px; top: calc(50vh + var(--nav-h) / 2 - 18px); }
   .spin__floor { height: 140vh; }
   .spin__floor--short { height: 120vh; }
-  #produkt .spin.is-on .spin__panels .ptile { grid-template-columns: 1fr; gap: 22px; min-height: 0; }
+  /* minmax(0, 1fr), not 1fr: a plain 1fr column grows to its widest unbreakable content
+     (the approval card's buttons), and on 360-px phones the page became wider than the
+     screen, so the browser zoomed it */
+  #produkt .spin.is-on .spin__panels .ptile { grid-template-columns: minmax(0, 1fr); gap: 22px; min-height: 0; }
+  .spin.is-on .card__vis, .spin.is-on .card__txt { min-width: 0; }
+  .spin.is-on #freigabe .ask__foot { flex-wrap: wrap; }
   #produkt .spin.is-on .spin__panels .ptile .card__txt h3 { font-size: 1.3rem; }
   #produkt .spin.is-on .spin__panels .ptile .card__txt p { font-size: 1rem; }
   .spin.is-on #freigabe .ask, .spin.is-on .chatx, .spin.is-on .perm { max-width: none; }
