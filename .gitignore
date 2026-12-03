@@ -1,3 +1,6 @@
 node_modules/
 .vscode/
 __pycache__/
+# local secrets (API keys); never commit
+.env
+.env.*
