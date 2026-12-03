@@ -11,7 +11,8 @@ Dazu eine quadratische Fassung, 1200 × 1200, pro Sprache `assets/og/kontexus-<l
 Google zeigt neben einem Suchergebnis ein kleines Quadrat und hat das breite Bild darin
 so stark verkleinert, dass nichts mehr lesbar war. Das Quadrat steht nicht als og:image,
 sondern im JSON-LD von `index.html`: als `primaryImageOfPage` des `WebPage`-Knotens und
-als erstes Bild in `image` von Firma und Produkt. `tools/i18n.py` setzt auf den
+als erstes Bild in `image` von Firma und Produkt, und als `primaryImageOfPage` der
+NPO-Seite (`npo/index.html`, Sprachfassungen über `tools/i18n_npo.py`). `tools/i18n.py` setzt auf den
 Sprachseiten beide Bilder der Sprache.
 
 `assets/og-image.png` ist eine Kopie der deutschen Fassung für alte Verweise von aussen.
