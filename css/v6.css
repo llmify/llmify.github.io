@@ -259,4 +259,3 @@
 
 /* the ETH start-up mark in the footer: a copy without the file's transparent margin
    (eth-startup-tight.png), so its left edge lines up with the LLMify logo and the text */
-.footer__eth { height: 30px; width: auto; margin-top: 22px; }
