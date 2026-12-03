@@ -325,5 +325,8 @@
  "Kontexus liest das Raumprogramm aus Excel, erstellt Grundriss und Gebäudemodell als CAD-Dateien und prüft den Plan.": "Kontexus reads the room programme from Excel, creates the floor plan and building model as CAD files and checks the plan.",
  "Kontexus vertont die Medienmitteilung mit ElevenLabs und plant den LinkedIn-Beitrag über eine Aktion in Zapier.": "Kontexus records the press release as audio with ElevenLabs and schedules the LinkedIn post through a Zapier action.",
  "Kontexus liest die Anmeldungen in Outlook, gleicht sie mit der Gästeliste in Airtable ab und trägt die neuen Gäste dort ein.": "Kontexus reads the registrations in Outlook, checks them against the guest list in Airtable and adds the new guests there.",
- "Kontexus liest den eigenen Eintrag im Handelsregister und füllt das PDF-Formular mit diesen Angaben aus.": "Kontexus reads your own entry in the commercial register and fills in the PDF form with those details."
+ "Kontexus liest den eigenen Eintrag im Handelsregister und füllt das PDF-Formular mit diesen Angaben aus.": "Kontexus reads your own entry in the commercial register and fills in the PDF form with those details.",
+ "<h3>Marken</h3>": "<h3>Trademarks</h3>",
+ "Genannte Marken und Logos gehören ihren Inhabern. Sie zeigen, mit welchen Anwendungen Kontexus arbeitet; eine Partnerschaft oder Empfehlung ist damit nicht verbunden.": "The trademarks and logos shown belong to their owners. They show which applications Kontexus works with; they do not imply any partnership or endorsement.",
+ "Genannte Marken und Logos gehören ihren Inhabern.": "Trademarks and logos shown belong to their owners."
 }

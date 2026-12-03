@@ -274,6 +274,7 @@ T = [
      "</a>, nella categoria «Innovazione tecnologica».</p>",
      "</a>, in the category “Technological innovation”.</p>"),
     # --- Fuss ---
+    ("Genannte Marken und Logos gehören ihren Inhabern.", "Les marques et logos mentionnés appartiennent à leurs titulaires.", "I marchi e i loghi citati appartengono ai rispettivi titolari.", "Trademarks and logos shown belong to their owners."),
     ("Kontexus ist ein Produkt der LLMify AG, Cham.", "Kontexus est un produit de LLMify AG, Cham.",
      "Kontexus è un prodotto di LLMify AG, Cham.", "Kontexus is a product of LLMify AG, Cham."),
     ('aria-label="Rechtliches"', 'aria-label="Informations légales"', 'aria-label="Note legali"', 'aria-label="Legal"'),
