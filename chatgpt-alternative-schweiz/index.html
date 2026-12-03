@@ -5,9 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Schweizer ChatGPT-Alternative, die in Ihren Anwendungen arbeitet | Kontexus</title>
 <meta name="description" content="Schweizer Alternative zu ChatGPT und Copilot: Kontexus arbeitet in Ihren Anwendungen, etwa in bexio und Microsoft 365. Betrieben in der Schweiz.">
-<!-- Zur Durchsicht im Team: noindex, nicht in der Sitemap, nicht verlinkt. Vor dem
-     Freischalten entfernen und die Seite von der Startseite verlinken (CLAUDE.md). -->
-<meta name="robots" content="noindex">
 <link rel="canonical" href="https://llmify.ch/chatgpt-alternative-schweiz/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Schweizer ChatGPT-Alternative, die in Ihren Anwendungen arbeitet | Kontexus">
@@ -25,8 +22,8 @@
 <link rel="stylesheet" href="/css/page.css?v=20261203u">
 <!-- A page that answers one question in the words people ask it: «Schweizer Alternative
      zu ChatGPT/Copilot», with bexio and Microsoft 365. Search engines and AI assistants
-     quote pages like this; every statement here also stands on the home page (FAQ,
-     Produkt, Preise) or in js/hero.js. Prices: the same as #preise and the @graph of
+     quote pages like this; statements about the product come from the home page
+     (FAQ, Produkt, Preise), js/hero.js, npo/index.html and company-context/platform.md. Prices: the same as #preise and the @graph of
      index.html. Comments stay outside the JSON-LD (strict JSON). -->
 <script type="application/ld+json">
 {
@@ -57,9 +54,9 @@
         { "@type": "Question", "name": "Gibt es eine Schweizer Alternative zu ChatGPT, die in unseren Anwendungen arbeitet?",
           "acceptedAnswer": { "@type": "Answer", "text": "Ja. Kontexus von der LLMify AG in Cham ist ein KI-Arbeitsplatz, der in der Schweiz läuft und direkt in Ihren Anwendungen arbeitet: in Schweizer Software wie bexio, im Handelsregister und mit den MWST-Abfragen, in Microsoft 365 und weiteren Diensten. Er liest dort und schreibt mit Ihrer Freigabe, zum Beispiel Lieferantenrechnungen aus dem Outlook-Posteingang in bexio. Weitere Anbindungen kommen laufend dazu." } },
         { "@type": "Question", "name": "Ist Kontexus eine Alternative zu Microsoft Copilot?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Für viele Aufgaben ja. Anders als Copilot arbeitet Kontexus in Schweizer Software: in bexio, im Handelsregister und mit den MWST-Abfragen, dort, wo die Geschäftslogik eines Schweizer KMU liegt. Dazu kommen Outlook, Teams, OneDrive und SharePoint. Plattform und Standardmodell laufen in der Schweiz und nicht bei einem US-Cloud-Anbieter." } },
+          "acceptedAnswer": { "@type": "Answer", "text": "Für viele Aufgaben ja. Kontexus ist für Schweizer Software gebaut: bexio, das Handelsregister und die MWST-Abfragen sind angebunden, ohne eigene Entwicklung, dort, wo die Geschäftslogik eines Schweizer KMU liegt. Dazu kommen Outlook, Teams, OneDrive und SharePoint. Plattform und Standardmodell laufen in der Schweiz und nicht bei einem US-Cloud-Anbieter." } },
         { "@type": "Question", "name": "Gilt der US CLOUD Act für Kontexus?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Mit unserem Standardmodell nicht. Der CLOUD Act verpflichtet US-Anbieter, Daten auf behördliche Anordnung herauszugeben, auch aus Rechenzentren im Ausland. Plattform und Standardmodell von Kontexus betreibt die LLMify AG, eine Schweizer Firma, bei Infomaniak in Schweizer Rechenzentren. Der CLOUD Act kommt erst ins Spiel, wenn Sie zusätzlich ein globales Frontier-Modell eines US-Anbieters benutzen; für die Anfragen an dieses Modell gilt er dann. Unabhängig davon gehen Daten, die Sie in einem angebundenen Dienst mit Servern im Ausland bearbeiten, etwa in Salesforce oder HubSpot, an diesen Anbieter." } }
+          "acceptedAnswer": { "@type": "Answer", "text": "Mit unserem Standardmodell nicht. Der CLOUD Act verpflichtet US-Anbieter, Daten auf behördliche Anordnung herauszugeben, auch aus Rechenzentren im Ausland. Plattform und Standardmodell von Kontexus betreibt die LLMify AG, eine Schweizer Firma, bei Infomaniak in Schweizer Rechenzentren. Er kann in zwei Fällen gelten: für die Anfragen an ein globales Frontier-Modell eines US-Anbieters, wenn Sie zusätzlich eines benutzen, und für Daten in angebundenen Diensten von US-Anbietern, etwa in Microsoft 365, Salesforce oder HubSpot. Dort gilt er für diese Daten unabhängig von Kontexus." } }
       ]
     }
   ]
@@ -173,7 +170,7 @@
       <div class="alt__grid">
         <div class="ptile alt__q"><h3>Wo laufen Plattform und Modell?</h3><p><b>In der Schweiz.</b> Beide bei Infomaniak in Schweizer Rechenzentren; das Standardmodell betreibt LLMify selbst.</p></div>
         <div class="ptile alt__q"><h3>Woher kommt das Modell, und wer betreibt es?</h3><p><b>Ein offenes Modell, von uns in der Schweiz betrieben.</b> Das Standardmodell stammt nicht aus der Schweiz: Es ist ein frei verfügbares Modell (Open Weight), das wir nicht selbst trainiert haben, aber selbst in der Schweiz betreiben. Ein Frontier-Modell eines US-Anbieters ist optional und für alle sperrbar.</p></div>
-        <div class="ptile alt__q"><h3>Gilt der CLOUD Act?</h3><p><b>Nicht mit unserem Standardmodell.</b> Plattform und Standardmodell betreibt LLMify, eine Schweizer Firma, bei einem Schweizer Anbieter. Der CLOUD Act kommt erst ins Spiel, wenn Sie zusätzlich ein globales Frontier-Modell eines US-Anbieters benutzen; für die Anfragen an dieses Modell gilt er dann.</p></div>
+        <div class="ptile alt__q"><h3>Gilt der CLOUD Act?</h3><p><b>Nicht mit unserem Standardmodell.</b> Plattform und Standardmodell betreibt LLMify, eine Schweizer Firma, bei einem Schweizer Anbieter. Er kann gelten, wenn Sie zusätzlich ein globales Frontier-Modell eines US-Anbieters benutzen, und für Daten, die in angebundenen Diensten von US-Anbietern liegen, etwa in Microsoft 365.</p></div>
         <div class="ptile alt__q"><h3>Daten fürs Training?</h3><p><b>Nein.</b> Keine Inhalte im Modelltraining, jede Instanz technisch abgeschottet.</p></div>
         <div class="ptile alt__q"><h3>Arbeitet die KI in unseren Programmen?</h3><p><b>Nicht vorschlagen, eintragen.</b> Kontexus liest Rechnungen in Outlook, prüft MWST-Nummern und bereitet die Buchung in bexio vor, statt nur darüber zu schreiben.</p></div>
         <div class="ptile alt__q"><h3>Wer entscheidet, was sie darf?</h3><p><b>Sie, pro Anwendung.</b> Getrennt für Lesen und Ändern: aus, nachfragen oder erlaubt. Kontexus sieht, was Ihr Konto öffnen darf, nicht mehr. Eine E-Mail wartet auf Ihre Freigabe.</p></div>
@@ -187,16 +184,16 @@
       <div class="section__head">
         <p class="overline">Chat oder KI-Arbeitsplatz</p>
         <h2 class="section__title">Ein Chat beschreibt die Arbeit. <span class="grad">Kontexus erledigt sie.</span></h2>
-        <p class="section__lead">Der Unterschied liegt weniger im Modell als im Zugang: Was die KI in Ihren Anwendungen tun darf, entscheidet, ob sie Arbeit abnimmt.</p>
+        <p class="section__lead">Der Unterschied liegt weniger im Modell als im Zugang: Was die KI in Ihren Anwendungen tun darf, entscheidet, ob sie Arbeit abnimmt. Die Tabelle vergleicht einen reinen Chat ohne Anbindungen mit Kontexus.</p>
       </div>
       <div class="ptile alt__cmp">
         <table>
-          <thead><tr><th scope="col"></th><th scope="col">Chat-Assistent</th><th scope="col">Kontexus</th></tr></thead>
+          <thead><tr><th scope="col"></th><th scope="col">Reiner Chat</th><th scope="col">Kontexus</th></tr></thead>
           <tbody>
             <tr><th scope="row">Wo gearbeitet wird</th><td>Im Chatfenster. Sie kopieren Texte und Dateien hinein und das Ergebnis wieder hinaus.</td><td>In Ihren Anwendungen und Dateien: Outlook, bexio, SharePoint, Excel und weitere.</td></tr>
             <tr><th scope="row">Ergebnis</th><td>Ein Vorschlag, den jemand übernehmen muss.</td><td>Eingetragen, wo gearbeitet wird: die Buchung in bexio, die Einladung in Outlook, die Datei im Ordner.</td></tr>
             <tr><th scope="row">Kontrolle</th><td>Pro Gespräch, durch die Person, die kopiert.</td><td>Pro Anwendung, für Lesen und Ändern getrennt; Schreiben und Versenden auf Wunsch erst nach Freigabe.</td></tr>
-            <tr><th scope="row">Daten</th><td>Gehen dorthin, wo der Anbieter das Modell betreibt.</td><td>Bleiben mit dem Standardmodell in der Schweiz.</td></tr>
+            <tr><th scope="row">Daten</th><td>Gehen dorthin, wo der Anbieter das Modell betreibt.</td><td>Bleiben mit dem Standardmodell in der Schweiz, ausser in angebundenen Diensten mit Servern im Ausland.</td></tr>
           </tbody>
         </table>
       </div>
@@ -228,8 +225,8 @@
       </div>
       <div class="ptile faq">
         <details><summary><h3>Gibt es eine Schweizer Alternative zu ChatGPT, die in unseren Anwendungen arbeitet?</h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><p>Ja. Kontexus von der LLMify AG in Cham ist ein KI-Arbeitsplatz, der in der Schweiz läuft und direkt in Ihren Anwendungen arbeitet: in Schweizer Software wie bexio, im Handelsregister und mit den MWST-Abfragen, in Microsoft 365 und weiteren Diensten. Er liest dort und schreibt mit Ihrer Freigabe, zum Beispiel Lieferantenrechnungen aus dem Outlook-Posteingang in bexio. Weitere Anbindungen kommen laufend dazu.</p></details>
-        <details><summary><h3>Ist Kontexus eine Alternative zu Microsoft Copilot?</h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><p>Für viele Aufgaben ja. Anders als Copilot arbeitet Kontexus in Schweizer Software: in bexio, im Handelsregister und mit den MWST-Abfragen, dort, wo die Geschäftslogik eines Schweizer KMU liegt. Dazu kommen Outlook, Teams, OneDrive und SharePoint. Plattform und Standardmodell laufen in der Schweiz und nicht bei einem US-Cloud-Anbieter.</p></details>
-        <details><summary><h3>Gilt der US CLOUD Act für Kontexus?</h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><p>Mit unserem Standardmodell nicht. Der CLOUD Act verpflichtet US-Anbieter, Daten auf behördliche Anordnung herauszugeben, auch aus Rechenzentren im Ausland. Plattform und Standardmodell von Kontexus betreibt die LLMify AG, eine Schweizer Firma, bei Infomaniak in Schweizer Rechenzentren. Der CLOUD Act kommt erst ins Spiel, wenn Sie zusätzlich ein globales Frontier-Modell eines US-Anbieters benutzen; für die Anfragen an dieses Modell gilt er dann. Unabhängig davon gehen Daten, die Sie in einem angebundenen Dienst mit Servern im Ausland bearbeiten, etwa in Salesforce oder HubSpot, an diesen Anbieter.</p></details>
+        <details><summary><h3>Ist Kontexus eine Alternative zu Microsoft Copilot?</h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><p>Für viele Aufgaben ja. Kontexus ist für Schweizer Software gebaut: bexio, das Handelsregister und die MWST-Abfragen sind angebunden, ohne eigene Entwicklung, dort, wo die Geschäftslogik eines Schweizer KMU liegt. Dazu kommen Outlook, Teams, OneDrive und SharePoint. Plattform und Standardmodell laufen in der Schweiz und nicht bei einem US-Cloud-Anbieter.</p></details>
+        <details><summary><h3>Gilt der US CLOUD Act für Kontexus?</h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><p>Mit unserem Standardmodell nicht. Der CLOUD Act verpflichtet US-Anbieter, Daten auf behördliche Anordnung herauszugeben, auch aus Rechenzentren im Ausland. Plattform und Standardmodell von Kontexus betreibt die LLMify AG, eine Schweizer Firma, bei Infomaniak in Schweizer Rechenzentren. Er kann in zwei Fällen gelten: für die Anfragen an ein globales Frontier-Modell eines US-Anbieters, wenn Sie zusätzlich eines benutzen, und für Daten in angebundenen Diensten von US-Anbietern, etwa in Microsoft 365, Salesforce oder HubSpot. Dort gilt er für diese Daten unabhängig von Kontexus.</p></details>
       </div>
     </div>
   </section>
