@@ -21,6 +21,9 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/page.css?v=20261203u">
+
+<link rel="stylesheet" href="/css/connector.css?v=20261206a">
+<!-- ============================ end of template CSS ============================ -->
 <!-- One page per connector, in the words people search: «bexio KI», «KI-Assistent für bexio»,
      «bexio ChatGPT verbinden». Statements about the bexio connector come from the Kontexus
      repo (core/remote-mcp/plugins/bexio/skills/bexio: SKILL.md, runbooks, referenz/grenzen.md);
@@ -148,119 +151,161 @@
 </header>
 
 <main>
-  <!-- the answer first: a heading in the words people search («bexio KI», «KI-Assistent
-       für bexio»), then two sentences that can be quoted as they stand -->
+  <!-- SLOT hero: breadcrumb name, overline, H1 (search words first), lead, the connector's
+       icon (cx-big--app; add cx-big--pad for a logo without its own plate), caption -->
   <section class="section alt__top">
     <div class="wrap">
       <nav class="alt__crumbs" aria-label="Pfad"><a href="/">Kontexus</a> <span aria-hidden="true">/</span> KI für bexio</nav>
-      <div class="alt__hero">
+      <div class="cx-hero">
         <div class="section__head">
-        <svg class="alt__logo" viewBox="-327.798 -86.53 504.823 112.16" role="img" aria-label="Kontexus">
-              <defs>
-                <linearGradient id="alt-kxgrad-hero" gradientUnits="userSpaceOnUse" x1="-36" y1="-36" x2="36" y2="36">
-                  <stop offset="0" stop-color="#6B9FFF"/><stop offset="1" stop-color="#6BA5F2"/>
-                </linearGradient>
-                
-              </defs>
-              <g transform="translate(0,-30.45) scale(1.28)">
-                
-              </g>
-              <g class="kx-word"><path fill="#2A2A2A" transform="translate(-322.06,0)" d="M19.467 -16.051V-33.551H21.675L39.622 -54.59H56.448L32.837 -27.236H29.423ZM6.263 0V-72.754H20.808V0ZM40.344 0 23.905 -23.987 33.629 -34.31 57.509 0ZM87.117 1.068Q78.917 1.068 72.924 -2.46Q66.931 -5.989 63.69 -12.324Q60.448 -18.658 60.448 -27.057Q60.448 -35.524 63.69 -41.87Q66.931 -48.216 72.924 -51.745Q78.917 -55.273 87.117 -55.273Q95.339 -55.273 101.317 -51.745Q107.296 -48.216 110.537 -41.87Q113.779 -35.524 113.779 -27.057Q113.779 -18.658 110.537 -12.324Q107.296 -5.989 101.317 -2.46Q95.339 1.068 87.117 1.068ZM87.117 -10.397Q91.053 -10.397 93.697 -12.581Q96.341 -14.765 97.661 -18.549Q98.981 -22.334 98.981 -27.109Q98.981 -31.932 97.661 -35.701Q96.341 -39.469 93.697 -41.639Q91.053 -43.808 87.117 -43.808Q83.178 -43.808 80.544 -41.639Q77.909 -39.469 76.589 -35.712Q75.269 -31.955 75.269 -27.109Q75.269 -22.334 76.589 -18.549Q77.909 -14.765 80.544 -12.581Q83.178 -10.397 87.117 -10.397ZM137.095 -31.626V0H122.55V-54.59H136.287L136.517 -40.969H135.633Q137.786 -47.811 142.167 -51.542Q146.548 -55.273 153.449 -55.273Q159.123 -55.273 163.338 -52.808Q167.553 -50.344 169.885 -45.739Q172.218 -41.135 172.218 -34.72V0H157.673V-32.198Q157.673 -37.305 155.038 -40.208Q152.403 -43.111 147.753 -43.111Q144.651 -43.111 142.239 -41.752Q139.827 -40.393 138.461 -37.835Q137.095 -35.276 137.095 -31.626ZM210.29 -54.59V-43.492H177.971V-54.59ZM185.5 -67.578H200.045V-15.949Q200.045 -13.324 201.21 -12.08Q202.375 -10.837 205.038 -10.837Q205.894 -10.837 207.396 -11.045Q208.897 -11.253 209.686 -11.448L211.778 -0.526Q209.347 0.195 206.953 0.478Q204.558 0.761 202.357 0.761Q194.162 0.761 189.831 -3.22Q185.5 -7.202 185.5 -14.669ZM242.99 1.068Q234.639 1.068 228.59 -2.357Q222.542 -5.782 219.299 -12.08Q216.056 -18.379 216.056 -27.011Q216.056 -35.435 219.277 -41.793Q222.499 -48.151 228.391 -51.712Q234.283 -55.273 242.25 -55.273Q247.581 -55.273 252.219 -53.574Q256.857 -51.874 260.365 -48.442Q263.872 -45.011 265.845 -39.812Q267.818 -34.613 267.818 -27.59V-23.487H222.064V-32.672H260.722L253.924 -30.197Q253.924 -34.479 252.615 -37.642Q251.307 -40.806 248.738 -42.552Q246.17 -44.298 242.353 -44.298Q238.537 -44.298 235.877 -42.529Q233.217 -40.76 231.828 -37.734Q230.439 -34.708 230.439 -30.861V-24.399Q230.439 -19.641 232.033 -16.403Q233.627 -13.164 236.517 -11.536Q239.406 -9.908 243.22 -9.908Q245.795 -9.908 247.9 -10.641Q250.005 -11.374 251.52 -12.813Q253.036 -14.252 253.828 -16.361L266.991 -13.914Q265.669 -9.398 262.409 -6.026Q259.148 -2.655 254.24 -0.793Q249.331 1.068 242.99 1.068Z"/></g>
-              <g class="kx-word"><path fill="#2A2A2A" transform="translate(52.03,0)" d="M25.054 0.684Q19.407 0.684 15.167 -1.781Q10.927 -4.246 8.595 -8.862Q6.263 -13.478 6.263 -19.87V-54.59H20.808V-22.391Q20.808 -17.285 23.454 -14.382Q26.1 -11.479 30.75 -11.479Q33.879 -11.479 36.266 -12.838Q38.654 -14.197 40.02 -16.78Q41.385 -19.362 41.385 -22.964V-54.59H55.953V0H42.194L41.987 -13.621H42.847Q40.671 -6.733 36.267 -3.025Q31.864 0.684 25.054 0.684ZM88.61 1.068Q82.035 1.068 76.965 -0.814Q71.895 -2.696 68.687 -6.269Q65.479 -9.841 64.528 -14.892L78.09 -17.231Q79.158 -13.413 81.847 -11.508Q84.537 -9.602 89.031 -9.602Q93.24 -9.602 95.687 -11.214Q98.134 -12.826 98.134 -15.288Q98.134 -17.445 96.403 -18.82Q94.672 -20.194 91.06 -20.94L81.667 -22.881Q73.778 -24.509 69.88 -28.377Q65.981 -32.245 65.981 -38.37Q65.981 -43.602 68.838 -47.386Q71.695 -51.169 76.831 -53.221Q81.967 -55.273 88.841 -55.273Q95.312 -55.273 100.033 -53.485Q104.755 -51.697 107.661 -48.445Q110.568 -45.192 111.581 -40.739L98.67 -38.454Q97.806 -41.254 95.44 -43.038Q93.074 -44.821 89.071 -44.821Q85.433 -44.821 82.977 -43.288Q80.52 -41.755 80.52 -39.244Q80.52 -37.176 82.108 -35.747Q83.696 -34.318 87.574 -33.506L97.356 -31.553Q105.27 -29.951 109.133 -26.303Q112.995 -22.655 112.995 -16.807Q112.995 -11.451 109.871 -7.431Q106.746 -3.41 101.252 -1.171Q95.758 1.068 88.61 1.068Z"/></g>
-              <g transform="translate(0,-30.45) scale(1.28)">
-                <g stroke="url(#alt-kxgrad-hero)" stroke-width="9.67" stroke-linecap="round" fill="none">
-                  <line class="kx-arm" x1="15.322" y1="-15.322" x2="27.542" y2="-27.542"/>
-                  <line class="kx-arm" x1="15.322" y1="15.322" x2="27.542" y2="27.542"/>
-                  <line class="kx-arm" x1="-15.322" y1="15.322" x2="-27.542" y2="27.542"/>
-                  <line class="kx-arm" x1="-15.322" y1="-15.322" x2="-27.542" y2="-27.542"/>
-                </g>
-                <circle class="kx-dot" cx="0" cy="0" r="8.954" fill="url(#alt-kxgrad-hero)"/>
-              </g>
-              <g transform="translate(0,-30.45) scale(1.28)">
-                <circle class="kx-spark" data-sx="36" data-sy="-36" cx="0" cy="0" r="3.1" fill="#6B9FFF"/>
-                <circle class="kx-spark" data-sx="36" data-sy="36" cx="0" cy="0" r="3.1" fill="#6B9FFF"/>
-                <circle class="kx-spark" data-sx="-36" data-sy="36" cx="0" cy="0" r="3.1" fill="#6B9FFF"/>
-                <circle class="kx-spark" data-sx="-36" data-sy="-36" cx="0" cy="0" r="3.1" fill="#6B9FFF"/>
-              </g>
-            </svg>
-        <p class="overline">KI-Assistent für bexio</p>
-        <h1 class="section__title">KI für bexio, <span class="grad">die über bexio hinaus arbeitet.</span></h1>
-        <p class="section__lead">Kontexus ist der KI-Arbeitsplatz der LLMify AG aus Cham. Er ist an bexio angebunden und arbeitet dort zusammen mit Outlook, dem Handelsregister, den MWST-Abfragen und Ihren Dateien: Er erfasst Lieferantenrechnungen aus dem Posteingang, bereitet den Zahlungslauf vor und stellt Rechnungen aus. Was er schreibt oder versendet, geben Sie frei, wenn Sie das so einstellen.</p>
-        <div class="alt__ctas">
-          <a class="btn btn--primary" href="/#preise">Preise ansehen</a>
-          <a class="btn btn--ghost" href="#faq">Häufige Fragen</a>
-        </div>
-      </div>
-        <div class="alt__win" aria-label="Beispiel: Kontexus bereitet in bexio den Zahlungslauf vor und fragt vor dem Bereitstellen nach">
-          <div class="alt__bar" aria-hidden="true"><i></i><i></i><i></i><span>kontexus.ch</span></div>
-          <div class="alt__body">
-            <p class="alt__req">Welche Lieferantenrechnungen sind diese Woche fällig? Bereiten Sie die Zahlungen vor, Skonto berücksichtigen.</p>
-            <ol class="alt__steps">
-              <li><img src="/assets/icons-hd/bexio.svg" alt="" width="20" height="20">Offene Lieferantenrechnungen in bexio gelesen</li>
-              <li><img src="/assets/icons-hd/bexio.svg" alt="" width="20" height="20">Fälligkeiten und Skontofristen geprüft</li>
-              <li><img src="/assets/icons-hd/microsoft_mail.svg" alt="" width="20" height="20">IBAN mit früheren Rechnungen verglichen</li>
-            </ol>
-            <div class="alt__ask2">
-              <div class="alt__askh"><img src="/assets/icons-hd/bexio.svg" alt="" width="22" height="22"><div><b>6 Zahlungen in bexio bereitstellen</b><span>Total CHF 9'842.60, davon 2 mit Skonto. Eine Rechnung zurückgestellt: neue IBAN. Freigabe im E-Banking.</span></div></div>
-              <div class="alt__askb"><span>Ablehnen</span><span class="is-go">Zulassen</span></div>
-            </div>
+          <p class="overline">KI-Assistent für bexio</p>
+          <h1 class="section__title">KI für bexio, <span class="grad">die über bexio hinaus arbeitet.</span></h1>
+          <p class="section__lead">Kontexus ist der KI-Arbeitsplatz der LLMify AG aus Cham. Er ist an bexio angebunden und arbeitet dort zusammen mit Outlook, dem Handelsregister, den MWST-Abfragen und Ihren Dateien: Er erfasst Lieferantenrechnungen aus dem Posteingang, bereitet den Zahlungslauf vor und stellt Rechnungen aus.</p>
+          <p class="section__lead">Was er schreibt oder versendet, geben Sie frei, wenn Sie das so einstellen.</p>
+          <div class="alt__ctas">
+            <a class="btn btn--primary" href="/#preise">Preise ansehen</a>
+            <a class="btn btn--ghost" href="#beispiele">Beispiele ansehen</a>
           </div>
         </div>
-      </div>
-
-      <div class="ptile alt__facts">
-        <h2 class="alt__h2">Kontexus und bexio auf einen Blick</h2>
-        <table>
-          <tbody>
-            <tr><th scope="row">Was</th><td>Kontakte, Offerten, Aufträge und Rechnungen, Lieferantenrechnungen und Belege, Zahlungen, Buchungen, MWST, Projekte und Stunden, Produkte, Lohn und Absenzen</td></tr>
-            <tr><th scope="row">Zugang</th><td>Über die Schnittstelle von bexio, mit dem bexio-Zugang der jeweiligen Person. Es gelten ihre Rechte und die Berechtigungen, die sie beim Verbinden erteilt hat.</td></tr>
-            <tr><th scope="row">Kontrolle</th><td>Für bexio getrennt für Lesen und Ändern: aus, nachfragen oder erlaubt. Die Organisation setzt die Obergrenze. Rechnungen, Offerten und Mahnungen per E-Mail aus bexio geben Sie einzeln frei.</td></tr>
-            <tr><th scope="row">Zahlungen</th><td>Mit bexio Banking stellt Kontexus Zahlungen in bexio bereit. Ausgelöst werden sie erst, wenn jemand sie im E-Banking freigibt.</td></tr>
-            <tr><th scope="row">Treuhand</th><td>Mehrere Mandate, jedes mit eigener Verbindung und eigenen Berechtigungen. Kontexus prüft bei jedem Schritt, in welcher Firma er arbeitet.</td></tr>
-            <tr><th scope="row">Betrieb</th><td>Plattform und Standardmodell in Schweizer Rechenzentren bei Infomaniak. Keine Inhalte im Modelltraining.</td></tr>
-            <tr><th scope="row">Preise</th><td>Ab CHF 60 pro Nutzer und Monat, exkl. MwSt. <a href="/#preise">Alle Stufen</a></td></tr>
-          </tbody>
-        </table>
-        <p class="alt__stand">Stand: Dezember 2026. Kontexus ist ein Produkt der LLMify AG und kein Angebot der bexio AG.</p>
+        <figure class="cx-stage">
+          <div class="cx-stage__grid">
+            <!-- shared: 28 pale tiles; the ten under the two icons and the link are off -->
+            <div class="cx-stage__wall" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i></i><i></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div>
+              <span class="cx-big cx-big--app"><img src="/assets/icons-hd/bexio.svg" alt="bexio" width="244" height="244"></span>
+              <span class="cx-link" aria-hidden="true"></span>
+              <span class="cx-big cx-big--kx"><svg viewBox="-36 -36 72 72" role="img" aria-label="Kontexus"><defs><linearGradient id="cx-kx" gradientUnits="userSpaceOnUse" x1="-36" y1="-36" x2="36" y2="36"><stop offset="0" stop-color="#6B9FFF"/><stop offset="1" stop-color="#6BA5F2"/></linearGradient></defs><g stroke="url(#cx-kx)" stroke-width="9.67" stroke-linecap="round" fill="none"><line x1="15.322" y1="-15.322" x2="27.542" y2="-27.542"/><line x1="15.322" y1="15.322" x2="27.542" y2="27.542"/><line x1="-15.322" y1="15.322" x2="-27.542" y2="27.542"/><line x1="-15.322" y1="-15.322" x2="-27.542" y2="-27.542"/></g><circle r="8.954" fill="url(#cx-kx)"/></svg></span>
+            </div>
+          </div>
+          <figcaption><b>bexio, angebunden an Kontexus</b>Kontexus ist ein Produkt der LLMify AG und kein Angebot der bexio AG.</figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
-  <!-- concrete tasks, each one that bexio alone does not do: it needs a second source -->
-  <section class="section">
+  <!-- SLOT examples: three or four cards. Per card: source tile + label, result label,
+       title, text, request, three steps (icon + text), approval card -->
+  <section class="section" id="beispiele">
     <div class="wrap">
       <div class="section__head">
-        <p class="overline">Aufgaben</p>
+        <p class="overline">Beispiele</p>
         <h2 class="section__title">Was Kontexus in bexio <span class="grad">für Sie erledigt.</span></h2>
         <p class="section__lead">Die meiste Büroarbeit beginnt nicht in bexio, sondern in einem Mail, einem PDF oder einer Liste. Kontexus holt die Angaben dort und trägt sie in bexio ein.</p>
       </div>
-      <div class="alt__grid">
-        <div class="ptile alt__q"><h3>Lieferantenrechnungen erfassen</h3><p>Aus dem Outlook-Posteingang oder der bexio-Inbox: Lieferant, Betrag, MWST-Satz und Konto, mit QR-Rechnung und Skonto. MWST-Nummern und neue Lieferanten prüft er im UID- und im Handelsregister.</p></div>
-        <div class="ptile alt__q"><h3>Zahlungslauf vorbereiten</h3><p>Fällige Rechnungen und Skontofristen auf einen Blick, mit bexio Banking die Zahlungen in bexio bereitgestellt. Hat ein Lieferant eine neue IBAN gemeldet, bleibt seine Rechnung draussen, bis die Änderung bestätigt ist.</p></div>
-        <div class="ptile alt__q"><h3>Offerten und Rechnungen</h3><p>Aus einer Anfrage im Postfach wird eine Offerte, aus dem Auftrag die Rechnung oder Teilrechnung. Versendet wird erst nach Ihrer Freigabe.</p></div>
-        <div class="ptile alt__q"><h3>Spesen und Belege</h3><p>Kassenbons, Restaurant- und Kartenbelege als Foto oder PDF: verbucht mit Konto und MWST-Code, der Beleg hängt an der Buchung. Ist das Konto unklar, fragt Kontexus nach.</p></div>
+      <div class="cx-exs">
+
+        <article class="ptile cx-ex">
+          <div class="cx-flow">
+            <span class="cx-flow__end"><span class="atile"><img src="/assets/icons-hd/microsoft_mail.svg" alt="" width="44" height="44" loading="lazy"></span><span><small>Quelle</small>Rechnungen im Outlook-Posteingang</span></span>
+            <span class="cx-flow__arrow" aria-hidden="true"></span>
+            <span class="cx-flow__end"><span class="atile atile--sq"><img src="/assets/icons-hd/bexio.svg" alt="" width="44" height="44" loading="lazy"></span><span><small>Ergebnis</small>Lieferantenrechnungen in bexio</span></span>
+          </div>
+          <div class="cx-ex__text"><h3>Lieferantenrechnungen erfassen</h3><p>Aus Outlook oder der bexio-Inbox, mit QR-Rechnung und Skonto: Lieferant, Betrag, MWST-Satz und Konto.</p></div>
+          <div class="cx-chat" role="group" aria-label="Beispiel im Kontexus-Chat">
+            <p class="alt__req">Erfassen Sie die Rechnungen aus dem Posteingang und prüfen Sie die MWST-Nummern.</p>
+            <ol class="alt__steps">
+              <li><img src="/assets/icons-hd/microsoft_mail.svg" alt="" width="20" height="20" loading="lazy">Rechnungen im Posteingang gelesen</li>
+              <li><img src="/assets/icons-hd/mwst.svg" alt="" width="20" height="20" loading="lazy">MWST-Nummern im UID-Register geprüft</li>
+              <li><img src="/assets/icons-hd/zefix.svg" alt="" width="20" height="20" loading="lazy">Neuen Lieferanten im Handelsregister geprüft</li>
+            </ol>
+            <div class="alt__ask2">
+              <div class="alt__askh"><img src="/assets/icons-hd/bexio.svg" alt="" width="22" height="22" loading="lazy"><div><b>14 Lieferantenrechnungen in bexio erfassen</b><span>14 Rechnungen, total CHF 18'420.35</span></div></div>
+              <div class="alt__askb"><span>Ablehnen</span><span class="is-go">Zulassen</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="ptile cx-ex">
+          <div class="cx-flow">
+            <span class="cx-flow__end"><span class="atile atile--sq"><img src="/assets/icons-hd/bexio.svg" alt="" width="44" height="44" loading="lazy"></span><span><small>Quelle</small>Fällige Rechnungen und Skontofristen</span></span>
+            <span class="cx-flow__arrow" aria-hidden="true"></span>
+            <span class="cx-flow__end"><span class="atile atile--sq"><img src="/assets/icons-hd/bexio.svg" alt="" width="44" height="44" loading="lazy"></span><span><small>Ergebnis</small>Zahlungen in bexio bereitgestellt</span></span>
+          </div>
+          <div class="cx-ex__text"><h3>Zahlungslauf vorbereiten</h3><p>Mit bexio Banking. Hat ein Lieferant eine neue IBAN gemeldet, bleibt seine Rechnung draussen, bis die Änderung bestätigt ist.</p></div>
+          <div class="cx-chat" role="group" aria-label="Beispiel im Kontexus-Chat">
+            <p class="alt__req">Welche Lieferantenrechnungen sind diese Woche fällig? Bereiten Sie die Zahlungen vor, Skonto berücksichtigen.</p>
+            <ol class="alt__steps">
+              <li><img src="/assets/icons-hd/bexio.svg" alt="" width="20" height="20" loading="lazy">Offene Lieferantenrechnungen in bexio gelesen</li>
+              <li><img src="/assets/icons-hd/bexio.svg" alt="" width="20" height="20" loading="lazy">Fälligkeiten und Skontofristen geprüft</li>
+              <li><img src="/assets/icons-hd/bexio.svg" alt="" width="20" height="20" loading="lazy">IBAN mit früheren Rechnungen verglichen</li>
+            </ol>
+            <div class="alt__ask2">
+              <div class="alt__askh"><img src="/assets/icons-hd/bexio.svg" alt="" width="22" height="22" loading="lazy"><div><b>6 Zahlungen in bexio bereitstellen</b><span>Total CHF 9'842.60, davon 2 mit Skonto. Eine Rechnung zurückgestellt: neue IBAN. Freigabe im E-Banking.</span></div></div>
+              <div class="alt__askb"><span>Ablehnen</span><span class="is-go">Zulassen</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="ptile cx-ex">
+          <div class="cx-flow">
+            <span class="cx-flow__end"><span class="atile"><img src="/assets/icons-hd/microsoft_mail.svg" alt="" width="44" height="44" loading="lazy"></span><span><small>Quelle</small>Anfrage im Postfach</span></span>
+            <span class="cx-flow__arrow" aria-hidden="true"></span>
+            <span class="cx-flow__end"><span class="atile atile--sq"><img src="/assets/icons-hd/bexio.svg" alt="" width="44" height="44" loading="lazy"></span><span><small>Ergebnis</small>Offerte in bexio</span></span>
+          </div>
+          <div class="cx-ex__text"><h3>Offerten und Rechnungen</h3><p>Aus der Offerte wird später der Auftrag, daraus die Rechnung oder Teilrechnung. Per E-Mail aus bexio geht sie nur über einen eigenen Freigabeschritt hinaus.</p></div>
+          <div class="cx-chat" role="group" aria-label="Beispiel im Kontexus-Chat">
+            <p class="alt__req">Erstellen Sie aus der Anfrage von heute Morgen eine Offerte und senden Sie sie dem Kunden.</p>
+            <ol class="alt__steps">
+              <li><img src="/assets/icons-hd/microsoft_mail.svg" alt="" width="20" height="20" loading="lazy">Anfrage im Postfach gelesen</li>
+              <li><img src="/assets/icons-hd/bexio.svg" alt="" width="20" height="20" loading="lazy">Kontakt und Produkte in bexio gefunden</li>
+              <li><img src="/assets/icons-hd/bexio.svg" alt="" width="20" height="20" loading="lazy">Offerte in bexio erstellt</li>
+            </ol>
+            <div class="alt__ask2">
+              <div class="alt__askh"><img src="/assets/icons-hd/bexio.svg" alt="" width="22" height="22" loading="lazy"><div><b>Offerte per E-Mail aus bexio versenden</b><span>1 Offerte, 3 Positionen, total CHF 4'860.00</span></div></div>
+              <div class="alt__askb"><span>Ablehnen</span><span class="is-go">Zulassen</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="ptile cx-ex">
+          <div class="cx-flow">
+            <span class="cx-flow__end"><span class="atile atile--sq"><img src="/assets/icons-hd/pdf.svg" alt="" width="44" height="44" loading="lazy"></span><span><small>Quelle</small>Belege als Foto oder PDF</span></span>
+            <span class="cx-flow__arrow" aria-hidden="true"></span>
+            <span class="cx-flow__end"><span class="atile atile--sq"><img src="/assets/icons-hd/bexio.svg" alt="" width="44" height="44" loading="lazy"></span><span><small>Ergebnis</small>Buchungen mit Beleg in bexio</span></span>
+          </div>
+          <div class="cx-ex__text"><h3>Spesen und Belege</h3><p>Kassenbons, Restaurant- und Kartenbelege als Foto oder PDF. Der Beleg hängt an der Buchung.</p></div>
+          <div class="cx-chat" role="group" aria-label="Beispiel im Kontexus-Chat">
+            <p class="alt__req">Verbuchen Sie die Spesenbelege aus dem Ordner «Spesen November».</p>
+            <ol class="alt__steps">
+              <li><img src="/assets/icons-hd/pdf.svg" alt="" width="20" height="20" loading="lazy">8 Belege im Ordner gelesen</li>
+              <li><img src="/assets/icons-hd/bexio.svg" alt="" width="20" height="20" loading="lazy">Konto und MWST-Code zugeordnet</li>
+              <li><img src="/assets/icons-hd/pdf.svg" alt="" width="20" height="20" loading="lazy">Bei einem Beleg nachgefragt: Konto unklar</li>
+            </ol>
+            <div class="alt__ask2">
+              <div class="alt__askh"><img src="/assets/icons-hd/bexio.svg" alt="" width="22" height="22" loading="lazy"><div><b>8 Belege in bexio verbuchen</b><span>Total CHF 612.45, jeder Beleg hängt an seiner Buchung</span></div></div>
+              <div class="alt__askb"><span>Ablehnen</span><span class="is-go">Zulassen</span></div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <!-- SLOT further tasks, text only -->
+      <div class="alt__grid cx-more">
         <div class="ptile alt__q"><h3>Monatsabschluss und MWST</h3><p>Offene Posten, Saldenliste mit Vorjahr, Umsatz- und Vorsteuerabstimmung. Die Abrechnung selbst schliessen Sie in bexio ab und reichen sie bei der ESTV ein.</p></div>
         <div class="ptile alt__q"><h3>Kontakte und Projekte</h3><p>Kontakte aus einer Excel-Liste importieren, Dubletten finden, Stunden erfassen und auswerten, Ferien und Absenzen eintragen.</p></div>
       </div>
     </div>
   </section>
 
-  <!-- what Kontexus adds around bexio; describes only Kontexus, makes no claim about bexio's own features -->
-  <section class="section">
+  <!-- SLOT factsheet: icon, heading, short rows (details belong in the FAQ), the «Stand» line -->
+  <section class="section" id="fakten">
     <div class="wrap">
-      <div class="section__head">
-        <p class="overline">Über bexio hinaus</p>
-        <h2 class="section__title">Ein Auftrag, <span class="grad">mehrere Anwendungen.</span></h2>
-        <p class="section__lead">Kontexus arbeitet mit bexio und mit den Anwendungen daneben. Was bexio selbst anbietet, nutzen Sie weiter in bexio.</p>
-      </div>
       <div class="ptile alt__facts">
+        <div class="cx-facts__head">
+          <span class="cx-pair" aria-hidden="true"><span class="atile atile--sq"><img src="/assets/icons-hd/bexio.svg" alt="" width="40" height="40" loading="lazy"></span><span class="atile"><svg viewBox="-36 -36 72 72"><g stroke="#6B9FFF" stroke-width="9.67" stroke-linecap="round" fill="none"><line x1="15.322" y1="-15.322" x2="27.542" y2="-27.542"/><line x1="15.322" y1="15.322" x2="27.542" y2="27.542"/><line x1="-15.322" y1="15.322" x2="-27.542" y2="27.542"/><line x1="-15.322" y1="-15.322" x2="-27.542" y2="-27.542"/></g><circle r="8.954" fill="#6B9FFF"/></svg></span></span>
+          <h2 class="alt__h2">Kontexus und bexio auf einen Blick</h2>
+        </div>
         <table>
           <tbody>
-            <tr><th scope="row">Reichweite</th><td>bexio zusammen mit Outlook, Teams, SharePoint, dem Handelsregister, den MWST-Abfragen und Ihren Dateien.</td></tr>
-            <tr><th scope="row">Auftrag</th><td>In eigenen Worten, auch über mehrere Schritte und Anwendungen: «Erfassen Sie die Rechnungen aus dem Posteingang und prüfen Sie die MWST-Nummern.»</td></tr>
-            <tr><th scope="row">Kontrolle</th><td>Pro Anwendung für Lesen und Ändern: aus, nachfragen oder erlaubt.</td></tr>
+            <tr><th scope="row">Was</th><td>Kontakte, Offerten, Aufträge und Rechnungen, Lieferantenrechnungen und Belege, Zahlungen, Buchungen, MWST, Projekte und Stunden, Produkte, Lohn und Absenzen</td></tr>
+            <tr><th scope="row">Zusammen mit</th><td>Outlook, Teams, SharePoint, Handelsregister, MWST-Abfragen, Ihren Dateien</td></tr>
+            <tr><th scope="row">Zugang</th><td>Schnittstelle von bexio, mit dem eigenen bexio-Zugang jeder Person</td></tr>
+            <tr><th scope="row">Kontrolle</th><td>Lesen und Ändern je aus, nachfragen oder erlaubt; die Organisation setzt die Obergrenze</td></tr>
+            <tr><th scope="row">Betrieb</th><td>Plattform und Standardmodell in Schweizer Rechenzentren bei Infomaniak, keine Inhalte im Modelltraining</td></tr>
+            <tr><th scope="row">Preise</th><td>Ab CHF 60 pro Nutzer und Monat, exkl. MwSt. <a href="/#preise">Alle Stufen</a></td></tr>
           </tbody>
         </table>
+        <p class="alt__stand">Stand: Dezember 2026</p>
       </div>
     </div>
   </section>

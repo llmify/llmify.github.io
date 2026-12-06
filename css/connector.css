@@ -1,0 +1,96 @@
+/* Connector pages (/bexio-ki/ and the next ones): the template's own rules, .cx-*.
+   Loaded after page.css; builds on its .alt*, .atile and .ptile rules. Nothing here
+   is specific to one connector. */
+
+/* --- hero: text left, the tile stage right --- */
+.cx-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 464px); gap: 64px; align-items: center; }
+.cx-hero .section__head { margin: 0; }
+.cx-hero .section__lead + .section__lead { margin-top: 12px; }
+
+/* the stage: a 7 x 4 grid as on the home wall. Layer 1 holds the pale, empty tiles,
+   layer 2 the connector's icon and the Kontexus X, each 2 x 2 cells, and the link. */
+.cx-stage { margin: 0; }
+.cx-stage__grid { display: grid; }
+.cx-stage__grid > * { grid-area: 1 / 1; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 12px; }
+.cx-stage__grid > :last-child { grid-template-rows: repeat(var(--cx-rows, 4), minmax(0, 1fr)); }   /* its height comes from the wall */
+.cx-stage__wall { -webkit-mask-image: radial-gradient(ellipse 66% 78% at 50% 50%, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse 66% 78% at 50% 50%, #000 55%, transparent 100%); }
+.cx-stage__wall i { aspect-ratio: 1; border-radius: 22%; background: #fff;
+  box-shadow: 0 0 0 1px rgba(20,24,34,.09), 0 1px 2px rgba(20,24,34,.05), 0 8px 18px -12px rgba(20,24,34,.3); }
+.cx-stage__wall i.is-off { visibility: hidden; }
+.cx-big { grid-row: 2 / span 2; border-radius: 22%; overflow: hidden; background: #fff; display: grid; place-items: center; position: relative; }
+.cx-big img, .cx-big svg { display: block; width: 100%; height: 100%; object-fit: contain; }
+.cx-big--pad img { width: 62%; height: 62%; }                 /* logos without their own plate */
+.cx-big--app { grid-column: 2 / span 2; box-shadow: 0 0 0 2px var(--accent), 0 0 0 7px rgba(54,116,217,.13), 0 22px 36px -16px rgba(54,116,217,.55); }
+.cx-big--kx { grid-column: 5 / span 2; box-shadow: 0 0 0 1px rgba(20,24,34,.09), 0 2px 4px rgba(20,24,34,.05), 0 22px 36px -18px rgba(20,24,34,.4); }
+.cx-big--kx svg { width: 58%; height: 58%; }
+.cx-link { grid-column: 4; grid-row: 2 / span 2; align-self: center; position: relative; height: 2px; margin: 0 -5px;
+  background: repeating-linear-gradient(90deg, rgba(54,116,217,.55) 0 5px, transparent 5px 10px); }
+.cx-link::before, .cx-link::after { content: ""; position: absolute; top: 50%; left: 0; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--accent); }
+.cx-link::after { left: 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .cx-link::before { animation: cxGo 2.8s cubic-bezier(.65,0,.35,1) infinite; }
+  .cx-link::after { animation: cxBack 2.8s cubic-bezier(.65,0,.35,1) infinite; }
+}
+@keyframes cxGo { 0%, 10% { left: 0; } 45%, 100% { left: 100%; } }
+@keyframes cxBack { 0%, 55% { left: 100%; } 90%, 100% { left: 0; } }
+.cx-stage figcaption { margin-top: 18px; text-align: center; font-size: .8125rem; line-height: 1.5; color: var(--faint); }
+.cx-stage figcaption b { display: block; font-weight: 600; color: var(--muted); }
+
+/* --- examples: one card per task. Source -> result on top, the text, then the chat --- */
+.cx-exs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.cx-ex { padding: 0; overflow: hidden; }
+.cx-flow { display: grid; grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr); align-items: center; gap: 12px; padding: 18px 26px;
+  background: #f7f8fa; border-bottom: 1px solid var(--line-soft); }
+.cx-flow__end { display: flex; align-items: center; gap: 12px; min-width: 0; font-size: .875rem; font-weight: 600; line-height: 1.3; color: var(--text); }
+.cx-flow__end .atile { flex: none; width: 44px; height: 44px; }
+.cx-flow__end small { display: block; font-size: .6875rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); margin-bottom: 2px; }
+.cx-flow__arrow { height: 2px; position: relative; background: repeating-linear-gradient(90deg, rgba(54,116,217,.55) 0 4px, transparent 4px 8px); }
+.cx-flow__arrow::after { content: ""; position: absolute; right: -1px; top: 50%; width: 7px; height: 7px; margin-top: -4px;
+  border-top: 2px solid var(--accent); border-right: 2px solid var(--accent); transform: rotate(45deg); }
+.cx-ex__text { padding: 22px 26px 0; }
+.cx-ex__text h3 { font-family: var(--display); font-weight: 700; font-size: 1.25rem; letter-spacing: -0.02em; line-height: 1.2; margin: 0 0 8px; }
+.cx-ex__text p { margin: 0; color: var(--muted); font-size: .9375rem; line-height: 1.55; }
+.cx-chat { margin: 20px 26px 26px; margin-top: auto; padding: 16px; display: grid; gap: 12px; border: 1px solid var(--line-soft); border-radius: 18px; background: #fcfcfc; }
+.cx-ex__text + .cx-chat { margin-top: auto; }
+.cx-ex__text { margin-bottom: 20px; }
+.cx-chat .alt__req, .cx-chat .alt__steps li, .cx-chat .alt__ask2 { animation: none; }
+.cx-chat .alt__req { background: #eef0f3; }
+.cx-chat .alt__ask2 { background: #fff; }
+.cx-more { margin-top: 20px; }
+
+/* --- factsheet: the pair of icons again, small, as its head --- */
+.cx-facts__head { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+.cx-facts__head .alt__h2 { margin: 0; }
+.cx-pair { display: flex; align-items: center; gap: 6px; flex: none; }
+.cx-pair .atile { width: 40px; height: 40px; }
+.cx-pair .atile svg { width: 58%; height: 58%; }
+.cx-pair::before { content: ""; order: 1; width: 14px; height: 2px; background: repeating-linear-gradient(90deg, rgba(54,116,217,.55) 0 3px, transparent 3px 6px); }
+.cx-pair .atile:last-child { order: 2; }
+
+/* --- «Über … hinaus»: the neighbouring apps as tiles --- */
+
+@media (max-width: 1000px) {
+  .cx-hero { grid-template-columns: 1fr; gap: 28px; }
+  .cx-stage { order: -1; max-width: 420px; }
+  .cx-stage figcaption { text-align: left; margin-top: 14px; }
+  .cx-exs { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  /* phones: only the row of the two icons, the pale rows above and below go */
+  .cx-stage { max-width: 330px; }
+  .cx-stage__grid > :last-child { --cx-rows: 2; }
+  .cx-stage__grid > * { gap: 8px; }
+  .cx-stage__wall i:nth-child(-n+7), .cx-stage__wall i:nth-child(n+22) { display: none; }
+  .cx-big, .cx-link { grid-row: 1 / span 2; }
+  .cx-stage__wall { -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent); }
+  /* source above result, the arrow points down between the two tiles */
+  .cx-flow { padding: 14px 18px; gap: 6px; grid-template-columns: 1fr; }
+  .cx-flow__end .atile { width: 40px; height: 40px; }
+  .cx-flow__arrow { width: 2px; height: 14px; margin-left: 19px; background: repeating-linear-gradient(180deg, rgba(54,116,217,.55) 0 4px, transparent 4px 8px); }
+  .cx-flow__arrow::after { right: auto; left: 50%; top: auto; bottom: -1px; margin: 0 0 0 -4.5px; transform: rotate(135deg); }
+  .cx-ex__text { padding: 18px 18px 0; margin-bottom: 16px; }
+  .cx-chat { margin: 0 12px 12px; padding: 12px; }
+  .cx-exs, .cx-more { gap: 12px; }
+  .cx-more { margin-top: 12px; }
+  .cx-facts__head { margin-bottom: 8px; }
+}
