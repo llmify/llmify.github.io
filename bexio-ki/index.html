@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/page.css?v=20261203u">
 
-<link rel="stylesheet" href="/css/connector.css?v=20261206a">
+<link rel="stylesheet" href="/css/connector.css?v=20261206b">
 <!-- ============================ end of template CSS ============================ -->
 <!-- One page per connector, in the words people search: «bexio KI», «KI-Assistent für bexio»,
      «bexio ChatGPT verbinden». Statements about the bexio connector come from the Kontexus
@@ -81,10 +81,10 @@
         },
         {
           "@type": "Question",
-          "name": "Ersetzt Kontexus die KI-Funktionen von bexio?",
+          "name": "Was bringt Kontexus zusätzlich zu den KI-Funktionen in bexio?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nein. Was bexio selbst anbietet, nutzen Sie weiter in bexio. Kontexus arbeitet mit bexio und mit den Anwendungen daneben: Er liest Rechnungen im Outlook-Posteingang, prüft MWST-Nummern und Firmen im Handelsregister und trägt das Ergebnis in bexio ein. Aufträge geben Sie in eigenen Worten, auch über mehrere Schritte."
+            "text": "Die Arbeit zwischen den Anwendungen. Viele Aufgaben beginnen nicht in bexio, sondern in einem Mail, einem PDF oder einer Liste, und brauchen Angaben aus mehreren Quellen. Kontexus erledigt sie in einem Auftrag: Er liest die Rechnung im Outlook-Posteingang, prüft die MWST-Nummer im UID-Register und den Lieferanten im Handelsregister und erfasst die Rechnung in bexio. Oder er macht aus einer Anfrage im Postfach eine Offerte in bexio. Den Auftrag geben Sie in eigenen Worten. Was bexio selbst anbietet, nutzen Sie weiter in bexio."
           }
         },
         {
@@ -217,8 +217,6 @@
 
         <article class="ptile cx-ex">
           <div class="cx-flow">
-            <span class="cx-flow__end"><span class="atile atile--sq"><img src="/assets/icons-hd/bexio.svg" alt="" width="44" height="44" loading="lazy"></span><span><small>Quelle</small>Fällige Rechnungen und Skontofristen</span></span>
-            <span class="cx-flow__arrow" aria-hidden="true"></span>
             <span class="cx-flow__end"><span class="atile atile--sq"><img src="/assets/icons-hd/bexio.svg" alt="" width="44" height="44" loading="lazy"></span><span><small>Ergebnis</small>Zahlungen in bexio bereitgestellt</span></span>
           </div>
           <div class="cx-ex__text"><h3>Zahlungslauf vorbereiten</h3><p>Mit bexio Banking. Hat ein Lieferant eine neue IBAN gemeldet, bleibt seine Rechnung draussen, bis die Änderung bestätigt ist.</p></div>
@@ -318,7 +316,7 @@
       </div>
       <div class="ptile faq">
         <details><summary><h3>Kann ich einen KI-Assistenten mit bexio verbinden?</h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><p>Ja. Kontexus von der LLMify AG in Cham ist ein KI-Arbeitsplatz, der in der Schweiz läuft und über die Schnittstelle von bexio angebunden ist. Sie verbinden bexio in Kontexus mit Ihrem eigenen bexio-Zugang und erteilen dabei die Berechtigungen, die Kontexus haben soll. Die Organisation schaltet bexio dafür einmal frei. Eine eigene Entwicklung, ein API-Schlüssel oder ein Automatisierungsdienst ist nicht nötig.</p></details>
-        <details><summary><h3>Ersetzt Kontexus die KI-Funktionen von bexio?</h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><p>Nein. Was bexio selbst anbietet, nutzen Sie weiter in bexio. Kontexus arbeitet mit bexio und mit den Anwendungen daneben: Er liest Rechnungen im Outlook-Posteingang, prüft MWST-Nummern und Firmen im Handelsregister und trägt das Ergebnis in bexio ein. Aufträge geben Sie in eigenen Worten, auch über mehrere Schritte.</p></details>
+        <details><summary><h3>Was bringt Kontexus zusätzlich zu den KI-Funktionen in bexio?</h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><p>Die Arbeit zwischen den Anwendungen. Viele Aufgaben beginnen nicht in bexio, sondern in einem Mail, einem PDF oder einer Liste, und brauchen Angaben aus mehreren Quellen. Kontexus erledigt sie in einem Auftrag: Er liest die Rechnung im Outlook-Posteingang, prüft die MWST-Nummer im UID-Register und den Lieferanten im Handelsregister und erfasst die Rechnung in bexio. Oder er macht aus einer Anfrage im Postfach eine Offerte in bexio. Den Auftrag geben Sie in eigenen Worten. Was bexio selbst anbietet, nutzen Sie weiter in bexio.</p></details>
         <details><summary><h3>Was darf Kontexus in bexio tun?</h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><p>Nur, was die Person darf, die bexio verbunden hat, und nur mit den Berechtigungen, die sie beim Verbinden erteilt hat. Zusätzlich legen Sie in Kontexus für bexio getrennt fest, ob Lesen und Ändern aus sind, erst nach Nachfrage geschehen oder erlaubt sind; die Organisation setzt dafür die Obergrenze. Rechnungen, Offerten und Mahnungen gehen nur über einen eigenen Freigabeschritt per E-Mail hinaus, auch wenn das Ausstellen erlaubt ist.</p></details>
         <details><summary><h3>Kann Kontexus in bexio Zahlungen auslösen?</h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><p>Nein. Wo bexio Banking aktiv ist, stellt Kontexus Zahlungen in bexio bereit, etwa für den Zahlungslauf mit Skonto. Ausgelöst wird eine Zahlung erst, wenn jemand sie im E-Banking freigibt. Ohne bexio Banking listet Kontexus die fälligen Rechnungen auf.</p></details>
         <details><summary><h3>Eignet sich Kontexus für Treuhänder mit mehreren bexio-Mandaten?</h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><p>Ja. Jedes Mandat hat seine eigene Verbindung mit eigenen Berechtigungen. Kontexus prüft bei jedem Schritt, in welcher Firma er arbeitet, und hält an, wenn sie nicht zum Auftrag passt.</p></details>
