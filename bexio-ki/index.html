@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>KI für bexio: Kontexus arbeitet in bexio und darüber hinaus | Kontexus</title>
-<meta name="description" content="KI-Assistent für bexio aus der Schweiz: Kontexus erfasst Lieferantenrechnungen aus Outlook, bereitet den Zahlungslauf vor und stellt Rechnungen aus. Mit Freigabe.">
+<meta name="description" content="KI-Assistent für bexio aus der Schweiz: erfasst Lieferantenrechnungen aus Outlook, bereitet Zahlungen vor und stellt Rechnungen aus, so weit Sie es erlauben.">
 <link rel="canonical" href="https://llmify.ch/bexio-ki/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="KI für bexio: Kontexus arbeitet in bexio und darüber hinaus | Kontexus">
-<meta property="og:description" content="KI-Assistent für bexio aus der Schweiz: Kontexus erfasst Lieferantenrechnungen aus Outlook, bereitet den Zahlungslauf vor und stellt Rechnungen aus. Mit Freigabe.">
+<meta property="og:description" content="KI-Assistent für bexio aus der Schweiz: erfasst Lieferantenrechnungen aus Outlook, bereitet Zahlungen vor und stellt Rechnungen aus, so weit Sie es erlauben.">
 <meta property="og:url" content="https://llmify.ch/bexio-ki/">
 <meta property="og:image" content="https://llmify.ch/assets/og/kontexus-de-2.png">
 <meta property="og:image:width" content="2400">
@@ -92,7 +92,7 @@
           "name": "Was darf Kontexus in bexio tun?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Nur, was die Person darf, die bexio verbunden hat, und nur mit den Berechtigungen, die sie beim Verbinden erteilt hat. Zusätzlich legen Sie in Kontexus für bexio getrennt fest, ob Lesen und Ändern aus sind, erst nach Nachfrage geschehen oder erlaubt sind; die Organisation setzt dafür die Obergrenze. Das Versenden per E-Mail aus bexio ist ein eigener Schritt: Wer das Ausstellen von Rechnungen, Offerten und Mahnungen erlaubt, hat damit noch kein Mail erlaubt."
+            "text": "Nur, was die Person darf, die bexio verbunden hat, und nur mit den Berechtigungen, die sie beim Verbinden erteilt hat. Zusätzlich legen Sie in Kontexus für bexio getrennt fest, ob Lesen und Ändern aus sind, erst nach Nachfrage geschehen oder erlaubt sind; die Organisation setzt dafür die Obergrenze. Das Versenden per E-Mail aus bexio ist ein eigener Schritt: Wer nur das Ausstellen von Rechnungen, Offerten und Mahnungen erlaubt, hat damit noch kein Mail erlaubt."
           }
         },
         {
@@ -124,7 +124,7 @@
           "name": "Wo liegen die Daten, wenn Kontexus mit bexio arbeitet?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Plattform und Standardmodell von Kontexus betreibt die LLMify AG, eine Schweizer Firma, bei Infomaniak in Schweizer Rechenzentren. Inhalte gehen nicht ins Modelltraining. Ein Frontier-Modell eines US-Anbieters ist optional und für die ganze Firma abschaltbar."
+            "text": "Plattform und Standardmodell von Kontexus betreibt die LLMify AG, eine Schweizer Firma, bei Infomaniak in Schweizer Rechenzentren. Inhalte gehen nicht ins Modelltraining. Ein Frontier-Modell eines US-Anbieters ist optional und für die ganze Firma abschaltbar. Daten in angebundenen Diensten bleiben, wo der jeweilige Anbieter sie speichert, etwa bei Microsoft 365; für Dienste von US-Anbietern kann dort der CLOUD Act gelten, unabhängig von Kontexus."
           }
         }
       ]
@@ -295,7 +295,7 @@
         </div>
         <table>
           <tbody>
-            <tr><th scope="row">Was</th><td>Kontakte, Offerten, Aufträge und Rechnungen, Lieferantenrechnungen und Belege, Zahlungen, Buchungen, MWST, Projekte und Stunden, Produkte, Lohn und Absenzen</td></tr>
+            <tr><th scope="row">Was</th><td>Kontakte, Offerten, Aufträge und Rechnungen, Lieferantenrechnungen und Belege, Zahlungen, Buchungen, MWST, Projekte und Stunden, Produkte, Lohndaten und Absenzen</td></tr>
             <tr><th scope="row">Zusammen mit</th><td>Outlook, Teams, SharePoint, Handelsregister, MWST-Abfragen, Ihren Dateien</td></tr>
             <tr><th scope="row">Zugang</th><td>Schnittstelle von bexio, mit dem eigenen bexio-Zugang jeder Person</td></tr>
             <tr><th scope="row">Kontrolle</th><td>Lesen und Ändern je aus, nachfragen oder erlaubt; die Organisation setzt die Obergrenze</td></tr>
@@ -317,11 +317,11 @@
       <div class="ptile faq">
         <details><summary><h3>Kann ich einen KI-Assistenten mit bexio verbinden?</h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><p>Ja. Kontexus von der LLMify AG in Cham ist ein KI-Arbeitsplatz, der in der Schweiz läuft und über die Schnittstelle von bexio angebunden ist. Sie verbinden bexio in Kontexus mit Ihrem eigenen bexio-Zugang und erteilen dabei die Berechtigungen, die Kontexus haben soll. Die Organisation schaltet bexio dafür einmal frei. Eine eigene Entwicklung, ein API-Schlüssel oder ein Automatisierungsdienst ist nicht nötig.</p></details>
         <details><summary><h3>Was bringt Kontexus zusätzlich zu den KI-Funktionen in bexio?</h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><p>Die Arbeit zwischen den Anwendungen. Viele Aufgaben beginnen nicht in bexio, sondern in einem Mail, einem PDF oder einer Liste, und brauchen Angaben aus mehreren Quellen. Kontexus erledigt sie in einem Auftrag: Er liest die Rechnung im Outlook-Posteingang, prüft die MWST-Nummer im UID-Register und den Lieferanten im Handelsregister und erfasst die Rechnung in bexio. Oder er macht aus einer Anfrage im Postfach eine Offerte in bexio. Den Auftrag geben Sie in eigenen Worten. Was bexio selbst anbietet, nutzen Sie weiter in bexio.</p></details>
-        <details><summary><h3>Was darf Kontexus in bexio tun?</h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><p>Nur, was die Person darf, die bexio verbunden hat, und nur mit den Berechtigungen, die sie beim Verbinden erteilt hat. Zusätzlich legen Sie in Kontexus für bexio getrennt fest, ob Lesen und Ändern aus sind, erst nach Nachfrage geschehen oder erlaubt sind; die Organisation setzt dafür die Obergrenze. Das Versenden per E-Mail aus bexio ist ein eigener Schritt: Wer das Ausstellen von Rechnungen, Offerten und Mahnungen erlaubt, hat damit noch kein Mail erlaubt.</p></details>
+        <details><summary><h3>Was darf Kontexus in bexio tun?</h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><p>Nur, was die Person darf, die bexio verbunden hat, und nur mit den Berechtigungen, die sie beim Verbinden erteilt hat. Zusätzlich legen Sie in Kontexus für bexio getrennt fest, ob Lesen und Ändern aus sind, erst nach Nachfrage geschehen oder erlaubt sind; die Organisation setzt dafür die Obergrenze. Das Versenden per E-Mail aus bexio ist ein eigener Schritt: Wer nur das Ausstellen von Rechnungen, Offerten und Mahnungen erlaubt, hat damit noch kein Mail erlaubt.</p></details>
         <details><summary><h3>Kann Kontexus in bexio Zahlungen auslösen?</h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><p>Nein. Wo bexio Banking aktiv ist, stellt Kontexus Zahlungen in bexio bereit, etwa für den Zahlungslauf mit Skonto. Ausgelöst wird eine Zahlung erst, wenn jemand sie im E-Banking freigibt. Ohne bexio Banking listet Kontexus die fälligen Rechnungen auf.</p></details>
         <details><summary><h3>Eignet sich Kontexus für Treuhänder mit mehreren bexio-Mandaten?</h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><p>Ja. Jedes Mandat hat seine eigene Verbindung mit eigenen Berechtigungen. Kontexus prüft bei jedem Schritt, in welcher Firma er arbeitet, und hält an, wenn sie nicht zum Auftrag passt.</p></details>
         <details><summary><h3>Was kann Kontexus in bexio nicht?</h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><p>Was die Schnittstelle von bexio nicht anbietet, etwa ein Geschäftsjahr abschliessen, Gutschriften erstellen oder Banktransaktionen lesen. Die MWST-Abrechnung bereitet Kontexus vor und gleicht sie ab; abgeschlossen wird sie in bexio und eingereicht bei der ESTV. Kontexus sagt jeweils, was in bexio selbst zu erledigen ist.</p></details>
-        <details><summary><h3>Wo liegen die Daten, wenn Kontexus mit bexio arbeitet?</h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><p>Plattform und Standardmodell von Kontexus betreibt die LLMify AG, eine Schweizer Firma, bei Infomaniak in Schweizer Rechenzentren. Inhalte gehen nicht ins Modelltraining. Ein Frontier-Modell eines US-Anbieters ist optional und für die ganze Firma abschaltbar.</p></details>
+        <details><summary><h3>Wo liegen die Daten, wenn Kontexus mit bexio arbeitet?</h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><p>Plattform und Standardmodell von Kontexus betreibt die LLMify AG, eine Schweizer Firma, bei Infomaniak in Schweizer Rechenzentren. Inhalte gehen nicht ins Modelltraining. Ein Frontier-Modell eines US-Anbieters ist optional und für die ganze Firma abschaltbar. Daten in angebundenen Diensten bleiben, wo der jeweilige Anbieter sie speichert, etwa bei Microsoft 365; für Dienste von US-Anbietern kann dort der CLOUD Act gelten, unabhängig von Kontexus.</p></details>
       </div>
       <p class="alt__note">Mehr zu Kontexus im Allgemeinen: <a href="/chatgpt-alternative-schweiz/">Schweizer ChatGPT-Alternative</a> und die <a href="/#faq">Fragen auf der Startseite</a>.</p>
     </div>
