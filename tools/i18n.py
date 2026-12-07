@@ -321,10 +321,10 @@ def main():
         html = html.replace('"inLanguage": "de-CH"', '"inLanguage": "' + cfg['html_lang'] + '"')
         # the NPO page has its own language versions (tools/i18n_npo.py)
         html = html.replace('<a href="/npo/">', '<a href="/' + lang + '/npo/">')
-        # the comparison page /chatgpt-alternative-schweiz/ exists only in German so far:
-        # drop its links (marked data-de-only) from the translated pages
+        # the comparison page /chatgpt-alternative-schweiz/ and the connector pages (/bexio-ki/)
+        # exist only in German so far: drop their links (marked data-de-only) from the translated pages
         html = re.sub(r'<p class="faq__more" data-de-only>.*?</p>', '', html)
-        html = re.sub(r'\s*<a href="/chatgpt-alternative-schweiz/" data-de-only>[^<]*</a>', '', html)
+        html = re.sub(r'\s*<a href="[^"]*" data-de-only>[^<]*</a>', '', html)
         html = translate(html, table, idx_map[lang])
         inject = '<script>window.HERO_I18N = %s;</script>\n' % json.dumps(table, ensure_ascii=False)
         html, n = re.subn(r'(<script src="\.\./js/hero\.js[^"]*"></script>)', lambda m: inject + m.group(1), html, count=1)
