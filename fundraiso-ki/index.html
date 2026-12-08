@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KI für Fundraiso: Stiftungen finden und Gesuche vorbereiten | Kontexus</title>
+<meta name="description" content="Kontexus, KI für Fundraiso aus der Schweiz: findet passende Stiftungen, gleicht Ihre Stiftungslisten ab und bereitet Gesuche aus Ihren Projektunterlagen vor.">
+<link rel="canonical" href="https://llmify.ch/fundraiso-ki/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="KI für Fundraiso: Stiftungen finden und Gesuche vorbereiten | Kontexus">
+<meta property="og:description" content="Kontexus, KI für Fundraiso aus der Schweiz: findet passende Stiftungen, gleicht Ihre Stiftungslisten ab und bereitet Gesuche aus Ihren Projektunterlagen vor.">
+<meta property="og:url" content="https://llmify.ch/fundraiso-ki/">
+<meta property="og:image" content="https://llmify.ch/assets/og/kontexus-de-2.png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:site_name" content="LLMify">
+<meta property="og:locale" content="de_CH">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/css/page.css?v=20261208f">
+
+<link rel="stylesheet" href="/css/connector.css?v=20261208b">
+<!-- ============================ end of template CSS ============================ -->
+<!-- One page per connector, in the words people search: «Fundraiso KI», «KI Stiftungssuche»,
+     «Stiftungsrecherche mit KI». Statements about the Fundraiso connector come from the Kontexus
+     repo (core/remote-mcp/servers/fundraiso/README.md, plugins/fundraiso/skills/fundraiso/SKILL.md);
+     the rest from the home page and bexio-ki/. Prices: the same as #preise.
+     Comments stay outside the JSON-LD (strict JSON). -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://llmify.ch/fundraiso-ki/#page",
+      "url": "https://llmify.ch/fundraiso-ki/",
+      "name": "KI für Fundraiso: von der Stiftungssuche bis zum Gesuch",
+      "inLanguage": "de-CH",
+      "isPartOf": {
+        "@id": "https://llmify.ch/#website"
+      },
+      "about": {
+        "@id": "https://llmify.ch/#kontexus"
+      },
+      "publisher": {
+        "@id": "https://llmify.ch/#organization"
+      },
+      "dateModified": "2026-12-08"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Kontexus",
+          "item": "https://llmify.ch/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "KI für Fundraiso",
+          "item": "https://llmify.ch/fundraiso-ki/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://llmify.ch/fundraiso-ki/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Kann ich einen KI-Assistenten mit Fundraiso verbinden?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ja. Kontexus von der LLMify AG in Cham ist ein KI-Arbeitsplatz, der in der Schweiz läuft und über die Schnittstelle von Fundraiso angebunden ist. Sie erstellen in Fundraiso unter Konto → API Keys einen API-Token und tragen ihn in Kontexus unter Einstellungen → Plugins → Fundraiso ein, für sich allein oder für die ganze Organisation. Das Fundraiso-Konto braucht den Plan Business und das Datenpaket core-org; für Stiftungsrat und Handelsamtsblatt zusätzlich advanced-org, für Jahresberichte, Vergabungen und die Geldgeber ähnlicher Organisationen financials. Fundraiso schalten wir für Ihre Organisation auf Anfrage frei. Eine eigene Entwicklung oder ein Automatisierungsdienst ist nicht nötig."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was bringt Kontexus zusätzlich zu Fundraiso?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Die Arbeit zwischen den Anwendungen. Ein Gesuch beginnt selten in Fundraiso: Der Projektbeschrieb liegt in SharePoint oder OneDrive, die bisherigen Gesuche in einem Ordner, die Liste der angefragten Stiftungen in Excel. Kontexus verbindet das in einem Auftrag: Er liest den Projektbeschrieb, sucht in Fundraiso passende Stiftungen, trägt die Eingabefristen in Ihren Kalender ein und entwirft das Gesuch als Word-Dokument. Den Auftrag geben Sie in eigenen Worten. Was Fundraiso selbst anbietet, nutzen Sie weiter in Fundraiso."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was darf Kontexus in Fundraiso tun?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nur lesen: suchen, Profile, Stiftungsrat, Jahresberichte und Vergabungen lesen und Ihre gespeicherten Listen lesen. Listen ändern, Gesuche einreichen oder Stiftungen anschreiben kann Kontexus in Fundraiso nicht. Was Kontexus in anderen Anwendungen schreibt, etwa eine Datei in SharePoint oder einen Termin im Kalender, geben Sie vorher frei, so ist es voreingestellt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was kostet eine Abfrage in Fundraiso?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Fundraiso rechnet Suchen, gelesene Profile und weitere Abfragen wie Stiftungsrat oder Vergabungen gegen das Kontingent Ihrer Datenpakete ab. Kontexus ist angewiesen, sparsam damit umzugehen: Eine Suche holt bis zu 100 Treffer auf einmal, ein Profil liest er pro Auftrag nur einmal, und bevor er mehr als zwei Profile liest oder die Geldgeber ähnlicher Organisationen sucht, nennt er den Preis und fragt. Den Stand Ihres Kontingents zeigt Ihr Fundraiso-Konto."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Was kann Kontexus mit Fundraiso nicht?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Was Fundraiso nicht über die Schnittstelle anbietet. Was nicht in den gelesenen Daten steht, etwa eine Eingabefrist oder eine Ansprechperson, ergänzt Kontexus nicht aus eigenem Wissen: Er sagt, wo man es findet, oder sucht es auf der Website der Stiftung, wenn die Websuche eingeschaltet ist. Daten aus Paketen, die Ihr Konto nicht hat, kann Kontexus nicht lesen; er sagt dann, welches Paket fehlt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Wo liegen die Daten, wenn Kontexus mit Fundraiso arbeitet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Plattform und Standardmodell von Kontexus betreibt die LLMify AG, eine Schweizer Firma, bei Infomaniak in Schweizer Rechenzentren. Inhalte gehen nicht ins Modelltraining. Ein Frontier-Modell eines US-Anbieters ist optional und für die ganze Firma abschaltbar. Kontexus liest aus Fundraiso, was der Auftrag braucht; was Sie als Datei ablegen, liegt danach in Ihrem SharePoint oder OneDrive. Für die Websuche geht die Suchanfrage an einen Suchdienst in den USA, nur wenn Ihre Organisation die Websuche eingeschaltet und Sie eingewilligt haben. Die Daten aus Fundraiso sind für Ihre eigene Organisation bestimmt: Wer etwas daraus weitergibt, nennt Fundraiso als Quelle."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="alt">
+
+
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a href="/" class="nav__logo" aria-label="LLMify — Startseite">
+      <img src="/assets/full_logo_black.png" alt="LLMify" width="2487" height="584">
+    </a>
+    <nav class="nav__links" aria-label="Hauptnavigation">
+      <a href="/#usecases">Use Cases</a>
+      <a href="/#produkt">Produkt</a>
+      <a href="/#preise">Preise</a>
+      <a href="/#faq">Fragen</a>
+    </nav>
+    <a href="https://kontexus.ch" class="nav__login">Anmelden</a>
+  </div>
+</header>
+
+<main>
+  <section class="section alt__top">
+    <div class="wrap">
+      <nav class="alt__crumbs" aria-label="Pfad"><a href="/">Kontexus</a> <span aria-hidden="true">/</span> KI für Fundraiso</nav>
+      <div class="cx-hero">
+        <div class="section__head">
+          <p class="overline">KI-Assistent für Fundraiso</p>
+          <h1 class="section__title">KI für Fundraiso, <span class="grad">von der Stiftungssuche bis zum Gesuch.</span></h1>
+          <p class="section__lead">Kontexus ist der KI-Arbeitsplatz der LLMify AG aus Cham. Er ist an Fundraiso angebunden, die Datenbank der Stiftungen und Geldgeber in der Schweiz und in Liechtenstein, und arbeitet dabei mit Ihren Dateien in SharePoint und OneDrive und mit Outlook: Er findet passende Stiftungen, gleicht Ihre Listen ab und bereitet Gesuche vor.</p>
+          <p class="section__lead">In Fundraiso liest Kontexus nur. Was er anderswo ablegt oder entwirft, geben Sie vorher frei, so ist es voreingestellt.</p>
+          <div class="alt__ctas">
+            <a class="btn btn--primary" href="/#preise">Preise ansehen</a>
+            <a class="btn btn--ghost" href="#beispiele">Beispiele ansehen</a>
+          </div>
+        </div>
+        <figure class="cx-stage">
+          <div class="cx-stage__grid">
+            <div class="cx-stage__wall" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i></i><i></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i class="is-off"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div>
+              <span class="cx-big cx-big--app cx-big--pad"><img src="/assets/icons-hd/fundraiso.svg" alt="Fundraiso" width="244" height="244"></span>
+              <span class="cx-link" aria-hidden="true"></span>
+              <span class="cx-big cx-big--kx"><svg viewBox="-36 -36 72 72" role="img" aria-label="Kontexus"><defs><linearGradient id="cx-kx" gradientUnits="userSpaceOnUse" x1="-36" y1="-36" x2="36" y2="36"><stop offset="0" stop-color="#6B9FFF"/><stop offset="1" stop-color="#6BA5F2"/></linearGradient></defs><g stroke="url(#cx-kx)" stroke-width="9.67" stroke-linecap="round" fill="none"><line x1="15.322" y1="-15.322" x2="27.542" y2="-27.542"/><line x1="15.322" y1="15.322" x2="27.542" y2="27.542"/><line x1="-15.322" y1="15.322" x2="-27.542" y2="27.542"/><line x1="-15.322" y1="-15.322" x2="-27.542" y2="-27.542"/></g><circle r="8.954" fill="url(#cx-kx)"/></svg></span>
+            </div>
+          </div>
+          <figcaption><b>Fundraiso, angebunden an Kontexus</b>Kontexus ist ein Produkt der LLMify AG und kein Angebot der InternetTime GmbH, der Betreiberin von Fundraiso.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="beispiele">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="overline">Beispiele</p>
+        <h2 class="section__title">Was Kontexus mit Fundraiso <span class="grad">für Sie erledigt.</span></h2>
+        <p class="section__lead">Ein Gesuch beginnt selten in Fundraiso, sondern bei einem Projektbeschrieb, einer Liste oder früheren Gesuchen. Kontexus verbindet die Recherche in Fundraiso mit diesen Unterlagen.</p>
+      </div>
+      <div class="cx-exs">
+
+        <article class="ptile cx-ex">
+          <div class="cx-flow">
+            <span class="cx-flow__end"><span class="atile atile--sq"><img src="/assets/icons-hd/docx.svg" alt="" width="44" height="44" loading="lazy"></span><span><small>Quelle</small>Projektbeschrieb in SharePoint</span></span>
+            <span class="cx-flow__arrow" aria-hidden="true"></span>
+            <span class="cx-flow__end"><span class="atile"><img src="/assets/icons-hd/microsoft_files.svg" alt="" width="44" height="44" loading="lazy"></span><span><small>Ergebnis</small>Shortlist als Excel-Datei</span></span>
+          </div>
+          <div class="cx-ex__text"><h3>Passende Stiftungen finden</h3><p>Nach Zweck, Tätigkeitsgebiet und Förderart, etwa nur Stiftungen mit Projektbeiträgen. Die Trefferliste kostet eine Abfrage; Profile und Vergabungen liest Kontexus erst, wenn Sie es wollen.</p></div>
+          <div class="cx-chat" role="group" aria-label="Beispiel im Kontexus-Chat">
+            <p class="alt__req">Finden Sie Stiftungen für unser Jugendprojekt im Kanton Bern. Der Projektbeschrieb liegt im Ordner «Gesuche 2027».</p>
+            <ol class="alt__steps">
+              <li><img src="/assets/icons-hd/docx.svg" alt="" width="20" height="20" loading="lazy">Projektbeschrieb gelesen</li>
+              <li><img src="/assets/icons-hd/fundraiso.svg" alt="" width="20" height="20" loading="lazy">Förderstiftungen mit Projektbeiträgen im Kanton Bern gesucht</li>
+              <li><img src="/assets/icons-hd/fundraiso.svg" alt="" width="20" height="20" loading="lazy">18 Treffer mit Zweck und Themen zusammengestellt</li>
+            </ol>
+            <div class="alt__ask2">
+              <div class="alt__askh"><img src="/assets/icons-hd/microsoft_files.svg" alt="" width="22" height="22" loading="lazy"><div><b>Datei in SharePoint hochladen</b><span>Excel-Datei mit 18 Stiftungen: Zweck, Themen, Sitz und warum sie passen</span></div></div>
+              <div class="alt__askb"><span>Ablehnen</span><span class="is-go">Zulassen</span></div>
+            </div>
+          </div>
+        </article>
+        <article class="ptile cx-ex">
+          <div class="cx-flow">
+            <span class="cx-flow__end"><span class="atile"><img src="/assets/icons-hd/fundraiso.svg" alt="" width="44" height="44" loading="lazy"></span><span><small>Ergebnis</small>Geldgeber ähnlicher Organisationen</span></span>
+          </div>
+          <div class="cx-ex__text"><h3>Wer fördert Organisationen wie unsere?</h3><p>Kontexus sucht Organisationen mit ähnlichem Zweck und ähnlicher Region und zeigt, welche Geldgeber mehrere davon gefördert haben. Vorher nennt er den Preis in Ihrem Kontingent.</p></div>
+          <div class="cx-chat" role="group" aria-label="Beispiel im Kontexus-Chat">
+            <p class="alt__req">Welche Stiftungen unterstützen Mittagstische für armutsbetroffene Menschen? Nehmen Sie ähnliche Organisationen in der Region Zürich als Vergleich.</p>
+            <ol class="alt__steps">
+              <li><img src="/assets/icons-hd/fundraiso.svg" alt="" width="20" height="20" loading="lazy">8 ähnliche Organisationen gesucht und Ihnen gezeigt</li>
+              <li><img src="/assets/icons-hd/fundraiso.svg" alt="" width="20" height="20" loading="lazy">Preis genannt und Ihre Zusage abgewartet</li>
+              <li><img src="/assets/icons-hd/fundraiso.svg" alt="" width="20" height="20" loading="lazy">Geldgeber dieser Organisationen ermittelt, mit Summe und letzter Vergabung</li>
+            </ol>
+            <div class="alt__ask2">
+              <div class="alt__askh"><img src="/assets/icons-hd/microsoft_files.svg" alt="" width="22" height="22" loading="lazy"><div><b>Datei in SharePoint hochladen</b><span>Excel-Datei mit 12 Stiftungen, die mindestens zwei ähnliche Organisationen gefördert haben</span></div></div>
+              <div class="alt__askb"><span>Ablehnen</span><span class="is-go">Zulassen</span></div>
+            </div>
+          </div>
+        </article>
+        <article class="ptile cx-ex">
+          <div class="cx-flow">
+            <span class="cx-flow__end"><span class="atile"><img src="/assets/icons-hd/fundraiso.svg" alt="" width="44" height="44" loading="lazy"></span><span><small>Quelle</small>Stiftungen auf Ihrer Liste</span></span>
+            <span class="cx-flow__arrow" aria-hidden="true"></span>
+            <span class="cx-flow__end"><span class="atile"><img src="/assets/icons-hd/microsoft_calendar.svg" alt="" width="44" height="44" loading="lazy"></span><span><small>Ergebnis</small>Eingabefristen im Kalender</span></span>
+          </div>
+          <div class="cx-ex__text"><h3>Eingabefristen in den Kalender</h3><p>Viele Stiftungen nehmen Gesuche laufend an und entscheiden an den Sitzungen des Stiftungsrats. Kontexus liest auf der Website der Stiftung, was dort steht, trägt Fristen mit Quelle ein und sagt, wo es keine gibt.</p></div>
+          <div class="cx-chat" role="group" aria-label="Beispiel im Kontexus-Chat">
+            <p class="alt__req">Tragen Sie die Eingabefristen der Stiftungen auf unserer Liste «Jugendprojekt» in den Kalender ein.</p>
+            <ol class="alt__steps">
+              <li><img src="/assets/icons-hd/fundraiso.svg" alt="" width="20" height="20" loading="lazy">Liste gelesen, 3 Profile nach Ihrer Zusage</li>
+              <li><img src="/assets/icons-hd/websearch.svg" alt="" width="20" height="20" loading="lazy">Websites gelesen: 2 Fristen, 1 Stiftung ohne Frist</li>
+              <li><img src="/assets/icons-hd/microsoft_calendar.svg" alt="" width="20" height="20" loading="lazy">Termine 3 Wochen vor den Fristen vorbereitet</li>
+            </ol>
+            <div class="alt__ask2">
+              <div class="alt__askh"><img src="/assets/icons-hd/microsoft_calendar.svg" alt="" width="22" height="22" loading="lazy"><div><b>2 Termine im Outlook-Kalender erstellen</b><span>«Gesuch einreichen» 3 Wochen vor den Fristen vom 31.01. und 15.03.2027, je mit Link zur Website der Stiftung</span></div></div>
+              <div class="alt__askb"><span>Ablehnen</span><span class="is-go">Zulassen</span></div>
+            </div>
+          </div>
+        </article>
+        <article class="ptile cx-ex">
+          <div class="cx-flow">
+            <span class="cx-flow__end"><span class="atile"><img src="/assets/icons-hd/fundraiso.svg" alt="" width="44" height="44" loading="lazy"></span><span><small>Quelle</small>Profil der Stiftung</span></span>
+            <span class="cx-flow__arrow" aria-hidden="true"></span>
+            <span class="cx-flow__end"><span class="atile"><img src="/assets/icons-hd/microsoft_mail.svg" alt="" width="44" height="44" loading="lazy"></span><span><small>Ergebnis</small>Gesuch mit Beilagen als Mail-Entwurf</span></span>
+          </div>
+          <div class="cx-ex__text"><h3>Gesuch vorbereiten</h3><p>Begleitbrief und Beilagen aus Ihren Unterlagen, auf den Zweck der Stiftung zugeschnitten. Verlangt die Stiftung ein Gesuchsportal, bereitet Kontexus die Texte für die Formularfelder vor.</p></div>
+          <div class="cx-chat" role="group" aria-label="Beispiel im Kontexus-Chat">
+            <p class="alt__req">Bereiten Sie das Gesuch an die Musterstiftung für unser Jugendprojekt vor, als Mail-Entwurf mit allen Beilagen.</p>
+            <ol class="alt__steps">
+              <li><img src="/assets/icons-hd/fundraiso.svg" alt="" width="20" height="20" loading="lazy">Zweck, Förderart und Vergabungen gelesen</li>
+              <li><img src="/assets/icons-hd/docx.svg" alt="" width="20" height="20" loading="lazy">Begleitbrief aus zwei früheren Gesuchen auf den Zweck zugeschnitten</li>
+              <li><img src="/assets/icons-hd/microsoft_files.svg" alt="" width="20" height="20" loading="lazy">Beilagen aus SharePoint als PDF zusammengestellt</li>
+            </ol>
+            <div class="alt__ask2">
+              <div class="alt__askh"><img src="/assets/icons-hd/microsoft_mail.svg" alt="" width="22" height="22" loading="lazy"><div><b>E-Mail-Entwurf in Outlook erstellen</b><span>An die Kontaktadresse aus dem Profil: Begleitbrief und Projektbeschrieb, Budget mit Finanzierungsplan, Jahresrechnung und Statuten als PDF. Gesendet wird nichts.</span></div></div>
+              <div class="alt__askb"><span>Ablehnen</span><span class="is-go">Zulassen</span></div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <div class="alt__grid cx-more">
+        <div class="ptile alt__q"><h3>Passt die Stiftung?</h3><p>Zweck im Wortlaut, Tätigkeitsgebiet und Förderart, Vergabungen mit den bekannten Beträgen und Empfängern, Jahresberichte mit Vermögen, Stiftungsrat. Meldungen im SHAB zeigen etwa, ob eine Stiftung in Liquidation ist.</p></div>
+        <div class="ptile alt__q"><h3>Listen abgleichen und lesen</h3><p>Ihre Excel-Liste mit bis zu 100 Stiftungen gleicht Kontexus in einer Abfrage ab: über die UID eindeutig, über den Namen mit Rückfrage bei mehreren Kandidaten, mit Rechtsstatus (aktiv, in Liquidation, aufgelöst) und einem Auszug des Zwecks. Ihre gespeicherten Listen in Fundraiso liest er gratis.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="fakten">
+    <div class="wrap">
+      <div class="ptile alt__facts">
+        <div class="cx-facts__head">
+          <span class="cx-pair" aria-hidden="true"><span class="atile"><img src="/assets/icons-hd/fundraiso.svg" alt="" width="40" height="40" loading="lazy"></span><span class="atile"><svg viewBox="-36 -36 72 72"><g stroke="#6B9FFF" stroke-width="9.67" stroke-linecap="round" fill="none"><line x1="15.322" y1="-15.322" x2="27.542" y2="-27.542"/><line x1="15.322" y1="15.322" x2="27.542" y2="27.542"/><line x1="-15.322" y1="15.322" x2="-27.542" y2="27.542"/><line x1="-15.322" y1="-15.322" x2="-27.542" y2="-27.542"/></g><circle r="8.954" fill="#6B9FFF"/></svg></span></span>
+          <h2 class="alt__h2">Kontexus und Fundraiso auf einen Blick</h2>
+        </div>
+        <table>
+          <tbody>
+            <tr><th scope="row">Was</th><td>Stiftungen und andere Geldgeber suchen, Profile, Stiftungsrat, Jahresberichte und Vergabungen lesen, Geldgeber ähnlicher Organisationen finden, Listen abgleichen; nur lesen</td></tr>
+            <tr><th scope="row">Zusammen mit</th><td>SharePoint, OneDrive, Word, Excel, Outlook-Mail und -Kalender, Websuche</td></tr>
+            <tr><th scope="row">Zugang</th><td>Auf Anfrage für Ihre Organisation freigeschaltet; eigener API-Token aus Ihrem Fundraiso-Konto, Plan Business; Datenpakete core-org, advanced-org und financials je nach Aufgabe</td></tr>
+            <tr><th scope="row">Kosten der Abfragen</th><td>Zählen gegen Ihr Fundraiso-Kontingent; vor teuren Schritten nennt Kontexus den Preis und fragt</td></tr>
+            <tr><th scope="row">Betrieb</th><td>Plattform und Standardmodell in Schweizer Rechenzentren bei Infomaniak, keine Inhalte im Modelltraining</td></tr>
+            <tr><th scope="row">Preise</th><td>Ab CHF 60 pro Nutzer und Monat, exkl. MwSt. <a href="/#preise">Alle Stufen</a></td></tr>
+          </tbody>
+        </table>
+        <p class="alt__stand">Stand: Dezember 2026</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-t">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="overline">Fragen</p>
+        <h2 class="section__title" id="faq-t">Häufige Fragen</h2>
+      </div>
+      <div class="ptile faq">
+        <details><summary><h3>Kann ich einen KI-Assistenten mit Fundraiso verbinden?</h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><p>Ja. Kontexus von der LLMify AG in Cham ist ein KI-Arbeitsplatz, der in der Schweiz läuft und über die Schnittstelle von Fundraiso angebunden ist. Sie erstellen in Fundraiso unter Konto → API Keys einen API-Token und tragen ihn in Kontexus unter Einstellungen → Plugins → Fundraiso ein, für sich allein oder für die ganze Organisation. Das Fundraiso-Konto braucht den Plan Business und das Datenpaket core-org; für Stiftungsrat und Handelsamtsblatt zusätzlich advanced-org, für Jahresberichte, Vergabungen und die Geldgeber ähnlicher Organisationen financials. Fundraiso schalten wir für Ihre Organisation auf Anfrage frei. Eine eigene Entwicklung oder ein Automatisierungsdienst ist nicht nötig.</p></details>
+        <details><summary><h3>Was bringt Kontexus zusätzlich zu Fundraiso?</h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><p>Die Arbeit zwischen den Anwendungen. Ein Gesuch beginnt selten in Fundraiso: Der Projektbeschrieb liegt in SharePoint oder OneDrive, die bisherigen Gesuche in einem Ordner, die Liste der angefragten Stiftungen in Excel. Kontexus verbindet das in einem Auftrag: Er liest den Projektbeschrieb, sucht in Fundraiso passende Stiftungen, trägt die Eingabefristen in Ihren Kalender ein und entwirft das Gesuch als Word-Dokument. Den Auftrag geben Sie in eigenen Worten. Was Fundraiso selbst anbietet, nutzen Sie weiter in Fundraiso.</p></details>
+        <details><summary><h3>Was darf Kontexus in Fundraiso tun?</h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><p>Nur lesen: suchen, Profile, Stiftungsrat, Jahresberichte und Vergabungen lesen und Ihre gespeicherten Listen lesen. Listen ändern, Gesuche einreichen oder Stiftungen anschreiben kann Kontexus in Fundraiso nicht. Was Kontexus in anderen Anwendungen schreibt, etwa eine Datei in SharePoint oder einen Termin im Kalender, geben Sie vorher frei, so ist es voreingestellt.</p></details>
+        <details><summary><h3>Was kostet eine Abfrage in Fundraiso?</h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><p>Fundraiso rechnet Suchen, gelesene Profile und weitere Abfragen wie Stiftungsrat oder Vergabungen gegen das Kontingent Ihrer Datenpakete ab. Kontexus ist angewiesen, sparsam damit umzugehen: Eine Suche holt bis zu 100 Treffer auf einmal, ein Profil liest er pro Auftrag nur einmal, und bevor er mehr als zwei Profile liest oder die Geldgeber ähnlicher Organisationen sucht, nennt er den Preis und fragt. Den Stand Ihres Kontingents zeigt Ihr Fundraiso-Konto.</p></details>
+        <details><summary><h3>Was kann Kontexus mit Fundraiso nicht?</h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><p>Was Fundraiso nicht über die Schnittstelle anbietet. Was nicht in den gelesenen Daten steht, etwa eine Eingabefrist oder eine Ansprechperson, ergänzt Kontexus nicht aus eigenem Wissen: Er sagt, wo man es findet, oder sucht es auf der Website der Stiftung, wenn die Websuche eingeschaltet ist. Daten aus Paketen, die Ihr Konto nicht hat, kann Kontexus nicht lesen; er sagt dann, welches Paket fehlt.</p></details>
+        <details><summary><h3>Wo liegen die Daten, wenn Kontexus mit Fundraiso arbeitet?</h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><p>Plattform und Standardmodell von Kontexus betreibt die LLMify AG, eine Schweizer Firma, bei Infomaniak in Schweizer Rechenzentren. Inhalte gehen nicht ins Modelltraining. Ein Frontier-Modell eines US-Anbieters ist optional und für die ganze Firma abschaltbar. Kontexus liest aus Fundraiso, was der Auftrag braucht; was Sie als Datei ablegen, liegt danach in Ihrem SharePoint oder OneDrive. Für die Websuche geht die Suchanfrage an einen Suchdienst in den USA, nur wenn Ihre Organisation die Websuche eingeschaltet und Sie eingewilligt haben. Die Daten aus Fundraiso sind für Ihre eigene Organisation bestimmt: Wer etwas daraus weitergibt, nennt Fundraiso als Quelle.</p></details>
+      </div>
+      <p class="alt__note">Mehr zu Kontexus: <a href="/npo/">Kontexus für NPOs</a>, <a href="/bexio-ki/">KI für bexio</a> und die <a href="/#faq">Fragen auf der Startseite</a>.</p>
+    </div>
+  </section>
+</main>
+
+<div class="alps" aria-hidden="true"><div class="alps__far"></div><div class="alps__near"></div></div>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <img class="footer__logo" src="/assets/full_logo_black.png" alt="LLMify" width="2487" height="584" loading="lazy">
+        <p>Souveräne KI für die Schweiz.</p>
+        <img class="footer__eth" src="/assets/eth-startup-tight.png" alt="Start-up der ETH Zürich" width="2518" height="401" loading="lazy">
+      </div>
+      <div class="footer__col">
+        <h4>Adresse</h4>
+        <p>LLMify AG<br>Sinserstrasse 67<br>6330 Cham, Schweiz</p>
+        <p>CHE&#8209;479.856.227</p>
+      </div>
+      <div class="footer__col">
+        <h4>Kontakt</h4>
+        <a href="mailto:info@llmify.ch">info@llmify.ch</a>
+        <a href="https://www.linkedin.com/company/llmify" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
+    <div class="footer__legal">
+      <span>© <span id="year">2026</span> LLMify AG</span>
+      <span class="footer__legallinks">
+        <a href="/npo/">Für NPOs</a>
+        <a href="https://kontexus.ch" class="footer__login">Anmelden</a>
+        <a href="/#impressum">Impressum</a>
+        <a href="/#datenschutz">Datenschutz</a>
+      </span>
+    </div>
+    <p class="footer__marks">Genannte Marken und Logos gehören ihren Inhabern. Sie zeigen, mit welchen Anwendungen Kontexus arbeitet; eine Partnerschaft oder Empfehlung ist damit nicht verbunden.</p>
+  </div>
+</footer>
+<script src="/js/page.js?v=20261208d"></script>
+</body>
+</html>

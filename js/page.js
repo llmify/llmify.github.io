@@ -83,24 +83,38 @@
    Mouse: shown while the pointer is on the element. Touch: a tap opens it, a tap elsewhere
    closes it. Keyboard: shown while the element has focus. One note per card, placed above
    the element if there is room in the card's picture area, otherwise below, and kept
-   inside it horizontally. */
+   inside it horizontally. A tile that opens a page of its own (a[data-go]) puts a link to it
+   at the end of its note; the mouse can move onto that note, so it closes a moment after
+   the pointer leaves the tile and stays while the pointer is on the note. */
 (function () {
-  var open = null;
+  var open = null, later = 0;
+  function hideSoon(el) { clearTimeout(later); later = setTimeout(function () { hide(el); }, 250); }
   function tipFor(vis) {
     var t = vis.querySelector(':scope > .hint__tip');
     if (!t) {
       t = document.createElement('div'); t.className = 'hint__tip'; t.setAttribute('role', 'tooltip');
       t.id = 'hint-' + Math.random().toString(36).slice(2, 8); vis.appendChild(t);
+      t.addEventListener('pointerenter', function () { clearTimeout(later); });
+      t.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && open) hideSoon(open); });
+      t.addEventListener('click', function (e) { e.stopPropagation(); });
     }
     return t;
   }
   function show(el) {
     var vis = el.closest('.card__vis'); if (!vis) return;
+    clearTimeout(later);
     if (open && open !== el) hide(open);
     var t = tipFor(vis);
     t.innerHTML = '<b></b><span></span>';
     t.firstChild.textContent = el.dataset.hintT || ''; t.lastChild.textContent = el.dataset.hint || '';
-    el.setAttribute('aria-describedby', t.id);
+    var go = el.querySelector('a[data-go]');
+    if (go) {
+      var g = document.createElement('a'); g.className = 'hint__go'; g.href = go.getAttribute('href');
+      g.tabIndex = -1; g.textContent = go.dataset.go; t.appendChild(g);   /* the tile itself is the keyboard's link */
+      g.addEventListener('mousedown', function (e) { e.preventDefault(); });   /* keep focus: a focusout would close the note */
+    }
+    t.classList.toggle('is-link', !!go);
+    (el.querySelector('a') || el).setAttribute('aria-describedby', t.id);
     var v = vis.getBoundingClientRect(), r = el.getBoundingClientRect();
     t.style.left = '0px'; t.style.top = '0px';
     var w = t.offsetWidth, h = t.offsetHeight, gap = 8;
@@ -112,22 +126,31 @@
     t.classList.add('is-on'); open = el;
   }
   function hide(el) {
+    (el.querySelector('a') || el).removeAttribute('aria-describedby');
+    if (open !== el) return;   /* the card's one note now belongs to another tile */
     var vis = el.closest('.card__vis'); var t = vis && vis.querySelector(':scope > .hint__tip');
     if (t) t.classList.remove('is-on');
-    el.removeAttribute('aria-describedby');
-    if (open === el) open = null;
+    open = null;
   }
   document.querySelectorAll('#produkt .hint').forEach(function (el) {
     el.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') show(el); });
-    el.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hide(el); });
+    el.addEventListener('pointerleave', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      if (el.querySelector('a[data-go]')) hideSoon(el); else hide(el);
+    });
     /* keyboard focus only; a click or tap also focuses, but is handled below */
-    el.addEventListener('focus', function () { if (el.matches(':focus-visible')) show(el); });
-    el.addEventListener('blur', function () { hide(el); });
+    el.addEventListener('focusin', function (e) { if (e.target.matches(':focus-visible')) show(el); });
+    el.addEventListener('focusout', function () { hide(el); });
     var lastType = '';
     el.addEventListener('pointerdown', function (e) { lastType = e.pointerType; });
     el.addEventListener('click', function (e) {
       e.stopPropagation();
-      if (lastType === 'mouse') return;   /* the mouse shows it by pointing */
+      var type = lastType; lastType = '';
+      var link = e.target.closest('a');
+      /* the mouse shows it by pointing; a link opens at once, also from the keyboard (detail 0) */
+      if (type === 'mouse' || (link && e.detail === 0)) return;
+      /* touch on a link: the first tap shows the note, a second tap on the same tile opens the page */
+      if (link) { if (open !== el) { e.preventDefault(); show(el); } return; }
       if (open === el) hide(el); else show(el);
     });
   });

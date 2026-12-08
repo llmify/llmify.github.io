@@ -1144,18 +1144,35 @@
       return;
     }
     var c = pickCase(icon); if (!c) return;
+    clicked = true; $('tipHint').textContent = '';
     if (isStacked()) { clearTimeout(tipT); hideTip(); }
     waitingNext = false;
     play(c);
   });
 
-  var tipFor = null, tipT = 0;
+  /* applications with a page of their own (German only, so not on the translated pages): their
+     tip ends with a link to it, and the mouse can move onto the tip to click it. The tip then
+     closes a moment after the pointer leaves the tile and stays while the pointer is on it. */
+  var PAGES = I18N ? {} : { bexio: ['/bexio-ki/', 'KI für bexio →'], fundraiso: ['/fundraiso-ki/', 'KI für Fundraiso →'] };
+  var tipGo = document.createElement('a'); tipGo.className = 'tip__go'; tipGo.tabIndex = -1; tipGo.hidden = true;
+  /* a press on the link must not move focus: the tile's focusout would close the tip before the click lands */
+  tipGo.addEventListener('mousedown', function (e) { e.preventDefault(); });
+  tip.appendChild(tipGo);
+  var tipFor = null, tipT = 0, tipLater = 0, clicked = false;
+  function hideTipSoon(b) { clearTimeout(tipLater); tipLater = setTimeout(function () { hideTip(b); }, 250); }
+  tip.addEventListener('pointerenter', function () { clearTimeout(tipLater); });
+  tip.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse' && tipFor) hideTipSoon(tipFor); });
   function showTip(b) {
+    clearTimeout(tipLater);
     tipFor = b;
     var icon = b.dataset.icon, t = icon === 'swiss' ? SWISS : icon === 'plus' ? PLUS : TIPS[icon];
     $('tipTitle').innerHTML = (icon === 'swiss' ? FLAG : icon === 'plus' ? PLUS_SVG : '<img src="' + src(icon) + '" alt="">') + '<span>' + esc(t[0]) + '</span>';
     $('tipText').textContent = t[1];
-    $('tipHint').textContent = icon === 'plus' ? PLUS[2] : icon !== 'swiss' && casesFor(icon).length ? tr('Ein Klick auf die Kachel zeigt ein Beispiel.') : '';
+    var page = PAGES[icon];
+    /* «a click shows an example»: only until the first click on a tile, and not next to a link */
+    $('tipHint').textContent = icon === 'plus' ? PLUS[2] : icon !== 'swiss' && !page && !clicked && casesFor(icon).length ? tr('Ein Klick auf die Kachel zeigt ein Beispiel.') : '';
+    tipGo.hidden = !page; tip.classList.toggle('is-link', !!page);
+    if (page) { tipGo.href = page[0]; tipGo.textContent = page[1]; }
     var r = b.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight, vw = document.documentElement.clientWidth, vh = window.innerHeight;
     var x = Math.min(Math.max(12, r.left + r.width / 2 - tw / 2), vw - tw - 12);
     var y = r.top - th - 12;
@@ -1165,23 +1182,40 @@
     tip.style.setProperty('--ty', Math.round(y) + 'px');
     tip.classList.add('is-on');
   }
-  function hideTip(b) { if (b && b !== tipFor) return; tipFor = null; tip.classList.remove('is-on'); }
+  function hideTip(b) { if (b && b !== tipFor) return; clearTimeout(tipLater); tipFor = null; tip.classList.remove('is-on'); }
 
   function untilt(b) { b.classList.remove('is-tracking'); b.style.removeProperty('--rx'); b.style.removeProperty('--ry'); }
   grid.addEventListener('pointerover', function (e) {
     /* phones: no tip under the finger; a tap plays the example (the Swiss tile shows its tip on click) */
     if (e.pointerType !== 'mouse' && isStacked()) return;
-    var b = e.target.closest('.h-tile'); if (b && b !== tipFor) showTip(b);
+    var b = e.target.closest('.h-tile'); if (!b) return;
+    if (b !== tipFor) showTip(b); else clearTimeout(tipLater);   /* back on the tile from its tip: keep it */
   });
-  grid.addEventListener('pointerout', function (e) { var b = e.target.closest('.h-tile'); if (!b || b.contains(e.relatedTarget)) return; hideTip(b); untilt(b); });
+  grid.addEventListener('pointerout', function (e) {
+    var b = e.target.closest('.h-tile'); if (!b || b.contains(e.relatedTarget)) return;
+    if (e.pointerType === 'mouse' && PAGES[b.dataset.icon]) hideTipSoon(b); else hideTip(b);
+    untilt(b);
+  });
   grid.addEventListener('focusin', function (e) {
     var b = e.target.closest('.h-tile'); if (!b) return;
     /* phones: a tap focuses the button too; show the tip only for keyboard focus */
     if (isStacked() && !b.matches(':focus-visible')) return;
     showTip(b);
   });
-  grid.addEventListener('focusout', function (e) { var b = e.target.closest('.h-tile'); if (b) hideTip(b); });
-  window.addEventListener('scroll', function () { hideTip(); }, { passive: true });
+  grid.addEventListener('focusout', function (e) {
+    var b = e.target.closest('.h-tile'); if (!b || (e.relatedTarget && tip.contains(e.relatedTarget))) return;
+    hideTip(b);
+  });
+  /* scrolling: the tip follows a tile that is still under the pointer (a small scroll on a trackpad
+     used to hide it for good, as no new pointerover comes while the pointer stays on the tile) */
+  var scrollRaf = 0;
+  window.addEventListener('scroll', function () {
+    if (!tipFor || scrollRaf) return;
+    scrollRaf = requestAnimationFrame(function () {
+      scrollRaf = 0;
+      if (tipFor && !isStacked() && (tipFor.matches(':hover') || tip.matches(':hover'))) showTip(tipFor); else hideTip();
+    });
+  }, { passive: true });
 
   /* the hovered tile tilts toward the cursor, like a physical tile; one write per frame.
      Only the single tile moves, the wall stays flat. */
