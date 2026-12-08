@@ -329,6 +329,8 @@ def main():
     for lang, cfg in LANGS.items():
         idx = {'fr': 1, 'it': 2, 'en': 3}[lang]
         html = src.replace(alt_block, '@@ALT@@', 1)
+        # Links to pages that exist only in German (marked data-de-only).
+        html = re.sub(r'\s*<a class="card__more" href="[^"]*" data-de-only>[^<]*</a>', '', html)
         # Texte, längste zuerst, damit ein Satz vor seinen Teilen ersetzt wird.
         for e in sorted(T, key=lambda e: -len(e[0])):
             new = french_spaces(e[idx]) if lang == 'fr' and not e[0].startswith('subject=') else e[idx]

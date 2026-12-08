@@ -321,10 +321,17 @@ def main():
         html = html.replace('"inLanguage": "de-CH"', '"inLanguage": "' + cfg['html_lang'] + '"')
         # the NPO page has its own language versions (tools/i18n_npo.py)
         html = html.replace('<a href="/npo/">', '<a href="/' + lang + '/npo/">')
-        # the comparison page /chatgpt-alternative-schweiz/ and the connector pages (/bexio-ki/)
+        # the comparison page /chatgpt-alternative-schweiz/ and the connector pages (/bexio-ki/, /fundraiso-ki/)
         # exist only in German so far: drop their links (marked data-de-only) from the translated pages
         html = re.sub(r'<p class="faq__more" data-de-only>.*?</p>', '', html)
         html = re.sub(r'\s*<a href="[^"]*" data-de-only>[^<]*</a>', '', html)
+        # links marked data-de-unwrap keep their content: the home page's bexio and Fundraiso tiles
+        # turn back into focusable spans, a word in running text back into plain text. Before
+        # translate(), so the keys in tools/i18n/strings_*.json still match.
+        html = re.sub(r'<li class="(tile[^"]*) hint tile--link" data-hint-t="([^"]*)" (data-hint="[^"]*")><a class="tile__face" href="[^"]*" data-go="[^"]*" data-de-unwrap>(<img src="[^"]*") alt="[^"]*"></a></li>',
+                      r'<li class="\1 hint" tabindex="0" data-hint-t="\2" \3 aria-label="\2"><span class="tile__face">\4 alt=""></span></li>', html)
+        html = re.sub(r'<a href="[^"]*" data-de-unwrap>([^<]*)</a>', r'\1', html)
+        assert 'data-de-unwrap' not in html, 'data-de-unwrap left on a translated page'
         html = translate(html, table, idx_map[lang])
         inject = '<script>window.HERO_I18N = %s;</script>\n' % json.dumps(table, ensure_ascii=False)
         html, n = re.subn(r'(<script src="\.\./js/hero\.js[^"]*"></script>)', lambda m: inject + m.group(1), html, count=1)

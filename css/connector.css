@@ -43,11 +43,11 @@
    for screen readers and crawlers but are not shown */
 .cx-flow { display: flex; align-items: center; gap: 10px; padding: 24px 26px 0; }
 .cx-flow__end { display: flex; align-items: center; }
-.cx-flow__end .atile { flex: none; width: 36px; height: 36px; }
+.cx-flow__end .atile { flex: none; width: 38px; height: 38px; }
+.cx-flow__end .atile--sq { width: 34px; height: 34px; }   /* a filled plate looks larger than a white tile: as on npo/ (38 vs 42) */
 .cx-flow__end > span:last-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.cx-flow__arrow { width: 28px; height: 2px; position: relative; background: repeating-linear-gradient(90deg, rgba(54,116,217,.55) 0 4px, transparent 4px 8px); }
-.cx-flow__arrow::after { content: ""; position: absolute; right: -1px; top: 50%; width: 7px; height: 7px; margin-top: -4px;
-  border-top: 2px solid var(--accent); border-right: 2px solid var(--accent); transform: rotate(45deg); }
+.cx-flow__arrow { flex: none; width: 30px; height: 12px; opacity: .7;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 12'%3E%3Cpath d='M2 6h25M22 1.5 27 6l-5 4.5' fill='none' stroke='%233674D9' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
 .cx-ex__text { padding: 14px 26px 0; }
 .cx-ex__text h3 { font-family: var(--display); font-weight: 700; font-size: 1.25rem; letter-spacing: -0.02em; line-height: 1.2; margin: 0 0 8px; }
 .cx-ex__text p { margin: 0; color: var(--muted); font-size: .9375rem; line-height: 1.55; }
@@ -64,6 +64,7 @@
 .cx-facts__head .alt__h2 { margin: 0; }
 .cx-pair { display: flex; align-items: center; gap: 6px; flex: none; }
 .cx-pair .atile { width: 40px; height: 40px; }
+.cx-pair .atile--sq { width: 36px; height: 36px; }
 .cx-pair .atile svg { width: 58%; height: 58%; }
 .cx-pair::before { content: ""; order: 1; width: 14px; height: 2px; background: repeating-linear-gradient(90deg, rgba(54,116,217,.55) 0 3px, transparent 3px 6px); }
 .cx-pair .atile:last-child { order: 2; }
