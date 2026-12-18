@@ -1,0 +1,98 @@
+/* chatgpt-alternative-schweiz/: the hero stage and the comparison. Loaded after page.css,
+   only on that page. The rest of the topic-page styles (.alt__*) is in page.css. */
+
+/* ---------- head: a map of Switzerland made of tiles behind the text ---------- */
+.alt .alt__top { padding-top: 30px; overflow-x: clip; }
+.ch { position: relative; min-height: min(720px, 52vw); display: flex; align-items: center; }
+.ch__txt { position: relative; z-index: 1; width: 470px; padding-bottom: 60px; }
+.alt .ch h1.section__title { font-size: clamp(2.1rem, 3.5vw, 3rem); line-height: 1.1; }
+.ch .section__lead { margin-top: 22px; }
+.ch .alt__ctas { margin-top: 30px; }
+/* the map reaches past the column on the right and fades out under the text on the left */
+.ch__map { position: absolute; top: 50%; left: 250px; width: min(1080px, calc(50vw + 300px)); transform: translateY(-50%); }
+.ch__svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ch__svg--m { display: none; }
+.ch__land path, .ch__way path { fill: var(--accent); stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; }
+/* the fade next to the text: a gradient in the page colour over the land. Not a CSS mask, Safari
+   ignores those on SVG groups */
+.ch__fade stop { stop-color: var(--bg); }
+.ch__way path { opacity: 0; animation: chWay 9s ease-out infinite; animation-delay: calc(var(--i) * 1s + var(--s) * .09s + .6s); }
+@keyframes chWay { 0% { opacity: 0; } 2% { opacity: .95; } 11%, 100% { opacity: 0; } }
+/* notes and links as on the home page (.hint in page.js) */
+.ch__t { cursor: help; outline: none; }
+.ch__t:has(a) { cursor: pointer; }
+.ch__t a { outline: none; }
+.ch__t:hover, .ch__t:focus-visible, .ch__t:has(a:focus-visible) { filter: drop-shadow(0 0 1.2px var(--accent)) drop-shadow(0 3px 5px rgba(54,116,217,.45)); }
+.ch__white { fill: #fff; stroke: rgba(54,116,217,.28); stroke-width: .6; }
+.ch__k { fill: #fff; stroke: var(--accent); stroke-width: 1; filter: drop-shadow(0 8px 12px rgba(54,116,217,.35)); }
+.ch__plus { fill: var(--bg); stroke: var(--accent); stroke-opacity: .6; stroke-width: 1; stroke-dasharray: 3 2.4; }
+.ch__plusx { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; }
+@media (prefers-reduced-motion: reduce) { .ch__way path { animation: none; } }
+@media (max-width: 1360px) { .ch__fade rect { transform: translateX(42px); } }   /* the text covers more of the narrower map */
+@media (max-width: 1020px) {
+  .ch { display: block; min-height: 0; }
+  .ch__txt { width: auto; padding-bottom: 0; }
+  .ch__map { position: relative; top: auto; left: auto; width: 100%; transform: none; margin-top: 34px; }
+  .ch__fade { display: none; }
+}
+@media (max-width: 640px) {
+  .ch__svg--d { display: none; }
+  .ch__svg--m { display: block; width: calc(100% + 24px); margin: 0 -12px; }
+}
+
+/* the systems as a list, four groups side by side */
+.ch__list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+.ch__list .alt__group { border-top: 2px solid var(--line-soft); padding-top: 16px; }
+.ch__list a { color: var(--accent); }
+.ch__list + .alt__note { margin-top: 34px; }
+.ch__list a:hover { text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 900px) { .ch__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .ch__list { grid-template-columns: 1fr; gap: 22px; } }
+
+/* ---------- end of the page ---------- */
+.vs__end { text-align: center; }
+.vs__end .alt__ctas { justify-content: center; }
+
+/* ---------- comparison with ChatGPT and Microsoft 365 Copilot ---------- */
+.vs3 { padding: 8px 30px 14px; }
+.vs3 table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; font-size: .9375rem; line-height: 1.5; }
+.vs3 col.h { width: 15%; }
+.vs3 th, .vs3 td { text-align: left; vertical-align: top; padding: 16px 18px; }
+.vs3 thead th { font-family: var(--display); font-weight: 600; font-size: 1.0625rem; padding-top: 20px; }
+.vs3 thead small { display: block; font: 400 .8125rem/1.4 var(--font); color: var(--muted); }
+.vs3 tbody th { font-weight: 600; padding-left: 0; }
+.vs3 tbody td { color: var(--muted); }
+.vs3 tbody th, .vs3 tbody td { border-top: 1px solid var(--line-soft); }
+.vs3 .k { background: rgba(54,116,217,.06); color: var(--text); }
+.vs3 thead .k { color: var(--accent); border-radius: 16px 16px 0 0; }
+.vs3 tbody tr:last-child .k { border-radius: 0 0 16px 16px; }
+.vs3__bar { display: none; }
+.vs__src { margin-top: 16px; font-size: .8125rem; line-height: 1.6; color: var(--muted); max-width: 62em; }
+.vs__src a { color: var(--accent); }
+.vs__src a:hover { text-decoration: underline; text-underline-offset: 2px; }
+
+
+@media (max-width: 760px) {
+  /* a table of two columns: Kontexus, and the product chosen in the head. The blue column runs
+     through from the head to the last row, so it is the ground of the whole box */
+  .vs3 { --pad: 14px; padding: 0; overflow: clip; background: linear-gradient(to right, #f1f5fc 50%, #fff 50%); }
+  .vs3__bar { position: sticky; top: var(--nav-h); z-index: 2; display: grid; grid-template-columns: 1fr 1fr; align-items: center; border-bottom: 1px solid var(--line-soft); border-radius: var(--r-card) var(--r-card) 0 0; background: linear-gradient(to right, #f1f5fc 50%, #fff 50%); }
+  .vs3__bar b { padding: 18px var(--pad); font: 600 1.0625rem/1.2 var(--display); color: var(--accent); }
+  .vs3__bar fieldset { position: relative; display: grid; grid-template-columns: 1fr 1fr; margin: 0 8px; padding: 3px; min-width: 0; border: 0; border-radius: 11px; background: #f0f1f4; }
+  .vs3__bar legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .vs3__bar input { position: absolute; opacity: 0; }
+  .vs3__bar span { display: block; padding: 9px 2px; border-radius: 8px; text-align: center; font: 600 .8125rem/1 var(--font); color: var(--muted); }
+  .vs3__bar input:checked + span { background: #fff; color: var(--text); box-shadow: 0 1px 3px rgba(20,24,34,.16); }
+  .vs3__bar input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .vs3 colgroup, .vs3 thead { display: none; }
+  .vs3 table, .vs3 tbody { display: block; }
+  .vs3 table { font-size: .875rem; line-height: 1.45; }
+  .vs3 tbody tr { display: grid; grid-template-columns: 1fr 1fr; padding: 14px 0 16px; border-top: 1px solid var(--line-soft); }
+  .vs3 tbody tr:first-child { border-top: 0; }
+  .vs3 tbody th, .vs3 tbody td { display: block; border: 0; padding: 0 var(--pad); min-width: 0; overflow-wrap: break-word; }
+  .vs3 tbody th { grid-column: 1 / -1; margin-bottom: 6px; font-size: .8125rem; }
+  .vs3 tbody td.k { background: none; }
+  .vs3 tbody td::before { content: attr(data-c) ": "; position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }   /* for screen readers, the head is above */
+  .vs3 tbody td:nth-of-type(3), .vs3:has(#cmp-cop:checked) tbody td:nth-of-type(2) { display: none; }
+  .vs3:has(#cmp-cop:checked) tbody td:nth-of-type(3) { display: block; }
+}

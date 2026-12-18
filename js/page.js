@@ -79,7 +79,8 @@
   });
 })();
 
-/* product cards: notes on .hint elements (data-hint-t = title, data-hint = text).
+/* product cards, and the map on chatgpt-alternative-schweiz/ (.ch__map): notes on .hint
+   elements (data-hint-t = title, data-hint = text).
    Mouse: shown while the pointer is on the element. Touch: a tap opens it, a tap elsewhere
    closes it. Keyboard: shown while the element has focus. One note per card, placed above
    the element if there is room in the card's picture area, otherwise below, and kept
@@ -101,7 +102,7 @@
     return t;
   }
   function show(el) {
-    var vis = el.closest('.card__vis'); if (!vis) return;
+    var vis = el.closest('.card__vis, .ch__map'); if (!vis) return;
     clearTimeout(later);
     if (open && open !== el) hide(open);
     var t = tipFor(vis);
@@ -119,7 +120,7 @@
     t.style.left = '0px'; t.style.top = '0px';
     var w = t.offsetWidth, h = t.offsetHeight, gap = 8;
     var x = r.left - v.left + r.width / 2 - w / 2;
-    x = Math.max(0, Math.min(x, v.width - w));
+    x = Math.max(0, Math.min(x, v.width - w, document.documentElement.clientWidth - v.left - w - 8));   /* the map can be wider than the window */
     var above = r.top - v.top - gap - h, below = r.bottom - v.top + gap;
     var y = above >= -12 ? above : below;
     t.style.left = Math.round(x) + 'px'; t.style.top = Math.round(y) + 'px';
@@ -128,11 +129,11 @@
   function hide(el) {
     (el.querySelector('a') || el).removeAttribute('aria-describedby');
     if (open !== el) return;   /* the card's one note now belongs to another tile */
-    var vis = el.closest('.card__vis'); var t = vis && vis.querySelector(':scope > .hint__tip');
+    var vis = el.closest('.card__vis, .ch__map'); var t = vis && vis.querySelector(':scope > .hint__tip');
     if (t) t.classList.remove('is-on');
     open = null;
   }
-  document.querySelectorAll('#produkt .hint').forEach(function (el) {
+  document.querySelectorAll('#produkt .hint, .ch__map .hint').forEach(function (el) {
     el.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') show(el); });
     el.addEventListener('pointerleave', function (e) {
       if (e.pointerType !== 'mouse') return;
