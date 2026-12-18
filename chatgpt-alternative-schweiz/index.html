@@ -20,7 +20,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/page.css?v=20261208f">
-<link rel="stylesheet" href="/css/alt.css?v=20261218a">
+<link rel="stylesheet" href="/css/alt.css?v=20261218b">
 <!-- A page that answers one question in the words people ask it: «Schweizer Alternative
      zu ChatGPT/Copilot», with bexio and Microsoft 365. Search engines and AI assistants
      quote pages like this; statements about the product come from the home page
@@ -167,13 +167,13 @@
 
   <!-- the comparison people search for. Statements about other products come from the
        makers' own pages (linked below the table), checked on the date given there. Check them
-       again before changing that date. No judgement about other products. -->
+       again before changing that date. Only the last row is our own view. -->
   <section class="section">
     <div class="wrap">
       <div class="section__head">
         <p class="overline">Vergleich</p>
         <h2 class="section__title">Kontexus, ChatGPT und Microsoft Copilot <span class="grad">im Vergleich.</span></h2>
-        <p class="section__lead">Zwei Punkte machen den Unterschied: wer die KI wo betreibt, und an welche Systeme sie angebunden ist.</p>
+        <p class="section__lead">Zwei Punkte machen den Unterschied: wer die KI betreibt und wo, und an welche Systeme sie angebunden ist.</p>
       </div>
       <div class="ptile vs3">
         <table>
@@ -181,16 +181,17 @@
           <thead><tr><th></th><th scope="col" class="k">Kontexus</th><th scope="col">ChatGPT<small>Business und Enterprise</small></th><th scope="col">Microsoft 365 Copilot</th></tr></thead>
           <tbody>
             <tr><th scope="row">Anbieter</th><td class="k" data-c="Kontexus">LLMify AG, Cham</td><td data-c="ChatGPT Business und Enterprise">OpenAI, USA</td><td data-c="Microsoft 365 Copilot">Microsoft, USA</td></tr>
-            <tr><th scope="row">Betrieb und Daten</th><td class="k" data-c="Kontexus">Plattform und Standardmodell in Schweizer Rechenzentren bei Infomaniak, auf Wunsch On-Premise.</td><td data-c="ChatGPT Business und Enterprise">Cloud von OpenAI. Bei Enterprise ist die Datenregion wählbar, eine davon ist Europa mit der Schweiz. Bei Business ist keine Wahl vorgesehen.</td><td data-c="Microsoft 365 Copilot">Cloud von Microsoft. Für Kunden in der Schweiz gilt die EU-Datengrenze, also Rechenzentren in der EU und der EFTA.</td></tr>
+            <tr><th scope="row">Speicherung</th><td class="k" data-c="Kontexus">In Schweizer Rechenzentren bei Infomaniak, auf Wunsch On-Premise</td><td data-c="ChatGPT Business und Enterprise">Cloud von OpenAI. Neue Kunden können, wo verfügbar, eine Region wählen, auch Europa (EWR und Schweiz). Bei Business liegen befristet auch Kopien in den USA.</td><td data-c="Microsoft 365 Copilot">Cloud von Microsoft. Bei einem Schweizer Mandanten liegen gespeicherte Copilot-Verläufe und die Inhalte von Outlook, SharePoint, OneDrive und Teams in der Schweiz.</td></tr>
+            <tr><th scope="row">Verarbeitung durch das Modell</th><td class="k" data-c="Kontexus">In der Schweiz mit dem Standardmodell. US-Modelle optional, über Microsoft Azure in der EU-Datenzone</td><td data-c="ChatGPT Business und Enterprise">Bei Enterprise für berechtigte Kunden auf eine Region beschränkbar, auch Europa</td><td data-c="Microsoft 365 Copilot">Grundsätzlich innerhalb der EU-Datengrenze (EU und EFTA), mit Ausnahmen, etwa bei Spitzenlast oder bei einzelnen Modellen</td></tr>
             <tr><th scope="row">US CLOUD Act</th><td class="k" data-c="Kontexus">Nicht mit dem Standardmodell. Für angebundene Dienste von US-Anbietern gilt er weiterhin.</td><td data-c="ChatGPT Business und Enterprise">Ja, US-Anbieter</td><td data-c="Microsoft 365 Copilot">Ja, US-Anbieter</td></tr>
             <tr><th scope="row">Modell</th><td class="k" data-c="Kontexus">Open-Weight-Modell, von LLMify in der Schweiz betrieben. US-Modelle optional und für alle sperrbar.</td><td data-c="ChatGPT Business und Enterprise">Modelle von OpenAI</td><td data-c="Microsoft 365 Copilot">Modelle unter anderem von OpenAI und Anthropic</td></tr>
             <tr><th scope="row">Training mit Ihren Daten</th><td class="k" data-c="Kontexus">Nein</td><td data-c="ChatGPT Business und Enterprise">Standardmässig nein</td><td data-c="Microsoft 365 Copilot">Nein</td></tr>
-            <tr><th scope="row">Angebundene Systeme</th><td class="k" data-c="Kontexus">bexio, Handelsregister, MWST, Fedlex, Fundraiso, Microsoft 365 und weitere, ohne eigene Entwicklung</td><td data-c="ChatGPT Business und Enterprise">Apps für verbundene Dienste, die Ihre Administratoren freigeben</td><td data-c="Microsoft 365 Copilot">Word, Excel, PowerPoint, Outlook und Teams; weitere Systeme über Connectors und Agenten</td></tr>
-            <tr><th scope="row">Passt gut, wenn …</th><td class="k" data-c="Kontexus">Kundendaten in der Schweiz bleiben sollen und Arbeit über mehrere Systeme läuft.</td><td data-c="ChatGPT Business und Enterprise">Sie vor allem Texte, Ideen und Recherche brauchen.</td><td data-c="Microsoft 365 Copilot">Ihre Arbeit fast ganz in Microsoft 365 stattfindet und ein US-Anbieter für Sie passt.</td></tr>
+            <tr><th scope="row">Angebundene Systeme</th><td class="k" data-c="Kontexus">bexio, Handelsregister, MWST, Fedlex, Fundraiso, Microsoft 365, Word, Excel, PowerPoint und weitere</td><td data-c="ChatGPT Business und Enterprise">Unter anderem Microsoft 365, Google Workspace, Slack und GitHub, dazu Erweiterungen für Word, Excel und PowerPoint</td><td data-c="Microsoft 365 Copilot">Word, Excel, PowerPoint, Outlook und Teams; weitere Systeme über Connectors und Agenten</td></tr>
+            <tr><th scope="row">Passt gut, wenn …</th><td class="k" data-c="Kontexus">Kundendaten in der Schweiz bleiben sollen und Sie mit Schweizer Systemen wie bexio arbeiten.</td><td data-c="ChatGPT Business und Enterprise">Sie einen vielseitigen Assistenten mit den Modellen von OpenAI suchen und ein US-Anbieter für Sie passt.</td><td data-c="Microsoft 365 Copilot">Ihre Arbeit vor allem in Microsoft 365 stattfindet und ein US-Anbieter für Sie passt.</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="vs__src">Stand: 18. Dezember 2026, nach den Angaben der Anbieter. Quellen: OpenAI zu <a href="https://openai.com/business/pricing/" target="_blank" rel="noopener">Plänen</a>, <a href="https://help.openai.com/en/articles/9903489-data-residency-and-inference-residency-for-chatgpt" target="_blank" rel="noopener">Datenregionen</a> und <a href="https://openai.com/enterprise-privacy/" target="_blank" rel="noopener">Datenschutz</a>; Microsoft zu <a href="https://learn.microsoft.com/en-us/copilot/plan/microsoft-365-copilot-privacy" target="_blank" rel="noopener">Copilot und Datenschutz</a> und zur <a href="https://learn.microsoft.com/en-us/privacy/eudb/eu-data-boundary-learn" target="_blank" rel="noopener">EU-Datengrenze</a>. Verträge und Einstellungen können abweichen.</p>
+      <p class="vs__src">Stand: 18. Dezember 2026, nach den Angaben der Anbieter; die letzte Zeile ist unsere Einschätzung. Quellen: OpenAI zu <a href="https://openai.com/business/pricing/" target="_blank" rel="noopener">Plänen</a>, <a href="https://help.openai.com/en/articles/20001418-where-your-chatgpt-business-content-is-stored" target="_blank" rel="noopener">Speicherung bei Business</a>, <a href="https://help.openai.com/en/articles/9903489-data-residency-and-inference-residency-for-chatgpt" target="_blank" rel="noopener">bei Enterprise</a> und <a href="https://openai.com/enterprise-privacy/" target="_blank" rel="noopener">Datenschutz</a>; Microsoft zu <a href="https://learn.microsoft.com/en-us/microsoft-365/data-residency/m365-dr-product-terms" target="_blank" rel="noopener">Speicherung</a>, <a href="https://learn.microsoft.com/en-us/privacy/eudb/eu-data-boundary-learn" target="_blank" rel="noopener">EU-Datengrenze</a>, <a href="https://learn.microsoft.com/en-us/copilot/manage/copilot-flex-routing" target="_blank" rel="noopener">Spitzenlast</a>, <a href="https://learn.microsoft.com/en-us/copilot/implement/connect-to-ai-subprocessor" target="_blank" rel="noopener">Modellen von Anthropic</a> und <a href="https://learn.microsoft.com/en-us/copilot/plan/microsoft-365-copilot-privacy" target="_blank" rel="noopener">Datenschutz</a>. Verträge und Einstellungen können abweichen.</p>
       <div class="alt__ctas"><a class="btn btn--ghost" href="/#usecases">Beispiele ansehen</a></div>
     </div>
   </section>
@@ -204,10 +205,10 @@
       </div>
       <div class="ptile sw">
         <dl>
-          <div><dt><a href="https://www.swisscom.ch/de/business/kmu/it-cloud/new-way-of-working/swiss-ai-assistant.html" target="_blank" rel="noopener">Swisscom Swiss AI Assistant</a></dt><dd>Firmeneigene Chatbots, die Fragen aus hochgeladenen Dokumenten beantworten. Hosting und Verarbeitung in der Schweiz.</dd></div>
+          <div><dt><a href="https://www.swisscom.ch/de/business/kmu/it-cloud/new-way-of-working/swiss-ai-assistant.html" target="_blank" rel="noopener">Swisscom Swiss AI Assistant</a></dt><dd>Firmeneigene Chatbots, die Fragen aus eigenen und öffentlichen Quellen beantworten, übersetzen und zusammenfassen. Hosting und Verarbeitung in der Schweiz.</dd></div>
           <div><dt><a href="https://www.infomaniak.com/de/euria" target="_blank" rel="noopener">Infomaniak Euria</a></dt><dd>Chat-Assistent mit Open-Source-Modellen, auch in der kSuite von Infomaniak. Ausschliesslich in der Schweiz gehostet.</dd></div>
           <div><dt><a href="https://proton.me/de/business/lumo" target="_blank" rel="noopener">Proton Lumo</a></dt><dd>Chat-Assistent mit verschlüsseltem Chatverlauf, von der Genfer Firma Proton.</dd></div>
-          <div><dt><a href="https://alpineai.swiss/" target="_blank" rel="noopener">AlpineAI</a></dt><dd>KI-Plattform für Gesundheitswesen, Verwaltung und Hochschulen, auf Schweizer Servern.</dd></div>
+          <div><dt><a href="https://alpineai.swiss/" target="_blank" rel="noopener">AlpineAI</a></dt><dd>KI-Plattform vor allem für Gesundheitswesen, Verwaltung und Hochschulen, auf Schweizer Servern.</dd></div>
         </dl>
       </div>
       <p class="vs__src">Auswahl ohne Rangfolge, nach den Websites der Anbieter, Stand 18. Dezember 2026.</p>

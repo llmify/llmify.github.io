@@ -121,3 +121,4 @@
   .sw { padding: 4px 18px; }
   .sw dl > div { grid-template-columns: 1fr; }
 }
+@media (max-width: 360px) { .vs__ch { flex-wrap: wrap; row-gap: 10px; } }
