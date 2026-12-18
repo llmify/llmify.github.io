@@ -1,43 +1,41 @@
 /* chatgpt-alternative-schweiz/: the hero stage and the comparison. Loaded after page.css,
    only on that page. The rest of the topic-page styles (.alt__*) is in page.css. */
 
-/* ---------- head: the text, and a map of Switzerland made of tiles ---------- */
-.alt .alt__top { padding-top: 30px; }
-.ch { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.32fr); gap: 40px; align-items: center; margin-right: -40px; }
+/* ---------- head: a map of Switzerland made of tiles behind the text ---------- */
+.alt .alt__top { padding-top: 30px; overflow-x: clip; }
+.ch { position: relative; min-height: min(720px, 52vw); display: flex; align-items: center; }
+.ch__txt { position: relative; z-index: 1; width: 470px; padding-bottom: 60px; }
 .alt .ch h1.section__title { font-size: clamp(2.1rem, 3.5vw, 3rem); line-height: 1.1; }
 .ch .section__lead { margin-top: 22px; }
 .ch .alt__ctas { margin-top: 30px; }
-.ch__map { position: relative; container-type: inline-size; aspect-ratio: 760 / 720; }
-.ch__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.ch__r { fill: var(--accent); stroke: var(--accent); stroke-width: 5; stroke-linejoin: round; opacity: var(--o); animation: chWave 7s ease-out infinite; animation-delay: calc(var(--d) * .11s); }
-@keyframes chWave { 0%, 22%, 100% { opacity: var(--o); } 9% { opacity: calc(var(--o) + .2); } }
-.ch__lines { fill: none; stroke: var(--accent); stroke-opacity: .55; stroke-width: 1.75; }
-/* a point runs from each system to Kontexus, one system after the other */
-.ch__dot { fill: var(--accent); stroke: #fff; stroke-width: 2; offset-distance: 0%; opacity: 0; animation: chRun 7.7s cubic-bezier(.5,0,.4,1) infinite; animation-delay: calc(var(--i) * 1.1s); }
-@keyframes chRun { 0% { offset-distance: 0%; opacity: 0; } 3% { opacity: 1; } 17% { opacity: 1; } 20%, 100% { offset-distance: 100%; opacity: 0; } }
-.ch__kx, .ch__here, .ch__sys li { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); }
-.ch__kx { width: 13cqw; height: 13cqw; border-radius: 22%; background: #fff; display: grid; place-items: center; box-shadow: 0 0 0 1.5px var(--accent), 0 0 0 7px rgba(255,255,255,.75), 0 24px 40px -14px rgba(54,116,217,.6); }
-.ch__kx svg { width: 64%; height: 64%; }
-.ch__here { margin: 0; display: flex; align-items: center; gap: 10px; padding: 9px 16px 9px 10px; border-radius: 14px; background: #fff; box-shadow: var(--tile-shadow); font-size: .875rem; line-height: 1.35; white-space: nowrap; color: var(--muted); }
-.ch__here svg { width: 26px; height: 26px; border-radius: 6px; flex: none; }
-.ch__here b { display: block; font-weight: 600; color: var(--text); }
-.ch__sys { list-style: none; margin: 0; padding: 0; }
-.ch__sys li { height: 62px; margin-top: 0; display: flex; flex-direction: column; align-items: center; gap: 7px; font-size: .8125rem; line-height: 1.2; font-weight: 500; color: var(--text); white-space: nowrap; }
-.ch__sys .atile { width: 62px; height: 62px; flex: none; }
-.ch__sys .atile--plus { background: var(--bg); }
-@media (prefers-reduced-motion: reduce) { .ch__r, .ch__dot { animation: none; } }
+/* the map reaches past the column on the right and fades out under the text on the left */
+.ch__map { position: absolute; top: 50%; left: 250px; width: min(1080px, calc(50vw + 300px)); transform: translateY(-50%); }
+.ch__svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ch__svg--m { display: none; }
+.ch__land path, .ch__way path { fill: var(--accent); stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; }
+.ch__svg--d .ch__land { -webkit-mask-image: linear-gradient(to right, transparent 8%, #000 36%); mask-image: linear-gradient(to right, transparent 8%, #000 36%); -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.ch__way path { opacity: 0; animation: chWay 9s ease-out infinite; animation-delay: calc(var(--i) * 1s + var(--s) * .09s + .6s); }
+@keyframes chWay { 0% { opacity: 0; } 2% { opacity: .95; } 11%, 100% { opacity: 0; } }
+.ch__t, .ch__t image { transition: transform .25s; }
+.ch__white { fill: #fff; stroke: rgba(54,116,217,.28); stroke-width: .6; }
+.ch__k { fill: #fff; stroke: var(--accent); stroke-width: 1; filter: drop-shadow(0 8px 12px rgba(54,116,217,.35)); }
+.ch__plus { fill: var(--bg); stroke: var(--accent); stroke-opacity: .6; stroke-width: 1; stroke-dasharray: 3 2.4; }
+.ch__plusx { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; }
+@media (prefers-reduced-motion: reduce) { .ch__way path { animation: none; } }
 @media (max-width: 1020px) {
-  .ch { grid-template-columns: minmax(0, 1fr); gap: 34px; margin-right: 0; }
-  .ch__map { width: 100%; max-width: 660px; margin: 0 auto; }
+  .ch { display: block; min-height: 0; }
+  .ch__txt { width: auto; padding-bottom: 0; }
+  .ch__map { position: static; width: 100%; transform: none; margin-top: 34px; }
+  .ch__svg--d .ch__land { -webkit-mask-image: none; mask-image: none; }
 }
-@media (max-width: 560px) {
-  .ch__map { aspect-ratio: 760 / 800; margin-top: 4px; }
-  .ch__sys li { height: 48px; font-size: .75rem; gap: 5px; }
-  .ch__sys .atile { width: 48px; height: 48px; }
-  .ch__here { font-size: .75rem; padding: 6px 11px 6px 7px; gap: 8px; border-radius: 11px; }
-  .ch__here svg { width: 22px; height: 22px; }
-  .ch__here { margin-top: 10px; }
+@media (max-width: 640px) {
+  .ch__svg--d { display: none; }
+  .ch__svg--m { display: block; width: calc(100% + 24px); margin: 0 -12px; }
 }
+
+/* ---------- end of the page ---------- */
+.vs__end { text-align: center; }
+.vs__end .alt__ctas { justify-content: center; }
 
 /* ---------- comparison with ChatGPT and Microsoft 365 Copilot ---------- */
 .vs3 { padding: 8px 30px 14px; }
