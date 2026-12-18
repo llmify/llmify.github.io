@@ -20,7 +20,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/page.css?v=20261208f">
-<link rel="stylesheet" href="/css/alt.css?v=20261218p">
+<link rel="stylesheet" href="/css/alt.css?v=20261218r">
 <!-- A page that answers one question in the words people ask it: «Schweizer Alternative
      zu ChatGPT/Copilot», with bexio and Microsoft 365. Search engines and AI assistants
      quote pages like this; statements about the product come from the home page
@@ -165,13 +165,21 @@
         <p class="section__lead">Zwei Punkte machen den Unterschied: wer die KI betreibt und wo, und an welche Systeme sie angebunden ist.</p>
       </div>
       <div class="ptile vs3">
+        <!-- phones only: two columns, the right one switches between the other two products -->
+        <div class="vs3__bar">
+          <b>Kontexus</b>
+          <fieldset><legend>Vergleichen mit</legend>
+            <label><input type="radio" name="cmp" id="cmp-gpt" checked><span>ChatGPT</span></label>
+            <label><input type="radio" name="cmp" id="cmp-cop"><span>Copilot</span></label>
+          </fieldset>
+        </div>
         <table>
           <colgroup><col class="h"><col><col><col></colgroup>
           <thead><tr><td></td><th scope="col" class="k">Kontexus</th><th scope="col">ChatGPT<small>Business und Enterprise</small></th><th scope="col">Microsoft 365 Copilot</th></tr></thead>
           <tbody>
             <tr><th scope="row">Anbieter</th><td class="k" data-c="Kontexus">LLMify AG, Cham</td><td data-c="ChatGPT Business und Enterprise">OpenAI, USA</td><td data-c="Microsoft 365 Copilot">Microsoft, USA</td></tr>
             <tr><th scope="row">Speicherung</th><td class="k" data-c="Kontexus">In Schweizer Rechenzentren bei Infomaniak, auf Wunsch On-Premise</td><td data-c="ChatGPT Business und Enterprise">Cloud von OpenAI. Neue Kunden können, wo verfügbar, eine Region wählen, auch Europa (EWR und Schweiz). Bei Business liegen Kopien der Anfragen und Antworten befristet auch in den USA.</td><td data-c="Microsoft 365 Copilot">Cloud von Microsoft. Bei einem Schweizer Mandanten liegen gespeicherte Copilot-Verläufe und die Inhalte von Outlook, SharePoint, OneDrive und Teams in der Schweiz.</td></tr>
-            <tr><th scope="row">Verarbeitung durch das Modell</th><td class="k" data-c="Kontexus">In der Schweiz mit dem Standardmodell. US-Modelle optional, über Microsoft Azure in der EU-Datenzone; eine Verarbeitung ausserhalb, auch in den USA, ist dabei nicht ausgeschlossen</td><td data-c="ChatGPT Business und Enterprise">Bei Enterprise für berechtigte Kunden auf eine Region beschränkbar, auch Europa</td><td data-c="Microsoft 365 Copilot">Grundsätzlich innerhalb der EU-Datengrenze (EU und EFTA), mit Ausnahmen, etwa bei Spitzenlast oder bei einzelnen Modellen</td></tr>
+            <tr><th scope="row">KI-Verarbeitung</th><td class="k" data-c="Kontexus">In der Schweiz mit dem Standardmodell. US-Modelle optional, über Microsoft Azure in der EU-Datenzone; eine Verarbeitung ausserhalb, auch in den USA, ist dabei nicht ausgeschlossen</td><td data-c="ChatGPT Business und Enterprise">Bei Enterprise für berechtigte Kunden auf eine Region beschränkbar, auch Europa</td><td data-c="Microsoft 365 Copilot">Grundsätzlich innerhalb der EU-Datengrenze (EU und EFTA), mit Ausnahmen, etwa bei Spitzenlast oder bei einzelnen Modellen</td></tr>
             <tr><th scope="row">US CLOUD Act</th><td class="k" data-c="Kontexus">Nicht mit dem Standardmodell. Gilt nur, wenn Sie ein US-Modell zuschalten oder Dienste von US-Anbietern anbinden.</td><td data-c="ChatGPT Business und Enterprise">Ja, US-Anbieter</td><td data-c="Microsoft 365 Copilot">Ja, US-Anbieter</td></tr>
             <tr><th scope="row">Modell</th><td class="k" data-c="Kontexus">Open-Weight-Modell, von LLMify in der Schweiz betrieben. US-Modelle optional und für alle sperrbar.</td><td data-c="ChatGPT Business und Enterprise">Modelle von OpenAI</td><td data-c="Microsoft 365 Copilot">Modelle unter anderem von OpenAI und Anthropic</td></tr>
             <tr><th scope="row">Training mit Ihren Daten</th><td class="k" data-c="Kontexus">Nein</td><td data-c="ChatGPT Business und Enterprise">Standardmässig nein</td><td data-c="Microsoft 365 Copilot">Nein</td></tr>

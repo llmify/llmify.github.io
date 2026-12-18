@@ -66,21 +66,33 @@
 .vs3 .k { background: rgba(54,116,217,.06); color: var(--text); }
 .vs3 thead .k { color: var(--accent); border-radius: 16px 16px 0 0; }
 .vs3 tbody tr:last-child .k { border-radius: 0 0 16px 16px; }
+.vs3__bar { display: none; }
 .vs__src { margin-top: 16px; font-size: .8125rem; line-height: 1.6; color: var(--muted); max-width: 62em; }
 .vs__src a { color: var(--accent); }
 .vs__src a:hover { text-decoration: underline; text-underline-offset: 2px; }
 
 
 @media (max-width: 760px) {
-  .vs3 { padding: 4px 18px; }
+  /* a table of two columns: Kontexus, and the product chosen in the head. The blue column runs
+     through from the head to the last row, so it is the ground of the whole box */
+  .vs3 { --pad: 14px; padding: 0; overflow: clip; background: linear-gradient(to right, #f1f5fc 50%, #fff 50%); }
+  .vs3__bar { position: sticky; top: var(--nav-h); z-index: 2; display: grid; grid-template-columns: 1fr 1fr; align-items: center; border-bottom: 1px solid var(--line-soft); border-radius: var(--r-card) var(--r-card) 0 0; background: linear-gradient(to right, #f1f5fc 50%, #fff 50%); }
+  .vs3__bar b { padding: 18px var(--pad); font: 600 1.0625rem/1.2 var(--display); color: var(--accent); }
+  .vs3__bar fieldset { position: relative; display: grid; grid-template-columns: 1fr 1fr; margin: 0 8px; padding: 3px; min-width: 0; border: 0; border-radius: 11px; background: #f0f1f4; }
+  .vs3__bar legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .vs3__bar input { position: absolute; opacity: 0; }
+  .vs3__bar span { display: block; padding: 9px 2px; border-radius: 8px; text-align: center; font: 600 .8125rem/1 var(--font); color: var(--muted); }
+  .vs3__bar input:checked + span { background: #fff; color: var(--text); box-shadow: 0 1px 3px rgba(20,24,34,.16); }
+  .vs3__bar input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 1px; }
   .vs3 colgroup, .vs3 thead { display: none; }
-  .vs3 table, .vs3 tbody, .vs3 tr, .vs3 th, .vs3 td { display: block; }
-  .vs3 tbody tr { padding: 18px 0; border-top: 1px solid var(--line-soft); }
+  .vs3 table, .vs3 tbody { display: block; }
+  .vs3 table { font-size: .875rem; line-height: 1.45; }
+  .vs3 tbody tr { display: grid; grid-template-columns: 1fr 1fr; padding: 14px 0 16px; border-top: 1px solid var(--line-soft); }
   .vs3 tbody tr:first-child { border-top: 0; }
-  .vs3 tbody th, .vs3 tbody td { border: 0; padding: 0; }
-  .vs3 tbody th { font-family: var(--display); margin-bottom: 10px; }
-  .vs3 tbody td { margin-top: 10px; }
-  .vs3 tbody td::before { content: attr(data-c); display: block; font-size: .8125rem; font-weight: 600; color: var(--text); }
-  .vs3 tbody td.k { margin-left: -12px; margin-right: -12px; padding: 12px; border-radius: 12px; }   /* the text stays in line with the rows below */
-  .vs3 tbody td.k::before { color: var(--accent); }
+  .vs3 tbody th, .vs3 tbody td { display: block; border: 0; padding: 0 var(--pad); min-width: 0; overflow-wrap: break-word; }
+  .vs3 tbody th { grid-column: 1 / -1; margin-bottom: 6px; font-size: .8125rem; }
+  .vs3 tbody td.k { background: none; }
+  .vs3 tbody td::before { content: attr(data-c) ": "; position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }   /* for screen readers, the head is above */
+  .vs3 tbody td:nth-of-type(3), .vs3:has(#cmp-cop:checked) tbody td:nth-of-type(2) { display: none; }
+  .vs3:has(#cmp-cop:checked) tbody td:nth-of-type(3) { display: block; }
 }
