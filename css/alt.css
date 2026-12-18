@@ -13,7 +13,9 @@
 .ch__svg { display: block; width: 100%; height: auto; overflow: visible; }
 .ch__svg--m { display: none; }
 .ch__land path, .ch__way path { fill: var(--accent); stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; }
-.ch__svg--d .ch__land { -webkit-mask-image: linear-gradient(to right, transparent var(--fade, 18%), #000 calc(var(--fade, 18%) + 24%)); mask-image: linear-gradient(to right, transparent var(--fade, 18%), #000 calc(var(--fade, 18%) + 24%)); -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; mask-clip: no-clip; }
+/* the fade next to the text: a gradient in the page colour over the land. Not a CSS mask, Safari
+   ignores those on SVG groups */
+.ch__fade stop { stop-color: var(--bg); }
 .ch__way path { opacity: 0; animation: chWay 9s ease-out infinite; animation-delay: calc(var(--i) * 1s + var(--s) * .09s + .6s); }
 @keyframes chWay { 0% { opacity: 0; } 2% { opacity: .95; } 11%, 100% { opacity: 0; } }
 /* notes and links as on the home page (.hint in page.js) */
@@ -26,12 +28,12 @@
 .ch__plus { fill: var(--bg); stroke: var(--accent); stroke-opacity: .6; stroke-width: 1; stroke-dasharray: 3 2.4; }
 .ch__plusx { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; }
 @media (prefers-reduced-motion: reduce) { .ch__way path { animation: none; } }
-@media (max-width: 1360px) { .ch__svg--d { --fade: 24%; } }   /* the text covers more of the narrower map */
+@media (max-width: 1360px) { .ch__fade rect { transform: translateX(42px); } }   /* the text covers more of the narrower map */
 @media (max-width: 1020px) {
   .ch { display: block; min-height: 0; }
   .ch__txt { width: auto; padding-bottom: 0; }
-  .ch__map { position: static; width: 100%; transform: none; margin-top: 34px; }
-  .ch__svg--d .ch__land { -webkit-mask-image: none; mask-image: none; }
+  .ch__map { position: relative; top: auto; left: auto; width: 100%; transform: none; margin-top: 34px; }
+  .ch__fade { display: none; }
 }
 @media (max-width: 640px) {
   .ch__svg--d { display: none; }
@@ -79,6 +81,6 @@
   .vs3 tbody th { font-family: var(--display); margin-bottom: 10px; }
   .vs3 tbody td { margin-top: 10px; }
   .vs3 tbody td::before { content: attr(data-c); display: block; font-size: .8125rem; font-weight: 600; color: var(--text); }
-  .vs3 tbody td.k { padding: 12px 14px; border-radius: 12px; }
+  .vs3 tbody td.k { margin-left: -12px; margin-right: -12px; padding: 12px; border-radius: 12px; }   /* the text stays in line with the rows below */
   .vs3 tbody td.k::before { color: var(--accent); }
 }

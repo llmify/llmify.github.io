@@ -120,7 +120,7 @@
     t.style.left = '0px'; t.style.top = '0px';
     var w = t.offsetWidth, h = t.offsetHeight, gap = 8;
     var x = r.left - v.left + r.width / 2 - w / 2;
-    x = Math.max(0, Math.min(x, v.width - w));
+    x = Math.max(0, Math.min(x, v.width - w, document.documentElement.clientWidth - v.left - w - 8));   /* the map can be wider than the window */
     var above = r.top - v.top - gap - h, below = r.bottom - v.top + gap;
     var y = above >= -12 ? above : below;
     t.style.left = Math.round(x) + 'px'; t.style.top = Math.round(y) + 'px';
