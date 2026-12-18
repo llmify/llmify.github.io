@@ -13,7 +13,7 @@
 .ch__svg { display: block; width: 100%; height: auto; overflow: visible; }
 .ch__svg--m { display: none; }
 .ch__land path, .ch__way path { fill: var(--accent); stroke: var(--accent); stroke-width: 3; stroke-linejoin: round; }
-.ch__svg--d .ch__land { -webkit-mask-image: linear-gradient(to right, transparent 8%, #000 36%); mask-image: linear-gradient(to right, transparent 8%, #000 36%); -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.ch__svg--d .ch__land { -webkit-mask-image: linear-gradient(to right, transparent 8%, #000 36%); mask-image: linear-gradient(to right, transparent 8%, #000 36%); -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; mask-clip: no-clip; }
 .ch__way path { opacity: 0; animation: chWay 9s ease-out infinite; animation-delay: calc(var(--i) * 1s + var(--s) * .09s + .6s); }
 @keyframes chWay { 0% { opacity: 0; } 2% { opacity: .95; } 11%, 100% { opacity: 0; } }
 .ch__t, .ch__t image { transition: transform .25s; }
