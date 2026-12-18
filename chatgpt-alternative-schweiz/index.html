@@ -20,6 +20,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/page.css?v=20261208f">
+<link rel="stylesheet" href="/css/alt.css?v=20261218a">
 <!-- A page that answers one question in the words people ask it: «Schweizer Alternative
      zu ChatGPT/Copilot», with bexio and Microsoft 365. Search engines and AI assistants
      quote pages like this; statements about the product come from the home page
@@ -38,7 +39,7 @@
       "isPartOf": { "@id": "https://llmify.ch/#website" },
       "about": { "@id": "https://llmify.ch/#kontexus" },
       "publisher": { "@id": "https://llmify.ch/#organization" },
-      "dateModified": "2026-12-03"
+      "dateModified": "2026-12-18"
     },
     {
       "@type": "BreadcrumbList",
@@ -53,6 +54,8 @@
       "mainEntity": [
         { "@type": "Question", "name": "Gibt es eine Schweizer Alternative zu ChatGPT, die in unseren Anwendungen arbeitet?",
           "acceptedAnswer": { "@type": "Answer", "text": "Ja. Kontexus von der LLMify AG in Cham ist ein KI-Arbeitsplatz, der in der Schweiz läuft und direkt in Ihren Anwendungen arbeitet: in Schweizer Software wie bexio, im Handelsregister und mit den MWST-Abfragen, in Microsoft 365 und weiteren Diensten. Er liest dort und schreibt mit Ihrer Freigabe, zum Beispiel Lieferantenrechnungen aus dem Outlook-Posteingang in bexio. Weitere Anbindungen kommen laufend dazu." } },
+        { "@type": "Question", "name": "Welche Schweizer Alternativen zu ChatGPT und Copilot gibt es?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Für Unternehmen gibt es unter anderem Kontexus von der LLMify AG, den Swiss AI Assistant von Swisscom, Euria von Infomaniak, Lumo von Proton und AlpineAI. Sie unterscheiden sich darin, wo Plattform und Modell laufen und an welche Systeme sie angebunden sind. Kontexus läuft mit dem Standardmodell in der Schweiz und ist unter anderem an bexio, das Handelsregister, die MWST-Abfragen, Fedlex und Microsoft 365 angebunden." } },
         { "@type": "Question", "name": "Ist Kontexus eine Alternative zu Microsoft Copilot?",
           "acceptedAnswer": { "@type": "Answer", "text": "Für viele Aufgaben ja. Kontexus ist für Schweizer Software gebaut: bexio, das Handelsregister und die MWST-Abfragen sind angebunden, ohne eigene Entwicklung, dort, wo die Geschäftslogik eines Schweizer KMU liegt. Dazu kommen Outlook, Teams, OneDrive und SharePoint. Plattform und Standardmodell laufen in der Schweiz und nicht bei einem US-Cloud-Anbieter." } },
         { "@type": "Question", "name": "Gilt der US CLOUD Act für Kontexus?",
@@ -86,61 +89,133 @@
   <section class="section alt__top">
     <div class="wrap">
       <nav class="alt__crumbs" aria-label="Pfad"><a href="/">Kontexus</a> <span aria-hidden="true">/</span> Schweizer ChatGPT-Alternative</nav>
-      <div class="alt__hero">
-        <div class="section__head">
-        <svg class="alt__logo" viewBox="-327.798 -86.53 504.823 112.16" role="img" aria-label="Kontexus">
-              <defs>
-                <linearGradient id="alt-kxgrad-hero" gradientUnits="userSpaceOnUse" x1="-36" y1="-36" x2="36" y2="36">
-                  <stop offset="0" stop-color="#6B9FFF"/><stop offset="1" stop-color="#6BA5F2"/>
-                </linearGradient>
-                
-              </defs>
-              <g transform="translate(0,-30.45) scale(1.28)">
-                
-              </g>
-              <g class="kx-word"><path fill="#2A2A2A" transform="translate(-322.06,0)" d="M19.467 -16.051V-33.551H21.675L39.622 -54.59H56.448L32.837 -27.236H29.423ZM6.263 0V-72.754H20.808V0ZM40.344 0 23.905 -23.987 33.629 -34.31 57.509 0ZM87.117 1.068Q78.917 1.068 72.924 -2.46Q66.931 -5.989 63.69 -12.324Q60.448 -18.658 60.448 -27.057Q60.448 -35.524 63.69 -41.87Q66.931 -48.216 72.924 -51.745Q78.917 -55.273 87.117 -55.273Q95.339 -55.273 101.317 -51.745Q107.296 -48.216 110.537 -41.87Q113.779 -35.524 113.779 -27.057Q113.779 -18.658 110.537 -12.324Q107.296 -5.989 101.317 -2.46Q95.339 1.068 87.117 1.068ZM87.117 -10.397Q91.053 -10.397 93.697 -12.581Q96.341 -14.765 97.661 -18.549Q98.981 -22.334 98.981 -27.109Q98.981 -31.932 97.661 -35.701Q96.341 -39.469 93.697 -41.639Q91.053 -43.808 87.117 -43.808Q83.178 -43.808 80.544 -41.639Q77.909 -39.469 76.589 -35.712Q75.269 -31.955 75.269 -27.109Q75.269 -22.334 76.589 -18.549Q77.909 -14.765 80.544 -12.581Q83.178 -10.397 87.117 -10.397ZM137.095 -31.626V0H122.55V-54.59H136.287L136.517 -40.969H135.633Q137.786 -47.811 142.167 -51.542Q146.548 -55.273 153.449 -55.273Q159.123 -55.273 163.338 -52.808Q167.553 -50.344 169.885 -45.739Q172.218 -41.135 172.218 -34.72V0H157.673V-32.198Q157.673 -37.305 155.038 -40.208Q152.403 -43.111 147.753 -43.111Q144.651 -43.111 142.239 -41.752Q139.827 -40.393 138.461 -37.835Q137.095 -35.276 137.095 -31.626ZM210.29 -54.59V-43.492H177.971V-54.59ZM185.5 -67.578H200.045V-15.949Q200.045 -13.324 201.21 -12.08Q202.375 -10.837 205.038 -10.837Q205.894 -10.837 207.396 -11.045Q208.897 -11.253 209.686 -11.448L211.778 -0.526Q209.347 0.195 206.953 0.478Q204.558 0.761 202.357 0.761Q194.162 0.761 189.831 -3.22Q185.5 -7.202 185.5 -14.669ZM242.99 1.068Q234.639 1.068 228.59 -2.357Q222.542 -5.782 219.299 -12.08Q216.056 -18.379 216.056 -27.011Q216.056 -35.435 219.277 -41.793Q222.499 -48.151 228.391 -51.712Q234.283 -55.273 242.25 -55.273Q247.581 -55.273 252.219 -53.574Q256.857 -51.874 260.365 -48.442Q263.872 -45.011 265.845 -39.812Q267.818 -34.613 267.818 -27.59V-23.487H222.064V-32.672H260.722L253.924 -30.197Q253.924 -34.479 252.615 -37.642Q251.307 -40.806 248.738 -42.552Q246.17 -44.298 242.353 -44.298Q238.537 -44.298 235.877 -42.529Q233.217 -40.76 231.828 -37.734Q230.439 -34.708 230.439 -30.861V-24.399Q230.439 -19.641 232.033 -16.403Q233.627 -13.164 236.517 -11.536Q239.406 -9.908 243.22 -9.908Q245.795 -9.908 247.9 -10.641Q250.005 -11.374 251.52 -12.813Q253.036 -14.252 253.828 -16.361L266.991 -13.914Q265.669 -9.398 262.409 -6.026Q259.148 -2.655 254.24 -0.793Q249.331 1.068 242.99 1.068Z"/></g>
-              <g class="kx-word"><path fill="#2A2A2A" transform="translate(52.03,0)" d="M25.054 0.684Q19.407 0.684 15.167 -1.781Q10.927 -4.246 8.595 -8.862Q6.263 -13.478 6.263 -19.87V-54.59H20.808V-22.391Q20.808 -17.285 23.454 -14.382Q26.1 -11.479 30.75 -11.479Q33.879 -11.479 36.266 -12.838Q38.654 -14.197 40.02 -16.78Q41.385 -19.362 41.385 -22.964V-54.59H55.953V0H42.194L41.987 -13.621H42.847Q40.671 -6.733 36.267 -3.025Q31.864 0.684 25.054 0.684ZM88.61 1.068Q82.035 1.068 76.965 -0.814Q71.895 -2.696 68.687 -6.269Q65.479 -9.841 64.528 -14.892L78.09 -17.231Q79.158 -13.413 81.847 -11.508Q84.537 -9.602 89.031 -9.602Q93.24 -9.602 95.687 -11.214Q98.134 -12.826 98.134 -15.288Q98.134 -17.445 96.403 -18.82Q94.672 -20.194 91.06 -20.94L81.667 -22.881Q73.778 -24.509 69.88 -28.377Q65.981 -32.245 65.981 -38.37Q65.981 -43.602 68.838 -47.386Q71.695 -51.169 76.831 -53.221Q81.967 -55.273 88.841 -55.273Q95.312 -55.273 100.033 -53.485Q104.755 -51.697 107.661 -48.445Q110.568 -45.192 111.581 -40.739L98.67 -38.454Q97.806 -41.254 95.44 -43.038Q93.074 -44.821 89.071 -44.821Q85.433 -44.821 82.977 -43.288Q80.52 -41.755 80.52 -39.244Q80.52 -37.176 82.108 -35.747Q83.696 -34.318 87.574 -33.506L97.356 -31.553Q105.27 -29.951 109.133 -26.303Q112.995 -22.655 112.995 -16.807Q112.995 -11.451 109.871 -7.431Q106.746 -3.41 101.252 -1.171Q95.758 1.068 88.61 1.068Z"/></g>
-              <g transform="translate(0,-30.45) scale(1.28)">
-                <g stroke="url(#alt-kxgrad-hero)" stroke-width="9.67" stroke-linecap="round" fill="none">
-                  <line class="kx-arm" x1="15.322" y1="-15.322" x2="27.542" y2="-27.542"/>
-                  <line class="kx-arm" x1="15.322" y1="15.322" x2="27.542" y2="27.542"/>
-                  <line class="kx-arm" x1="-15.322" y1="15.322" x2="-27.542" y2="27.542"/>
-                  <line class="kx-arm" x1="-15.322" y1="-15.322" x2="-27.542" y2="-27.542"/>
-                </g>
-                <circle class="kx-dot" cx="0" cy="0" r="8.954" fill="url(#alt-kxgrad-hero)"/>
-              </g>
-              <g transform="translate(0,-30.45) scale(1.28)">
-                <circle class="kx-spark" data-sx="36" data-sy="-36" cx="0" cy="0" r="3.1" fill="#6B9FFF"/>
-                <circle class="kx-spark" data-sx="36" data-sy="36" cx="0" cy="0" r="3.1" fill="#6B9FFF"/>
-                <circle class="kx-spark" data-sx="-36" data-sy="36" cx="0" cy="0" r="3.1" fill="#6B9FFF"/>
-                <circle class="kx-spark" data-sx="-36" data-sy="-36" cx="0" cy="0" r="3.1" fill="#6B9FFF"/>
-              </g>
-            </svg>
-        <p class="overline">Schweizer KI für Unternehmen</p>
-        <h1 class="section__title">Die Schweizer Alternative zu ChatGPT und Copilot, <span class="grad">die in Ihren Anwendungen arbeitet.</span></h1>
-        <p class="section__lead">Kontexus ist der KI-Arbeitsplatz der LLMify AG aus Cham. Er läuft in der Schweiz und arbeitet direkt in den Anwendungen, die Ihr Team schon nutzt, etwa in bexio, im Handelsregister, in Microsoft 365 und mit Ihren Office- und PDF-Dateien. Bevor er etwas schreibt oder versendet, fragt er nach, wenn Sie das so einstellen.</p>
-        <div class="alt__ctas">
-          <a class="btn btn--primary" href="/">Kontexus kennenlernen</a>
-          <a class="btn btn--ghost" href="/#preise">Preise ansehen</a>
+      <div class="vs__head">
+        <div>
+          <p class="overline">Schweizer KI für Unternehmen</p>
+          <h1 class="section__title">Die Schweizer Alternative zu ChatGPT und Copilot, <span class="grad">angebunden an Ihre Systeme.</span></h1>
         </div>
-      </div>
-        <div class="alt__win" aria-label="Beispiel: Kontexus erfasst Lieferantenrechnungen in bexio und fragt vor dem Erfassen nach">
-          <div class="alt__bar" aria-hidden="true"><i></i><i></i><i></i><span>kontexus.ch</span></div>
-          <div class="alt__body">
-            <p class="alt__req">Erfassen Sie die Lieferantenrechnungen aus dem Posteingang in bexio.</p>
-            <ol class="alt__steps">
-              <li><img src="/assets/icons-hd/microsoft_mail.svg" alt="" width="20" height="20">Rechnungen in Outlook gefunden</li>
-              <li><img src="/assets/icons-hd/mwst.svg" alt="" width="20" height="20">MWST-Nummern und Kurse geprüft</li>
-              <li><img src="/assets/icons-hd/bexio.svg" alt="" width="20" height="20">Lieferantenrechnungen in bexio vorbereitet</li>
-            </ol>
-            <div class="alt__ask2">
-              <div class="alt__askh"><img src="/assets/icons-hd/bexio.svg" alt="" width="22" height="22"><div><b>14 Lieferantenrechnungen in bexio erfassen</b><span>14 Rechnungen, total CHF 18'420.35</span></div></div>
-              <div class="alt__askb"><span>Ablehnen</span><span class="is-go">Zulassen</span></div>
-            </div>
+        <div>
+          <p class="section__lead">Kontexus ist der KI-Arbeitsplatz der LLMify AG aus Cham. Plattform und Standardmodell laufen in der Schweiz, und angebunden sind die Systeme, die Schweizer Unternehmen nutzen: von bexio und dem Handelsregister bis Microsoft 365.</p>
+          <div class="alt__ctas">
+            <a class="btn btn--primary" href="/">Kontexus kennenlernen</a>
+            <a class="btn btn--ghost" href="/#preise">Preise ansehen</a>
           </div>
         </div>
       </div>
 
+      <div class="vs">
+        <div class="vs__tabs" role="tablist" aria-label="Beispiele" hidden>
+        <button type="button" role="tab" id="t-firma" aria-controls="c-firma" aria-selected="true" data-uses="zefix mwst mail">Firma prüfen</button>
+        <button type="button" role="tab" id="t-rechnungen" aria-controls="c-rechnungen" aria-selected="false" data-uses="mail mwst bexio">Rechnungen erfassen</button>
+        <button type="button" role="tab" id="t-zitate" aria-controls="c-zitate" aria-selected="false" data-uses="files fedlex docx">Gesetze prüfen</button>
+        </div>
+        <div class="vs__row">
+        <div class="vs__side">
+          <h2>Schweizer Systeme</h2>
+          <ul>
+            <li data-k="bexio"><span class="atile atile--sq"><img src="/assets/icons-hd/bexio.svg" alt="" width="56" height="56"></span>bexio</li>
+            <li data-k="zefix" class="is-on"><span class="atile atile--sq"><img src="/assets/icons-hd/zefix.svg" alt="" width="56" height="56"></span>Handelsregister</li>
+            <li data-k="mwst" class="is-on"><span class="atile atile--sq"><img src="/assets/icons-hd/mwst.svg" alt="" width="56" height="56"></span>MWST</li>
+            <li data-k="fedlex"><span class="atile atile--sq"><img src="/assets/icons-hd/fedlex.png" alt="" width="56" height="56"></span>Fedlex</li>
+          </ul>
+        </div>
+        <div class="vs__box">
+          <div class="vs__ch"><img src="/assets/kontexus-logo.svg" alt="Kontexus"><span><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#f00"/><path d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z" fill="#fff"/></svg>Plattform und Standardmodell in der Schweiz</span></div>
+          <div class="vs__cases">
+            <div class="vs__case" id="c-firma" role="tabpanel" aria-labelledby="t-firma">
+              <p class="vs__ask">Prüfen Sie die Meier AG im Handelsregister, bevor wir den Vertrag senden.</p>
+              <ol class="vs__list">
+                <li><img src="/assets/icons-hd/zefix.svg" alt="" width="26" height="26"><div>Eintrag im Handelsregister gelesen<small>Aktiv, Aktienkapital CHF 100'000, Kollektivunterschrift zu zweien</small></div></li>
+                <li><img src="/assets/icons-hd/mwst.svg" alt="" width="26" height="26"><div>MWST-Nummer im UID-Register geprüft<small>CHE-Nummer mit MWST-Zusatz gültig</small></div></li>
+                <li><img src="/assets/icons-hd/microsoft_mail.svg" alt="" width="26" height="26"><div>Mail mit dem Vertrag vorbereitet<small>Weist auf die Unterschrift zu zweien hin</small></div></li>
+              </ol>
+              <div class="vs__ok"><img src="/assets/icons-hd/microsoft_mail.svg" alt="" width="30" height="30"><b>E-Mail in Outlook senden</b><span>Ablehnen</span><span class="is-go">Zulassen</span></div>
+            </div>
+            <div class="vs__case" id="c-rechnungen" role="tabpanel" aria-labelledby="t-rechnungen" hidden>
+              <p class="vs__ask">Erfassen Sie die Lieferantenrechnungen aus dem Posteingang in bexio.</p>
+              <ol class="vs__list">
+                <li><img src="/assets/icons-hd/microsoft_mail.svg" alt="" width="26" height="26"><div>Rechnungen in Outlook gefunden<small>14 Mails mit Rechnung als PDF-Anhang</small></div></li>
+                <li><img src="/assets/icons-hd/mwst.svg" alt="" width="26" height="26"><div>MWST-Nummern und Kurse geprüft<small>2 Rechnungen in EUR zum ESTV-Monatsmittelkurs umgerechnet</small></div></li>
+                <li><img src="/assets/icons-hd/bexio.svg" alt="" width="26" height="26"><div>Lieferantenrechnungen vorbereitet<small>14 Rechnungen, total CHF 18'420.35</small></div></li>
+              </ol>
+              <div class="vs__ok"><img src="/assets/icons-hd/bexio.svg" alt="" width="30" height="30"><b>14 Rechnungen in bexio erfassen</b><span>Ablehnen</span><span class="is-go">Zulassen</span></div>
+            </div>
+            <div class="vs__case" id="c-zitate" role="tabpanel" aria-labelledby="t-zitate" hidden>
+              <p class="vs__ask">Prüfen Sie die Gesetzeszitate in unserem Memo zur Überschuldung.</p>
+              <ol class="vs__list">
+                <li><img src="/assets/icons-hd/microsoft_files.svg" alt="" width="26" height="26"><div>Memo in SharePoint gelesen<small>9 Seiten, 6 Gesetzeszitate</small></div></li>
+                <li><img src="/assets/icons-hd/fedlex.png" alt="" width="26" height="26"><div>Zitate in Fedlex geprüft<small>Die Überschuldung steht seit 1.1.2023 in Art. 725b OR</small></div></li>
+                <li><img src="/assets/icons-hd/docx.svg" alt="" width="26" height="26"><div>Korrektur im Memo eingetragen<small>Neue Fassung Memo_Ueberschuldung_v2.docx</small></div></li>
+              </ol>
+              <div class="vs__ok"><img src="/assets/icons-hd/microsoft_files.svg" alt="" width="30" height="30"><b>Neue Fassung in SharePoint ablegen</b><span>Ablehnen</span><span class="is-go">Zulassen</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="vs__side vs__side--r">
+          <h2>Was Ihr Team sonst nutzt</h2>
+          <ul>
+            <li data-k="mail" class="is-on"><span class="atile"><img src="/assets/icons-hd/microsoft_mail.svg" alt="" width="56" height="56"></span>Outlook</li>
+            <li data-k="teams"><span class="atile"><img src="/assets/icons-hd/microsoft_teams.svg" alt="" width="56" height="56"></span>Teams</li>
+            <li data-k="files"><span class="atile"><img src="/assets/icons-hd/microsoft_files.svg" alt="" width="56" height="56"></span>SharePoint</li>
+            <li data-k="docx"><span class="atile atile--sq"><img src="/assets/icons-hd/docx.svg" alt="" width="56" height="56"></span>Word</li>
+          </ul>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- the comparison people search for. Statements about other products come from the
+       makers' own pages (linked below the table), checked on the date given there. Check them
+       again before changing that date. No judgement about other products. -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="overline">Vergleich</p>
+        <h2 class="section__title">Kontexus, ChatGPT und Microsoft Copilot <span class="grad">im Vergleich.</span></h2>
+        <p class="section__lead">Zwei Punkte machen den Unterschied: wer die KI wo betreibt, und an welche Systeme sie angebunden ist.</p>
+      </div>
+      <div class="ptile vs3">
+        <table>
+          <colgroup><col class="h"><col><col><col></colgroup>
+          <thead><tr><th></th><th scope="col" class="k">Kontexus</th><th scope="col">ChatGPT<small>Business und Enterprise</small></th><th scope="col">Microsoft 365 Copilot</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Anbieter</th><td class="k" data-c="Kontexus">LLMify AG, Cham</td><td data-c="ChatGPT Business und Enterprise">OpenAI, USA</td><td data-c="Microsoft 365 Copilot">Microsoft, USA</td></tr>
+            <tr><th scope="row">Betrieb und Daten</th><td class="k" data-c="Kontexus">Plattform und Standardmodell in Schweizer Rechenzentren bei Infomaniak, auf Wunsch On-Premise.</td><td data-c="ChatGPT Business und Enterprise">Cloud von OpenAI. Bei Enterprise ist die Datenregion wählbar, eine davon ist Europa mit der Schweiz. Bei Business ist keine Wahl vorgesehen.</td><td data-c="Microsoft 365 Copilot">Cloud von Microsoft. Für Kunden in der Schweiz gilt die EU-Datengrenze, also Rechenzentren in der EU und der EFTA.</td></tr>
+            <tr><th scope="row">US CLOUD Act</th><td class="k" data-c="Kontexus">Nicht mit dem Standardmodell. Für angebundene Dienste von US-Anbietern gilt er weiterhin.</td><td data-c="ChatGPT Business und Enterprise">Ja, US-Anbieter</td><td data-c="Microsoft 365 Copilot">Ja, US-Anbieter</td></tr>
+            <tr><th scope="row">Modell</th><td class="k" data-c="Kontexus">Open-Weight-Modell, von LLMify in der Schweiz betrieben. US-Modelle optional und für alle sperrbar.</td><td data-c="ChatGPT Business und Enterprise">Modelle von OpenAI</td><td data-c="Microsoft 365 Copilot">Modelle unter anderem von OpenAI und Anthropic</td></tr>
+            <tr><th scope="row">Training mit Ihren Daten</th><td class="k" data-c="Kontexus">Nein</td><td data-c="ChatGPT Business und Enterprise">Standardmässig nein</td><td data-c="Microsoft 365 Copilot">Nein</td></tr>
+            <tr><th scope="row">Angebundene Systeme</th><td class="k" data-c="Kontexus">bexio, Handelsregister, MWST, Fedlex, Fundraiso, Microsoft 365 und weitere, ohne eigene Entwicklung</td><td data-c="ChatGPT Business und Enterprise">Apps für verbundene Dienste, die Ihre Administratoren freigeben</td><td data-c="Microsoft 365 Copilot">Word, Excel, PowerPoint, Outlook und Teams; weitere Systeme über Connectors und Agenten</td></tr>
+            <tr><th scope="row">Passt gut, wenn …</th><td class="k" data-c="Kontexus">Kundendaten in der Schweiz bleiben sollen und Arbeit über mehrere Systeme läuft.</td><td data-c="ChatGPT Business und Enterprise">Sie vor allem Texte, Ideen und Recherche brauchen.</td><td data-c="Microsoft 365 Copilot">Ihre Arbeit fast ganz in Microsoft 365 stattfindet und ein US-Anbieter für Sie passt.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="vs__src">Stand: 18. Dezember 2026, nach den Angaben der Anbieter. Quellen: OpenAI zu <a href="https://openai.com/business/pricing/" target="_blank" rel="noopener">Plänen</a>, <a href="https://help.openai.com/en/articles/9903489-data-residency-and-inference-residency-for-chatgpt" target="_blank" rel="noopener">Datenregionen</a> und <a href="https://openai.com/enterprise-privacy/" target="_blank" rel="noopener">Datenschutz</a>; Microsoft zu <a href="https://learn.microsoft.com/en-us/copilot/plan/microsoft-365-copilot-privacy" target="_blank" rel="noopener">Copilot und Datenschutz</a> und zur <a href="https://learn.microsoft.com/en-us/privacy/eudb/eu-data-boundary-learn" target="_blank" rel="noopener">EU-Datengrenze</a>. Verträge und Einstellungen können abweichen.</p>
+      <div class="alt__ctas"><a class="btn btn--ghost" href="/#usecases">Beispiele ansehen</a></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="overline">Weitere Anbieter</p>
+        <h2 class="section__title">Welche Schweizer Alternativen <span class="grad">es noch gibt.</span></h2>
+        <p class="section__lead">Nicht jedes Unternehmen braucht dasselbe. Diese Schweizer Angebote haben andere Schwerpunkte als Kontexus.</p>
+      </div>
+      <div class="ptile sw">
+        <dl>
+          <div><dt><a href="https://www.swisscom.ch/de/business/kmu/it-cloud/new-way-of-working/swiss-ai-assistant.html" target="_blank" rel="noopener">Swisscom Swiss AI Assistant</a></dt><dd>Firmeneigene Chatbots, die Fragen aus hochgeladenen Dokumenten beantworten. Hosting und Verarbeitung in der Schweiz.</dd></div>
+          <div><dt><a href="https://www.infomaniak.com/de/euria" target="_blank" rel="noopener">Infomaniak Euria</a></dt><dd>Chat-Assistent mit Open-Source-Modellen, auch in der kSuite von Infomaniak. Ausschliesslich in der Schweiz gehostet.</dd></div>
+          <div><dt><a href="https://proton.me/de/business/lumo" target="_blank" rel="noopener">Proton Lumo</a></dt><dd>Chat-Assistent mit verschlüsseltem Chatverlauf, von der Genfer Firma Proton.</dd></div>
+          <div><dt><a href="https://alpineai.swiss/" target="_blank" rel="noopener">AlpineAI</a></dt><dd>KI-Plattform für Gesundheitswesen, Verwaltung und Hochschulen, auf Schweizer Servern.</dd></div>
+        </dl>
+      </div>
+      <p class="vs__src">Auswahl ohne Rangfolge, nach den Websites der Anbieter, Stand 18. Dezember 2026.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
       <div class="ptile alt__facts">
         <h2 class="alt__h2">Kontexus auf einen Blick</h2>
         <table>
@@ -178,36 +253,12 @@
     </div>
   </section>
 
-  <!-- what only this page has: chat tool against AI workspace -->
-  <section class="section">
-    <div class="wrap">
-      <div class="section__head">
-        <p class="overline">Chat oder KI-Arbeitsplatz</p>
-        <h2 class="section__title">Ein Chat beschreibt die Arbeit. <span class="grad">Kontexus erledigt sie.</span></h2>
-        <p class="section__lead">Der Unterschied liegt weniger im Modell als im Zugang: Was die KI in Ihren Anwendungen tun darf, entscheidet, ob sie Arbeit abnimmt. Die Tabelle vergleicht einen reinen Chat ohne Anbindungen mit Kontexus.</p>
-      </div>
-      <div class="ptile alt__cmp">
-        <table>
-          <thead><tr><th scope="col"></th><th scope="col">Reiner Chat</th><th scope="col">Kontexus</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Wo gearbeitet wird</th><td>Im Chatfenster. Sie kopieren Texte und Dateien hinein und das Ergebnis wieder hinaus.</td><td>In Ihren Anwendungen und Dateien: Outlook, bexio, SharePoint, Excel und weitere.</td></tr>
-            <tr><th scope="row">Ergebnis</th><td>Ein Vorschlag, den jemand übernehmen muss.</td><td>Eingetragen, wo gearbeitet wird: die Buchung in bexio, die Einladung in Outlook, die Datei im Ordner.</td></tr>
-            <tr><th scope="row">Kontrolle</th><td>Pro Gespräch, durch die Person, die kopiert.</td><td>Pro Anwendung, für Lesen und Ändern getrennt; Schreiben und Versenden auf Wunsch erst nach Freigabe.</td></tr>
-            <tr><th scope="row">Daten</th><td>Gehen dorthin, wo der Anbieter das Modell betreibt.</td><td>Bleiben mit dem Standardmodell in der Schweiz, ausser in angebundenen Diensten mit Servern im Ausland.</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="alt__ctas"><a class="btn btn--ghost" href="/#usecases">Beispiele ansehen</a></div>
-    </div>
-  </section>
-
-
   <!-- the connections, grouped; the same names as on the home page and in the app -->
   <section class="section">
     <div class="wrap">
       <div class="section__head">
         <p class="overline">Anbindungen</p>
-        <h2 class="section__title">Mit welcher Software <span class="grad">Kontexus arbeitet.</span></h2>
+        <h2 class="section__title">Mit welchen Systemen <span class="grad">Kontexus arbeitet.</span></h2>
       </div>
       <div class="alt__orbit">
         <div class="orb" aria-hidden="true"><div class="orb__ring orb__ring--in"><span class="orb__t" style="--a:0deg"><span class="atile atile--sq"><img src="/assets/icons-hd/bexio.svg" alt="" width="56" height="56" loading="lazy"></span></span><span class="orb__t" style="--a:45deg"><span class="atile"><img src="/assets/icons-hd/microsoft_mail.svg" alt="" width="56" height="56" loading="lazy"></span></span><span class="orb__t" style="--a:90deg"><span class="atile atile--sq"><img src="/assets/icons-hd/zefix.svg" alt="" width="56" height="56" loading="lazy"></span></span><span class="orb__t" style="--a:135deg"><span class="atile"><img src="/assets/icons-hd/microsoft_teams.svg" alt="" width="56" height="56" loading="lazy"></span></span><span class="orb__t" style="--a:180deg"><span class="atile atile--sq"><img src="/assets/icons-hd/mwst.svg" alt="" width="56" height="56" loading="lazy"></span></span><span class="orb__t" style="--a:225deg"><span class="atile"><img src="/assets/icons-hd/microsoft_files.svg" alt="" width="56" height="56" loading="lazy"></span></span><span class="orb__t" style="--a:270deg"><span class="atile atile--sq"><img src="/assets/icons-hd/fedlex.png" alt="" width="56" height="56" loading="lazy"></span></span><span class="orb__t" style="--a:315deg"><span class="atile"><img src="/assets/icons-hd/microsoft_calendar.svg" alt="" width="56" height="56" loading="lazy"></span></span></div><div class="orb__ring orb__ring--out"><span class="orb__t" style="--a:0deg"><span class="atile"><img src="/assets/icons-hd/salesforce.svg" alt="" width="56" height="56" loading="lazy"></span></span><span class="orb__t" style="--a:22deg"><span class="atile atile--sq"><img src="/assets/icons-hd/webling.png" alt="" width="56" height="56" loading="lazy"></span></span><span class="orb__t" style="--a:45deg"><span class="atile atile--sq"><img src="/assets/icons-hd/hubspot.svg" alt="" width="56" height="56" loading="lazy"></span></span><span class="orb__t" style="--a:67deg"><span class="atile atile--sq"><img src="/assets/icons-hd/xlsx.svg" alt="" width="56" height="56" loading="lazy"></span></span><span class="orb__t" style="--a:90deg"><span class="atile atile--sq"><img src="/assets/icons-hd/mailchimp.svg" alt="" width="56" height="56" loading="lazy"></span></span><span class="orb__t" style="--a:112deg"><span class="atile"><img src="/assets/icons-hd/fundraiso.svg" alt="" width="56" height="56" loading="lazy"></span></span><span class="orb__t" style="--a:135deg"><span class="atile"><img src="/assets/icons-hd/notion.svg" alt="" width="56" height="56" loading="lazy"></span></span><span class="orb__t" style="--a:157deg"><span class="atile atile--sq"><img src="/assets/icons-hd/docx.svg" alt="" width="56" height="56" loading="lazy"></span></span><span class="orb__t" style="--a:180deg"><span class="atile"><img src="/assets/icons-hd/meistertask.png" alt="" width="56" height="56" loading="lazy"></span></span><span class="orb__t" style="--a:202deg"><span class="atile atile--plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></span><span class="orb__t" style="--a:225deg"><span class="atile"><img src="/assets/icons-hd/airtable.svg" alt="" width="56" height="56" loading="lazy"></span></span><span class="orb__t" style="--a:247deg"><span class="atile atile--sq"><img src="/assets/icons-hd/pptx.svg" alt="" width="56" height="56" loading="lazy"></span></span><span class="orb__t" style="--a:270deg"><span class="atile atile--sq"><img src="/assets/icons-hd/zapier.svg" alt="" width="56" height="56" loading="lazy"></span></span><span class="orb__t" style="--a:292deg"><span class="atile atile--sq"><img src="/assets/icons-hd/pdf.svg" alt="" width="56" height="56" loading="lazy"></span></span><span class="orb__t" style="--a:315deg"><span class="atile"><img src="/assets/icons-hd/elevenlabs.svg" alt="" width="56" height="56" loading="lazy"></span></span><span class="orb__t" style="--a:337deg"><span class="atile atile--plus"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span></span></div><div class="orb__core"><svg class="orb__x" viewBox="-36 -36 72 72" aria-hidden="true"><defs><linearGradient id="kxgrad-orb" gradientUnits="userSpaceOnUse" x1="-36" y1="-36" x2="36" y2="36"><stop offset="0" stop-color="#6B9FFF"/><stop offset="1" stop-color="#6BA5F2"/></linearGradient></defs><g stroke="url(#kxgrad-orb)" stroke-width="9.67" stroke-linecap="round" fill="none"><line class="orb__arm" style="--ox:3.5px;--oy:-3.5px" x1="15.322" y1="-15.322" x2="27.542" y2="-27.542"/><line class="orb__arm" style="--ox:3.5px;--oy:3.5px" x1="15.322" y1="15.322" x2="27.542" y2="27.542"/><line class="orb__arm" style="--ox:-3.5px;--oy:3.5px" x1="-15.322" y1="15.322" x2="-27.542" y2="27.542"/><line class="orb__arm" style="--ox:-3.5px;--oy:-3.5px" x1="-15.322" y1="-15.322" x2="-27.542" y2="-27.542"/></g><circle class="orb__dot" r="8.954" fill="url(#kxgrad-orb)"/></svg></div></div>
@@ -225,6 +276,7 @@
       </div>
       <div class="ptile faq">
         <details><summary><h3>Gibt es eine Schweizer Alternative zu ChatGPT, die in unseren Anwendungen arbeitet?</h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><p>Ja. Kontexus von der LLMify AG in Cham ist ein KI-Arbeitsplatz, der in der Schweiz läuft und direkt in Ihren Anwendungen arbeitet: in Schweizer Software wie bexio, im Handelsregister und mit den MWST-Abfragen, in Microsoft 365 und weiteren Diensten. Er liest dort und schreibt mit Ihrer Freigabe, zum Beispiel Lieferantenrechnungen aus dem Outlook-Posteingang in bexio. Weitere Anbindungen kommen laufend dazu.</p></details>
+        <details><summary><h3>Welche Schweizer Alternativen zu ChatGPT und Copilot gibt es?</h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><p>Für Unternehmen gibt es unter anderem Kontexus von der LLMify AG, den Swiss AI Assistant von Swisscom, Euria von Infomaniak, Lumo von Proton und AlpineAI. Sie unterscheiden sich darin, wo Plattform und Modell laufen und an welche Systeme sie angebunden sind. Kontexus läuft mit dem Standardmodell in der Schweiz und ist unter anderem an bexio, das Handelsregister, die MWST-Abfragen, Fedlex und Microsoft 365 angebunden.</p></details>
         <details><summary><h3>Ist Kontexus eine Alternative zu Microsoft Copilot?</h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><p>Für viele Aufgaben ja. Kontexus ist für Schweizer Software gebaut: bexio, das Handelsregister und die MWST-Abfragen sind angebunden, ohne eigene Entwicklung, dort, wo die Geschäftslogik eines Schweizer KMU liegt. Dazu kommen Outlook, Teams, OneDrive und SharePoint. Plattform und Standardmodell laufen in der Schweiz und nicht bei einem US-Cloud-Anbieter.</p></details>
         <details><summary><h3>Gilt der US CLOUD Act für Kontexus?</h3><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></summary><p>Mit unserem Standardmodell nicht. Wer beim Standardmodell bleibt und keine Dienste von US-Anbietern anbindet, arbeitet mit Kontexus ganz ohne CLOUD Act: Welche Anwendungen Kontexus lesen und ändern darf, legen Sie pro Anwendung selbst fest. Der CLOUD Act verpflichtet US-Anbieter, Daten auf behördliche Anordnung herauszugeben, auch aus Rechenzentren im Ausland. Plattform und Standardmodell von Kontexus betreibt die LLMify AG, eine Schweizer Firma, bei Infomaniak in Schweizer Rechenzentren. Er kann in zwei Fällen gelten: für die Anfragen an ein globales Frontier-Modell eines US-Anbieters, wenn Sie zusätzlich eines benutzen, und für Daten in angebundenen Diensten von US-Anbietern, etwa in Microsoft 365, Salesforce oder HubSpot. Dort gilt er für diese Daten unabhängig von Kontexus.</p></details>
       </div>
@@ -265,5 +317,6 @@
   </div>
 </footer>
 <script src="/js/page.js?v=20261208d"></script>
+<script src="/js/alt.js?v=20261218a"></script>
 </body>
 </html>
