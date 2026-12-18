@@ -1,50 +1,52 @@
 /* chatgpt-alternative-schweiz/: the hero stage and the comparison. Loaded after page.css,
    only on that page. The rest of the topic-page styles (.alt__*) is in page.css. */
 
-/* ---------- head: text across the page, the stage below it ---------- */
-.vs__head { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); column-gap: 56px; align-items: end; margin-bottom: 38px; }
-.vs__head h1 { max-width: 13.5em; text-wrap: balance; }
-.alt .vs__head h1.section__title { font-size: clamp(2.1rem, 3.7vw, 3rem); line-height: 1.08; }
-.vs__head .section__lead { margin: 0; }
-.vs__head .alt__ctas { margin-top: 22px; }
+/* ---------- head: one heading, one sentence, one button ---------- */
+.alt .alt__top { padding-top: 36px; }
+.vs__head { text-align: center; margin: 34px auto 0; }
+.alt .vs__head h1.section__title { font-size: clamp(2.1rem, 4vw, 3.25rem); line-height: 1.1; max-width: 20em; margin: 0 auto; text-wrap: balance; }
+.alt .vs__head .section__lead { max-width: 44em; margin: 20px auto 0; text-wrap: balance; }
+.vs__head .alt__ctas { justify-content: center; margin-top: 26px; }
 
-/* ---------- stage: the systems on both sides, Kontexus in the middle ---------- */
-.vs { position: relative; border-radius: 34px; padding: 30px 34px 34px; border: 1px solid var(--line-soft); background-color: #f3f5f9;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='76' height='76'%3E%3Crect x='5' y='5' width='66' height='66' rx='15' fill='%23fff' fill-opacity='.5' stroke='%23141822' stroke-opacity='.035'/%3E%3C/svg%3E");
-  background-position: center top; }
-.vs__tabs { display: flex; justify-content: center; gap: 6px; width: fit-content; max-width: 100%; margin: 0 auto 26px; padding: 5px; border-radius: 16px; background: #fff; border: 1px solid var(--tile-line); }
+/* ---------- wall: one grid of 12 x 6 cells. The pale tiles of the background, the systems and
+   the Kontexus window all sit on it. --p is the cell; a tile fills 70 % of it and starts 15 %
+   from the left and 6 % from the top, the name of a system goes into the gap below. ---------- */
+.vs { container-type: inline-size; margin-top: 30px; }
+.vs__wall { --p: calc(100cqw / 12); position: relative; height: calc(6 * var(--p)); }
+.vs__wall::before { content: ""; position: absolute; inset: 0; background-size: var(--p) var(--p);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='15' y='6' width='70' height='70' rx='15.4' fill='%23fff' stroke='%23141822' stroke-opacity='.07'/%3E%3C/svg%3E");
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent), linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  -webkit-mask-composite: source-in; mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent), linear-gradient(to right, transparent, #000 10%, #000 90%, transparent); mask-composite: intersect; }
+.vs__sys { list-style: none; margin: 0; padding: 0; }
+.vs__sys li { position: absolute; left: calc(var(--c) * var(--p)); top: calc(var(--r) * var(--p)); width: var(--p); padding-top: calc(.06 * var(--p));
+  display: flex; flex-direction: column; align-items: center; gap: calc(.05 * var(--p)); font-size: .75rem; line-height: 1.2; color: var(--muted); white-space: nowrap; transition: color .3s; }
+.vs__sys .atile { width: calc(.7 * var(--p)); height: calc(.7 * var(--p)); transition: box-shadow .35s; }
+.vs__sys li.is-on { color: var(--text); font-weight: 600; }
+.vs__sys li.is-on .atile { box-shadow: 0 0 0 2px var(--accent), 0 0 0 7px rgba(54,116,217,.13), 0 14px 26px -12px rgba(54,116,217,.6); }
+.vs__sys .atile--plus { background: var(--bg); }
+
+.vs__tabs { position: absolute; left: calc(3 * var(--p)); width: calc(6 * var(--p)); top: calc(.06 * var(--p)); height: calc(.7 * var(--p)); display: flex; justify-content: center; align-items: center; gap: 4px; background: var(--bg); }
 .vs__tabs[hidden] { display: none; }
-.vs__tabs button { appearance: none; border: 0; background: none; cursor: pointer; padding: 11px 18px; border-radius: 12px; font: 500 .9375rem/1 var(--font); color: var(--muted); transition: background-color .2s, color .2s; }
+.vs__tabs button { appearance: none; border: 1px solid transparent; background: none; cursor: pointer; padding: 11px 18px; border-radius: 999px; font: 500 .9375rem/1 var(--font); color: var(--muted); transition: background-color .2s, color .2s, border-color .2s; }
 .vs__tabs button:hover { color: var(--text); }
-.vs__tabs button[aria-selected="true"] { background: var(--accent); color: #fff; }
-.vs__row { display: grid; grid-template-columns: 1fr minmax(0, 540px) 1fr; align-items: center; }
-.vs__side { display: grid; gap: 16px; }
-.vs__side h2 { font: 600 .9375rem/1.35 var(--display); margin: 0 0 4px; color: var(--text); }
-.vs__side ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
-.vs__side li { display: flex; align-items: center; gap: 12px; font-size: .9375rem; color: var(--muted); transition: color .3s; }
-/* the line from a system to Kontexus: grey, blue while the example uses the system */
-.vs__side li::after { content: ""; flex: 1; min-width: 14px; height: 0; border-top: 1.5px dashed rgba(20,24,34,.16); transition: border-color .3s; }
-.vs__side--r li { flex-direction: row-reverse; text-align: right; }
-.vs__side--r h2 { text-align: right; }
-.vs__side .atile { flex: none; transition: box-shadow .3s; }
-.vs__side li.is-on { color: var(--text); font-weight: 500; }
-.vs__side li.is-on::after { border-top: 1.5px solid var(--accent); }
-.vs__side li.is-on .atile { box-shadow: 0 0 0 1.5px var(--accent), 0 0 0 5px rgba(54,116,217,.12), 0 10px 20px -12px rgba(54,116,217,.55); }
-.vs__box { border-radius: 26px; background: #fff; box-shadow: 0 0 0 1px var(--tile-line), 0 34px 60px -38px rgba(20,24,34,.45); overflow: hidden; }
-.vs__ch { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 22px; border-bottom: 1px solid var(--line-soft); }
+.vs__tabs button[aria-selected="true"] { background: #fff; border-color: rgba(54,116,217,.5); color: var(--accent); }
+
+.vs__box { position: absolute; left: calc(3.15 * var(--p)); width: calc(5.7 * var(--p)); top: calc(1.06 * var(--p)); height: calc(4.7 * var(--p)); display: flex; flex-direction: column;
+  border-radius: 26px; background: #fff; box-shadow: 0 0 0 1px var(--tile-line), 0 34px 60px -38px rgba(20,24,34,.45); overflow: hidden; }
+.vs__ch { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 15px 22px; border-bottom: 1px solid var(--line-soft); }
 .vs__ch > img { height: 46px; width: auto; display: block; margin: -14px 0 -14px -7px; }   /* the file has a wide margin around the wordmark */
 .vs__ch span { display: flex; align-items: center; gap: 9px; font-size: .8125rem; font-weight: 500; line-height: 1.3; color: var(--text); }
 .vs__ch svg { width: 20px; height: 20px; border-radius: 5px; flex: none; }
-/* the three examples share one grid cell, so the box keeps its height when they change */
-.vs__cases { display: grid; }
-.vs__case { grid-area: 1 / 1; display: flex; flex-direction: column; padding: 22px; }
+/* the three examples share one grid cell, so the window keeps its height when they change */
+.vs__cases { display: grid; flex: 1; min-height: 0; }
+.vs__case { grid-area: 1 / 1; display: flex; flex-direction: column; padding: 20px 22px 22px; }
 .vs__case[hidden] { display: flex; visibility: hidden; }
-.vs__ask { margin: 0 0 20px auto; max-width: 88%; padding: 12px 16px; border-radius: 16px; background: #f1f2f4; font: 500 .9688rem/1.45 "Manrope", var(--font); color: var(--text); }
-.vs__list { list-style: none; margin: 0 0 22px; padding: 0; display: grid; gap: 14px; }
-.vs__list li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; align-items: start; font-size: .9375rem; line-height: 1.45; font-weight: 500; }
+.vs__ask { margin: 0 0 18px auto; max-width: 92%; padding: 11px 16px; border-radius: 16px; background: #f1f2f4; font: 500 .9688rem/1.45 "Manrope", var(--font); color: var(--text); }
+.vs__list { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 12px; }
+.vs__list li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; align-items: start; font-size: .9375rem; line-height: 1.4; font-weight: 500; }
 .vs__list img { width: 26px; height: 26px; border-radius: 7px; object-fit: contain; }
 .vs__list small { display: block; font-size: .8125rem; font-weight: 400; color: var(--muted); }
-.vs__ok { margin-top: auto; display: flex; align-items: center; gap: 12px; padding: 13px 14px; border-radius: 16px; border: 1px solid var(--line); }
+.vs__ok { margin-top: auto; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; border: 1px solid var(--line); }
 .vs__ok img { width: 30px; height: 30px; border-radius: 8px; flex: none; object-fit: contain; }
 .vs__ok b { flex: 1; font-weight: 600; font-size: .9375rem; line-height: 1.35; }
 .vs__ok span { flex: none; font-size: .8125rem; line-height: 1; padding: 9px 14px; border-radius: 999px; border: 1px solid var(--line); }
@@ -57,7 +59,7 @@
 .vs__case.is-in li:nth-child(3) { animation-delay: .65s; }
 .vs__case.is-in .vs__ok { animation-delay: 1s; }
 @keyframes vsIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .vs__case.is-in li, .vs__case.is-in .vs__ok { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .vs__case.is-in li, .vs__case.is-in .vs__ok { animation: none; } .vs__sys .atile { transition: none; } }
 
 /* ---------- comparison with ChatGPT and Microsoft 365 Copilot ---------- */
 .vs3 { padding: 8px 30px 14px; }
@@ -73,34 +75,31 @@
 .vs3 thead .k { color: var(--accent); border-radius: 16px 16px 0 0; }
 .vs3 tbody tr:last-child .k { border-radius: 0 0 16px 16px; }
 .vs__src { margin-top: 16px; font-size: .8125rem; line-height: 1.6; color: var(--muted); max-width: 62em; }
-.vs__src a, .sw a { color: var(--accent); }
-.vs__src a:hover, .sw a:hover { text-decoration: underline; text-underline-offset: 2px; }
+.vs__src a { color: var(--accent); }
+.vs__src a:hover { text-decoration: underline; text-underline-offset: 2px; }
 
-/* when which one fits; and other Swiss products */
-.vs__fit { margin-top: 18px; }
-.sw { padding: 8px 30px; }
-.sw dl { margin: 0; }
-.sw dl > div { display: grid; grid-template-columns: 15em minmax(0, 1fr); gap: 4px 24px; padding: 18px 0; }
-.sw dl > div + div { border-top: 1px solid var(--line-soft); }
-.sw dt { font-weight: 600; }
-.sw dd { margin: 0; color: var(--muted); line-height: 1.55; }
 
-@media (max-width: 1020px) {
-  .vs__head { grid-template-columns: 1fr; row-gap: 20px; margin-bottom: 30px; }
-  .vs__row { grid-template-columns: minmax(0, 620px); justify-content: center; gap: 24px; }
-  .vs__side h2, .vs__side--r h2 { text-align: center; }
-  .vs__side ul { grid-template-columns: repeat(4, 1fr); gap: 8px; }
-  .vs__side li, .vs__side--r li { flex-direction: column; text-align: center; gap: 8px; font-size: .8125rem; line-height: 1.3; }
-  .vs__side li::after { content: none; }
+/* below 1100 px the window needs its own height: tabs, window, then the systems on a grid of
+   6 (phones: 4) cells */
+@media (max-width: 1100px) {
+  .vs { max-width: 620px; margin-left: auto; margin-right: auto; }
+  .vs__wall { --p: calc(100cqw / 6); height: auto; }
+  .vs__wall::before { top: auto; height: calc(2 * var(--p)); -webkit-mask-image: none; mask-image: none; }
+  .vs__tabs, .vs__box, .vs__sys li { position: static; width: auto; height: auto; }
+  .vs__tabs { margin-bottom: 14px; }
+  .vs__box { margin-bottom: 22px; }
+  .vs__sys { position: relative; display: grid; grid-template-columns: repeat(6, var(--p)); grid-auto-rows: var(--p); }
 }
 @media (max-width: 760px) {
-  .vs { padding: 18px 14px 22px; border-radius: 26px; }
-  .vs__tabs { width: 100%; gap: 2px; margin-bottom: 22px; }
-  .vs__tabs button { flex: 1; padding: 11px 4px; font-size: .875rem; }
-  .vs__side li { font-size: .75rem; }
-  .vs__side .atile { width: 50px; height: 50px; }
+  .vs__head { text-align: left; margin-top: 8px; }
+  .vs__head .alt__ctas { justify-content: flex-start; }
+  .vs__tabs { justify-content: flex-start; }
+  .vs__wall { --p: calc(100cqw / 4); }
+  .vs__wall::before { height: calc(3 * var(--p)); }
+  .vs__sys { grid-template-columns: repeat(4, var(--p)); }
   .vs__ch { padding: 14px 16px; }
   .vs__ch > img { height: 42px; }
+  .vs__ch { flex-wrap: wrap; row-gap: 10px; }
   .vs__ch span { font-size: .75rem; }
   .vs__case { padding: 16px; }
   .vs__ask { max-width: 100%; }
@@ -118,7 +117,4 @@
   .vs3 tbody td::before { content: attr(data-c); display: block; font-size: .8125rem; font-weight: 600; color: var(--text); }
   .vs3 tbody td.k { padding: 12px 14px; border-radius: 12px; }
   .vs3 tbody td.k::before { color: var(--accent); }
-  .sw { padding: 4px 18px; }
-  .sw dl > div { grid-template-columns: 1fr; }
 }
-@media (max-width: 360px) { .vs__ch { flex-wrap: wrap; row-gap: 10px; } }

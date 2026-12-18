@@ -4,7 +4,7 @@
   var bar = document.querySelector('.vs__tabs');
   if (!bar) return;
   var tabs = [].slice.call(bar.querySelectorAll('[role="tab"]'));
-  var sys = [].slice.call(document.querySelectorAll('.vs__side li'));
+  var sys = [].slice.call(document.querySelectorAll('.vs__sys li'));
   function show(i, focus) {
     var used = tabs[i].getAttribute('data-uses').split(' ');
     sys.forEach(function (s) { s.classList.toggle('is-on', used.indexOf(s.getAttribute('data-k')) >= 0); });
