@@ -20,7 +20,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16.png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/page.css?v=20261208f">
-<link rel="stylesheet" href="/css/alt.css?v=20261218e">
+<link rel="stylesheet" href="/css/alt.css?v=20261218g">
 <!-- A page that answers one question in the words people ask it: «Schweizer Alternative
      zu ChatGPT/Copilot», with bexio and Microsoft 365. Search engines and AI assistants
      quote pages like this; statements about the product come from the home page
@@ -91,64 +91,61 @@
   <section class="section alt__top">
     <div class="wrap">
       <nav class="alt__crumbs" aria-label="Pfad"><a href="/">Kontexus</a> <span aria-hidden="true">/</span> Schweizer ChatGPT-Alternative</nav>
-      <div class="vs__head">
-        <h1 class="section__title">Die Schweizer Alternative zu ChatGPT und Copilot, <span class="grad">angebunden an Ihre Systeme.</span></h1>
-        <p class="section__lead">Kontexus ist der KI-Arbeitsplatz der LLMify AG aus Cham: betrieben in der Schweiz, verbunden mit den Systemen, die Schweizer Unternehmen nutzen.</p>
-        <div class="alt__ctas"><a class="btn btn--primary" href="/">Kontexus kennenlernen</a></div>
-      </div>
-
-      <div class="vs">
-        <div class="vs__wall">
-          <div class="vs__tabs" role="tablist" aria-label="Beispiele" hidden>
-            <button type="button" role="tab" id="t-zahlen" aria-controls="c-zahlen" aria-selected="true" data-uses="bexio pptx files">Zahlen</button>
-            <button type="button" role="tab" id="t-rechnungen" aria-controls="c-rechnungen" aria-selected="false" data-uses="mail mwst bexio">Rechnungen</button>
-            <button type="button" role="tab" id="t-kunde" aria-controls="c-kunde" aria-selected="false" data-uses="zefix mwst mail">Neukunden</button>
-          </div>
-          <div class="vs__box">
-            <div class="vs__ch"><img src="/assets/kontexus-logo.svg" alt="Kontexus"><span><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#f00"/><path d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z" fill="#fff"/></svg>Plattform und Standardmodell in der Schweiz</span></div>
-            <div class="vs__cases">
-              <div class="vs__case" id="c-zahlen" role="tabpanel" aria-labelledby="t-zahlen">
-                <p class="vs__ask">Bereiten Sie die Zahlen Q3 für die Verwaltungsratssitzung vor.</p>
-                <ol class="vs__list">
-                  <li><img src="/assets/icons-hd/bexio.svg" alt="" width="26" height="26"><div>Saldenliste aus bexio berechnet<small>Q3 2026 mit Vorjahr, aus dem Journal</small></div></li>
-                  <li><img src="/assets/icons-hd/charts.svg" alt="" width="26" height="26"><div>Diagramme erstellt<small>Umsatz nach Monat, Betriebsergebnis</small></div></li>
-                  <li><img src="/assets/icons-hd/pptx.svg" alt="" width="26" height="26"><div>Präsentation erstellt<small>VR_Q3_2026.pptx, 6 Folien in der Firmenvorlage</small></div></li>
-                </ol>
-                <div class="vs__ok"><img src="/assets/icons-hd/microsoft_files.svg" alt="" width="30" height="30"><b>Präsentation in SharePoint ablegen</b><span>Ablehnen</span><span class="is-go">Zulassen</span></div>
-              </div>
-              <div class="vs__case" id="c-rechnungen" role="tabpanel" aria-labelledby="t-rechnungen" hidden>
-                <p class="vs__ask">Erfassen Sie die Lieferantenrechnungen aus dem Posteingang in bexio.</p>
-                <ol class="vs__list">
-                  <li><img src="/assets/icons-hd/microsoft_mail.svg" alt="" width="26" height="26"><div>Rechnungen in Outlook gefunden<small>14 Mails mit Rechnung als PDF-Anhang</small></div></li>
-                  <li><img src="/assets/icons-hd/mwst.svg" alt="" width="26" height="26"><div>MWST-Nummern und Kurse geprüft<small>2 Rechnungen in EUR umgerechnet</small></div></li>
-                  <li><img src="/assets/icons-hd/bexio.svg" alt="" width="26" height="26"><div>Lieferantenrechnungen vorbereitet<small>14 Rechnungen, total CHF 18'420.35</small></div></li>
-                </ol>
-                <div class="vs__ok"><img src="/assets/icons-hd/bexio.svg" alt="" width="30" height="30"><b>14 Rechnungen in bexio erfassen</b><span>Ablehnen</span><span class="is-go">Zulassen</span></div>
-              </div>
-              <div class="vs__case" id="c-kunde" role="tabpanel" aria-labelledby="t-kunde" hidden>
-                <p class="vs__ask">Prüfen Sie die Meier AG im Handelsregister, bevor wir den Vertrag senden.</p>
-                <ol class="vs__list">
-                  <li><img src="/assets/icons-hd/zefix.svg" alt="" width="26" height="26"><div>Eintrag im Handelsregister gelesen<small>Aktiv, Kollektivunterschrift zu zweien</small></div></li>
-                  <li><img src="/assets/icons-hd/mwst.svg" alt="" width="26" height="26"><div>MWST-Nummer im UID-Register geprüft<small>CHE-Nummer mit MWST-Zusatz gültig</small></div></li>
-                  <li><img src="/assets/icons-hd/microsoft_mail.svg" alt="" width="26" height="26"><div>Mail mit dem Vertrag vorbereitet<small>Weist auf die Unterschrift zu zweien hin</small></div></li>
-                </ol>
-                <div class="vs__ok"><img src="/assets/icons-hd/microsoft_mail.svg" alt="" width="30" height="30"><b>E-Mail in Outlook senden</b><span>Ablehnen</span><span class="is-go">Zulassen</span></div>
-              </div>
-            </div>
-          </div>
-          <ul class="vs__sys" aria-label="Angebundene Systeme, eine Auswahl">
-            <li data-k="bexio" style="--c:1;--r:1" class="is-on"><span class="atile atile--sq"><img src="/assets/icons-hd/bexio.svg" alt="" width="64" height="64"></span>bexio</li>
-            <li data-k="zefix" style="--c:1;--r:3"><span class="atile atile--sq"><img src="/assets/icons-hd/zefix.svg" alt="" width="64" height="64"></span>Handelsregister</li>
-            <li data-k="mwst" style="--c:2;--r:2"><span class="atile atile--sq"><img src="/assets/icons-hd/mwst.svg" alt="" width="64" height="64"></span>MWST</li>
-            <li data-k="fundraiso" style="--c:0;--r:2"><span class="atile"><img src="/assets/icons-hd/fundraiso.svg" alt="" width="64" height="64"></span>Fundraiso</li>
-            <li data-k="fedlex" style="--c:9;--r:2"><span class="atile atile--sq"><img src="/assets/icons-hd/fedlex.png" alt="" width="64" height="64"></span>Fedlex</li>
-            <li data-k="mail" style="--c:10;--r:1"><span class="atile"><img src="/assets/icons-hd/microsoft_mail.svg" alt="" width="64" height="64"></span>Outlook</li>
-            <li data-k="files" style="--c:9;--r:4" class="is-on"><span class="atile"><img src="/assets/icons-hd/microsoft_files.svg" alt="" width="64" height="64"></span>SharePoint</li>
-            <li data-k="teams" style="--c:10;--r:3"><span class="atile"><img src="/assets/icons-hd/microsoft_teams.svg" alt="" width="64" height="64"></span>Teams</li>
-            <li data-k="xlsx" style="--c:0;--r:4"><span class="atile atile--sq"><img src="/assets/icons-hd/xlsx.svg" alt="" width="64" height="64"></span>Excel</li>
-            <li data-k="pptx" style="--c:2;--r:4" class="is-on"><span class="atile atile--sq"><img src="/assets/icons-hd/pptx.svg" alt="" width="64" height="64"></span>PowerPoint</li>
-            <li data-k="salesforce" style="--c:11;--r:2"><span class="atile"><img src="/assets/icons-hd/salesforce.svg" alt="" width="64" height="64"></span>Salesforce</li>
-            <li style="--c:11;--r:4"><span class="atile atile--plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>Ihr System</li>
+      <div class="ch">
+        <div class="ch__txt">
+          <h1 class="section__title">Die Schweizer Alternative zu ChatGPT und Copilot, <span class="grad">angebunden an Ihre Systeme.</span></h1>
+          <p class="section__lead">Kontexus ist der KI-Arbeitsplatz der LLMify AG aus Cham: betrieben in der Schweiz, verbunden mit den Systemen, die Schweizer Unternehmen nutzen.</p>
+          <div class="alt__ctas"><a class="btn btn--primary" href="/">Kontexus kennenlernen</a></div>
+        </div>
+        <!-- one picture for the two points of the page: Kontexus runs in Switzerland and is connected
+             to the systems around it. The country is drawn in tiles (outline: Natural Earth, public
+             domain). The systems stand outside the map on purpose: we do not say where they run. -->
+        <div class="ch__map">
+          <svg class="ch__svg" viewBox="0 0 760 720" aria-hidden="true">
+            <g class="ch__land">
+            <path class="ch__r" style="--o:0.62;--d:0" d="M403.2 269.3h10.1v10.1h-10.1zM422.0 269.3h10.1v10.1h-10.1zM384.4 288.1h10.1v10.1h-10.1zM403.2 288.1h10.1v10.1h-10.1zM422.0 288.1h10.1v10.1h-10.1zM440.9 288.1h10.1v10.1h-10.1zM384.4 307.0h10.1v10.1h-10.1zM403.2 307.0h10.1v10.1h-10.1zM422.0 307.0h10.1v10.1h-10.1zM440.9 307.0h10.1v10.1h-10.1zM403.2 325.8h10.1v10.1h-10.1zM422.0 325.8h10.1v10.1h-10.1z"/>
+            <path class="ch__r" style="--o:0.489;--d:1" d="M403.2 231.7h10.1v10.1h-10.1zM422.0 231.7h10.1v10.1h-10.1zM365.6 250.5h10.1v10.1h-10.1zM384.4 250.5h10.1v10.1h-10.1zM403.2 250.5h10.1v10.1h-10.1zM422.0 250.5h10.1v10.1h-10.1zM440.9 250.5h10.1v10.1h-10.1zM459.7 250.5h10.1v10.1h-10.1zM365.6 269.3h10.1v10.1h-10.1zM384.4 269.3h10.1v10.1h-10.1zM440.9 269.3h10.1v10.1h-10.1zM459.7 269.3h10.1v10.1h-10.1zM346.7 288.1h10.1v10.1h-10.1zM365.6 288.1h10.1v10.1h-10.1zM459.7 288.1h10.1v10.1h-10.1zM478.5 288.1h10.1v10.1h-10.1zM346.7 307.0h10.1v10.1h-10.1zM365.6 307.0h10.1v10.1h-10.1zM459.7 307.0h10.1v10.1h-10.1zM478.5 307.0h10.1v10.1h-10.1zM365.6 325.8h10.1v10.1h-10.1zM384.4 325.8h10.1v10.1h-10.1zM440.9 325.8h10.1v10.1h-10.1zM459.7 325.8h10.1v10.1h-10.1zM365.6 344.6h10.1v10.1h-10.1zM384.4 344.6h10.1v10.1h-10.1zM403.2 344.6h10.1v10.1h-10.1zM422.0 344.6h10.1v10.1h-10.1zM440.9 344.6h10.1v10.1h-10.1zM459.7 344.6h10.1v10.1h-10.1zM403.2 363.4h10.1v10.1h-10.1zM422.0 363.4h10.1v10.1h-10.1z"/>
+            <path class="ch__r" style="--o:0.385;--d:2" d="M365.6 212.9h10.1v10.1h-10.1zM384.4 212.9h10.1v10.1h-10.1zM403.2 212.9h10.1v10.1h-10.1zM422.0 212.9h10.1v10.1h-10.1zM440.9 212.9h10.1v10.1h-10.1zM459.7 212.9h10.1v10.1h-10.1zM346.7 231.7h10.1v10.1h-10.1zM365.6 231.7h10.1v10.1h-10.1zM384.4 231.7h10.1v10.1h-10.1zM440.9 231.7h10.1v10.1h-10.1zM459.7 231.7h10.1v10.1h-10.1zM478.5 231.7h10.1v10.1h-10.1zM327.9 250.5h10.1v10.1h-10.1zM346.7 250.5h10.1v10.1h-10.1zM478.5 250.5h10.1v10.1h-10.1zM497.3 250.5h10.1v10.1h-10.1zM327.9 269.3h10.1v10.1h-10.1zM346.7 269.3h10.1v10.1h-10.1zM478.5 269.3h10.1v10.1h-10.1zM497.3 269.3h10.1v10.1h-10.1zM327.9 288.1h10.1v10.1h-10.1zM497.3 288.1h10.1v10.1h-10.1zM327.9 307.0h10.1v10.1h-10.1zM497.3 307.0h10.1v10.1h-10.1zM327.9 325.8h10.1v10.1h-10.1zM346.7 325.8h10.1v10.1h-10.1zM478.5 325.8h10.1v10.1h-10.1zM497.3 325.8h10.1v10.1h-10.1zM327.9 344.6h10.1v10.1h-10.1zM346.7 344.6h10.1v10.1h-10.1zM478.5 344.6h10.1v10.1h-10.1zM497.3 344.6h10.1v10.1h-10.1zM346.7 363.4h10.1v10.1h-10.1zM365.6 363.4h10.1v10.1h-10.1zM384.4 363.4h10.1v10.1h-10.1zM440.9 363.4h10.1v10.1h-10.1zM459.7 363.4h10.1v10.1h-10.1zM478.5 363.4h10.1v10.1h-10.1zM365.6 382.3h10.1v10.1h-10.1zM384.4 382.3h10.1v10.1h-10.1zM403.2 382.3h10.1v10.1h-10.1zM422.0 382.3h10.1v10.1h-10.1zM440.9 382.3h10.1v10.1h-10.1zM459.7 382.3h10.1v10.1h-10.1z"/>
+            <path class="ch__r" style="--o:0.304;--d:3" d="M422.0 175.2h10.1v10.1h-10.1zM440.9 175.2h10.1v10.1h-10.1zM459.7 175.2h10.1v10.1h-10.1zM327.9 194.0h10.1v10.1h-10.1zM365.6 194.0h10.1v10.1h-10.1zM384.4 194.0h10.1v10.1h-10.1zM403.2 194.0h10.1v10.1h-10.1zM422.0 194.0h10.1v10.1h-10.1zM440.9 194.0h10.1v10.1h-10.1zM459.7 194.0h10.1v10.1h-10.1zM478.5 194.0h10.1v10.1h-10.1zM497.3 194.0h10.1v10.1h-10.1zM309.1 212.9h10.1v10.1h-10.1zM327.9 212.9h10.1v10.1h-10.1zM346.7 212.9h10.1v10.1h-10.1zM478.5 212.9h10.1v10.1h-10.1zM497.3 212.9h10.1v10.1h-10.1zM516.1 212.9h10.1v10.1h-10.1zM309.1 231.7h10.1v10.1h-10.1zM327.9 231.7h10.1v10.1h-10.1zM497.3 231.7h10.1v10.1h-10.1zM516.1 231.7h10.1v10.1h-10.1zM290.3 250.5h10.1v10.1h-10.1zM309.1 250.5h10.1v10.1h-10.1zM516.1 250.5h10.1v10.1h-10.1zM535.0 250.5h10.1v10.1h-10.1zM290.3 269.3h10.1v10.1h-10.1zM309.1 269.3h10.1v10.1h-10.1zM516.1 269.3h10.1v10.1h-10.1zM535.0 269.3h10.1v10.1h-10.1zM290.3 288.1h10.1v10.1h-10.1zM309.1 288.1h10.1v10.1h-10.1zM516.1 288.1h10.1v10.1h-10.1zM535.0 288.1h10.1v10.1h-10.1zM290.3 307.0h10.1v10.1h-10.1zM309.1 307.0h10.1v10.1h-10.1zM516.1 307.0h10.1v10.1h-10.1zM535.0 307.0h10.1v10.1h-10.1zM290.3 325.8h10.1v10.1h-10.1zM309.1 325.8h10.1v10.1h-10.1zM516.1 325.8h10.1v10.1h-10.1zM535.0 325.8h10.1v10.1h-10.1zM290.3 344.6h10.1v10.1h-10.1zM309.1 344.6h10.1v10.1h-10.1zM516.1 344.6h10.1v10.1h-10.1zM535.0 344.6h10.1v10.1h-10.1zM309.1 363.4h10.1v10.1h-10.1zM327.9 363.4h10.1v10.1h-10.1zM497.3 363.4h10.1v10.1h-10.1zM516.1 363.4h10.1v10.1h-10.1zM309.1 382.3h10.1v10.1h-10.1zM327.9 382.3h10.1v10.1h-10.1zM346.7 382.3h10.1v10.1h-10.1zM478.5 382.3h10.1v10.1h-10.1zM497.3 382.3h10.1v10.1h-10.1zM516.1 382.3h10.1v10.1h-10.1zM327.9 401.1h10.1v10.1h-10.1zM346.7 401.1h10.1v10.1h-10.1zM365.6 401.1h10.1v10.1h-10.1zM384.4 401.1h10.1v10.1h-10.1zM403.2 401.1h10.1v10.1h-10.1zM422.0 401.1h10.1v10.1h-10.1zM440.9 401.1h10.1v10.1h-10.1zM459.7 401.1h10.1v10.1h-10.1zM478.5 401.1h10.1v10.1h-10.1zM497.3 401.1h10.1v10.1h-10.1zM365.6 419.9h10.1v10.1h-10.1zM384.4 419.9h10.1v10.1h-10.1zM403.2 419.9h10.1v10.1h-10.1zM422.0 419.9h10.1v10.1h-10.1zM440.9 419.9h10.1v10.1h-10.1zM459.7 419.9h10.1v10.1h-10.1z"/>
+            <path class="ch__r" style="--o:0.239;--d:4" d="M422.0 156.4h10.1v10.1h-10.1zM440.9 156.4h10.1v10.1h-10.1zM497.3 175.2h10.1v10.1h-10.1zM290.3 194.0h10.1v10.1h-10.1zM516.1 194.0h10.1v10.1h-10.1zM535.0 194.0h10.1v10.1h-10.1zM271.4 212.9h10.1v10.1h-10.1zM290.3 212.9h10.1v10.1h-10.1zM535.0 212.9h10.1v10.1h-10.1zM553.8 212.9h10.1v10.1h-10.1zM271.4 231.7h10.1v10.1h-10.1zM290.3 231.7h10.1v10.1h-10.1zM535.0 231.7h10.1v10.1h-10.1zM553.8 231.7h10.1v10.1h-10.1zM252.6 250.5h10.1v10.1h-10.1zM271.4 250.5h10.1v10.1h-10.1zM553.8 250.5h10.1v10.1h-10.1zM252.6 269.3h10.1v10.1h-10.1zM271.4 269.3h10.1v10.1h-10.1zM553.8 269.3h10.1v10.1h-10.1zM252.6 288.1h10.1v10.1h-10.1zM271.4 288.1h10.1v10.1h-10.1zM553.8 288.1h10.1v10.1h-10.1zM252.6 307.0h10.1v10.1h-10.1zM271.4 307.0h10.1v10.1h-10.1zM553.8 307.0h10.1v10.1h-10.1zM572.6 307.0h10.1v10.1h-10.1zM252.6 325.8h10.1v10.1h-10.1zM271.4 325.8h10.1v10.1h-10.1zM553.8 325.8h10.1v10.1h-10.1zM572.6 325.8h10.1v10.1h-10.1zM252.6 344.6h10.1v10.1h-10.1zM271.4 344.6h10.1v10.1h-10.1zM553.8 344.6h10.1v10.1h-10.1zM572.6 344.6h10.1v10.1h-10.1zM271.4 363.4h10.1v10.1h-10.1zM290.3 363.4h10.1v10.1h-10.1zM535.0 363.4h10.1v10.1h-10.1zM553.8 363.4h10.1v10.1h-10.1zM271.4 382.3h10.1v10.1h-10.1zM290.3 382.3h10.1v10.1h-10.1zM535.0 382.3h10.1v10.1h-10.1zM553.8 382.3h10.1v10.1h-10.1zM290.3 401.1h10.1v10.1h-10.1zM309.1 401.1h10.1v10.1h-10.1zM516.1 401.1h10.1v10.1h-10.1zM535.0 401.1h10.1v10.1h-10.1zM309.1 419.9h10.1v10.1h-10.1zM327.9 419.9h10.1v10.1h-10.1zM346.7 419.9h10.1v10.1h-10.1zM478.5 419.9h10.1v10.1h-10.1zM497.3 419.9h10.1v10.1h-10.1zM516.1 419.9h10.1v10.1h-10.1zM327.9 438.7h10.1v10.1h-10.1zM346.7 438.7h10.1v10.1h-10.1zM365.6 438.7h10.1v10.1h-10.1zM384.4 438.7h10.1v10.1h-10.1zM422.0 438.7h10.1v10.1h-10.1zM440.9 438.7h10.1v10.1h-10.1zM459.7 438.7h10.1v10.1h-10.1zM478.5 438.7h10.1v10.1h-10.1zM497.3 438.7h10.1v10.1h-10.1zM365.6 457.6h10.1v10.1h-10.1zM422.0 457.6h10.1v10.1h-10.1zM440.9 457.6h10.1v10.1h-10.1zM459.7 457.6h10.1v10.1h-10.1z"/>
+            <path class="ch__r" style="--o:0.189;--d:5" d="M233.8 231.7h10.1v10.1h-10.1zM252.6 231.7h10.1v10.1h-10.1zM572.6 231.7h10.1v10.1h-10.1zM215.0 250.5h10.1v10.1h-10.1zM233.8 250.5h10.1v10.1h-10.1zM215.0 269.3h10.1v10.1h-10.1zM233.8 269.3h10.1v10.1h-10.1zM215.0 288.1h10.1v10.1h-10.1zM233.8 288.1h10.1v10.1h-10.1zM215.0 307.0h10.1v10.1h-10.1zM233.8 307.0h10.1v10.1h-10.1zM591.4 307.0h10.1v10.1h-10.1zM215.0 325.8h10.1v10.1h-10.1zM233.8 325.8h10.1v10.1h-10.1zM591.4 325.8h10.1v10.1h-10.1zM610.3 325.8h10.1v10.1h-10.1zM215.0 344.6h10.1v10.1h-10.1zM233.8 344.6h10.1v10.1h-10.1zM591.4 344.6h10.1v10.1h-10.1zM610.3 344.6h10.1v10.1h-10.1zM233.8 363.4h10.1v10.1h-10.1zM252.6 363.4h10.1v10.1h-10.1zM572.6 363.4h10.1v10.1h-10.1zM591.4 363.4h10.1v10.1h-10.1zM233.8 382.3h10.1v10.1h-10.1zM252.6 382.3h10.1v10.1h-10.1zM572.6 382.3h10.1v10.1h-10.1zM591.4 382.3h10.1v10.1h-10.1zM252.6 401.1h10.1v10.1h-10.1zM271.4 401.1h10.1v10.1h-10.1zM553.8 401.1h10.1v10.1h-10.1zM572.6 401.1h10.1v10.1h-10.1zM252.6 419.9h10.1v10.1h-10.1zM271.4 419.9h10.1v10.1h-10.1zM290.3 419.9h10.1v10.1h-10.1zM553.8 419.9h10.1v10.1h-10.1zM572.6 419.9h10.1v10.1h-10.1zM271.4 438.7h10.1v10.1h-10.1zM290.3 438.7h10.1v10.1h-10.1zM309.1 438.7h10.1v10.1h-10.1zM516.1 438.7h10.1v10.1h-10.1zM553.8 438.7h10.1v10.1h-10.1zM290.3 457.6h10.1v10.1h-10.1zM309.1 457.6h10.1v10.1h-10.1zM327.9 457.6h10.1v10.1h-10.1zM346.7 457.6h10.1v10.1h-10.1zM478.5 457.6h10.1v10.1h-10.1zM497.3 457.6h10.1v10.1h-10.1zM516.1 457.6h10.1v10.1h-10.1zM327.9 476.4h10.1v10.1h-10.1zM346.7 476.4h10.1v10.1h-10.1zM422.0 476.4h10.1v10.1h-10.1zM440.9 476.4h10.1v10.1h-10.1zM459.7 476.4h10.1v10.1h-10.1zM478.5 476.4h10.1v10.1h-10.1zM497.3 476.4h10.1v10.1h-10.1zM440.9 495.2h10.1v10.1h-10.1zM459.7 495.2h10.1v10.1h-10.1z"/>
+            <path class="ch__r" style="--o:0.149;--d:6" d="M215.0 212.9h10.1v10.1h-10.1zM196.1 231.7h10.1v10.1h-10.1zM215.0 231.7h10.1v10.1h-10.1zM196.1 269.3h10.1v10.1h-10.1zM177.3 288.1h10.1v10.1h-10.1zM196.1 288.1h10.1v10.1h-10.1zM177.3 307.0h10.1v10.1h-10.1zM196.1 307.0h10.1v10.1h-10.1zM177.3 325.8h10.1v10.1h-10.1zM196.1 325.8h10.1v10.1h-10.1zM196.1 344.6h10.1v10.1h-10.1zM629.1 344.6h10.1v10.1h-10.1zM196.1 363.4h10.1v10.1h-10.1zM215.0 363.4h10.1v10.1h-10.1zM610.3 363.4h10.1v10.1h-10.1zM629.1 363.4h10.1v10.1h-10.1zM196.1 382.3h10.1v10.1h-10.1zM215.0 382.3h10.1v10.1h-10.1zM610.3 382.3h10.1v10.1h-10.1zM629.1 382.3h10.1v10.1h-10.1zM215.0 401.1h10.1v10.1h-10.1zM233.8 401.1h10.1v10.1h-10.1zM591.4 401.1h10.1v10.1h-10.1zM610.3 401.1h10.1v10.1h-10.1zM215.0 419.9h10.1v10.1h-10.1zM233.8 419.9h10.1v10.1h-10.1zM591.4 419.9h10.1v10.1h-10.1zM610.3 419.9h10.1v10.1h-10.1zM233.8 438.7h10.1v10.1h-10.1zM252.6 438.7h10.1v10.1h-10.1zM572.6 438.7h10.1v10.1h-10.1zM591.4 438.7h10.1v10.1h-10.1zM252.6 457.6h10.1v10.1h-10.1zM271.4 457.6h10.1v10.1h-10.1zM572.6 457.6h10.1v10.1h-10.1zM271.4 476.4h10.1v10.1h-10.1zM290.3 476.4h10.1v10.1h-10.1zM309.1 476.4h10.1v10.1h-10.1zM290.3 495.2h10.1v10.1h-10.1zM309.1 495.2h10.1v10.1h-10.1zM327.9 495.2h10.1v10.1h-10.1zM346.7 495.2h10.1v10.1h-10.1zM478.5 495.2h10.1v10.1h-10.1zM327.9 514.0h10.1v10.1h-10.1zM459.7 514.0h10.1v10.1h-10.1zM478.5 514.0h10.1v10.1h-10.1z"/>
+            <path class="ch__r" style="--o:0.117;--d:7" d="M158.5 307.0h10.1v10.1h-10.1zM158.5 325.8h10.1v10.1h-10.1zM158.5 344.6h10.1v10.1h-10.1zM177.3 344.6h10.1v10.1h-10.1zM647.9 344.6h10.1v10.1h-10.1zM666.7 344.6h10.1v10.1h-10.1zM158.5 363.4h10.1v10.1h-10.1zM177.3 363.4h10.1v10.1h-10.1zM647.9 363.4h10.1v10.1h-10.1zM666.7 363.4h10.1v10.1h-10.1zM158.5 382.3h10.1v10.1h-10.1zM177.3 382.3h10.1v10.1h-10.1zM647.9 382.3h10.1v10.1h-10.1zM666.7 382.3h10.1v10.1h-10.1zM177.3 401.1h10.1v10.1h-10.1zM196.1 401.1h10.1v10.1h-10.1zM629.1 401.1h10.1v10.1h-10.1zM177.3 419.9h10.1v10.1h-10.1zM196.1 419.9h10.1v10.1h-10.1zM629.1 419.9h10.1v10.1h-10.1zM196.1 438.7h10.1v10.1h-10.1zM215.0 438.7h10.1v10.1h-10.1zM610.3 438.7h10.1v10.1h-10.1zM629.1 438.7h10.1v10.1h-10.1zM196.1 457.6h10.1v10.1h-10.1zM215.0 457.6h10.1v10.1h-10.1zM233.8 457.6h10.1v10.1h-10.1zM629.1 457.6h10.1v10.1h-10.1zM215.0 476.4h10.1v10.1h-10.1zM233.8 476.4h10.1v10.1h-10.1zM252.6 476.4h10.1v10.1h-10.1zM233.8 495.2h10.1v10.1h-10.1zM252.6 495.2h10.1v10.1h-10.1zM271.4 495.2h10.1v10.1h-10.1zM252.6 514.0h10.1v10.1h-10.1zM271.4 514.0h10.1v10.1h-10.1zM290.3 514.0h10.1v10.1h-10.1zM309.1 514.0h10.1v10.1h-10.1zM309.1 532.9h10.1v10.1h-10.1zM478.5 532.9h10.1v10.1h-10.1z"/>
+            <path class="ch__r" style="--o:0.1;--d:8" d="M139.7 325.8h10.1v10.1h-10.1zM685.6 325.8h10.1v10.1h-10.1zM139.7 344.6h10.1v10.1h-10.1zM685.6 344.6h10.1v10.1h-10.1zM120.9 363.4h10.1v10.1h-10.1zM139.7 363.4h10.1v10.1h-10.1zM685.6 363.4h10.1v10.1h-10.1zM120.9 382.3h10.1v10.1h-10.1zM139.7 382.3h10.1v10.1h-10.1zM139.7 401.1h10.1v10.1h-10.1zM158.5 401.1h10.1v10.1h-10.1zM666.7 401.1h10.1v10.1h-10.1zM685.6 401.1h10.1v10.1h-10.1zM139.7 419.9h10.1v10.1h-10.1zM158.5 419.9h10.1v10.1h-10.1zM177.3 438.7h10.1v10.1h-10.1zM177.3 457.6h10.1v10.1h-10.1zM177.3 476.4h10.1v10.1h-10.1zM196.1 476.4h10.1v10.1h-10.1zM196.1 495.2h10.1v10.1h-10.1zM215.0 495.2h10.1v10.1h-10.1zM215.0 514.0h10.1v10.1h-10.1zM233.8 514.0h10.1v10.1h-10.1zM233.8 532.9h10.1v10.1h-10.1zM252.6 532.9h10.1v10.1h-10.1z"/>
+            <path class="ch__r" style="--o:0.1;--d:9" d="M102.0 382.3h10.1v10.1h-10.1zM102.0 401.1h10.1v10.1h-10.1zM120.9 401.1h10.1v10.1h-10.1zM102.0 419.9h10.1v10.1h-10.1zM120.9 419.9h10.1v10.1h-10.1zM177.3 495.2h10.1v10.1h-10.1zM196.1 514.0h10.1v10.1h-10.1zM215.0 532.9h10.1v10.1h-10.1z"/>
+            <path class="ch__r" style="--o:0.1;--d:10" d="M83.2 401.1h10.1v10.1h-10.1zM83.2 419.9h10.1v10.1h-10.1zM83.2 438.7h10.1v10.1h-10.1zM102.0 438.7h10.1v10.1h-10.1zM83.2 457.6h10.1v10.1h-10.1z"/>
+            <path class="ch__r" style="--o:0.1;--d:11" d="M64.4 476.4h10.1v10.1h-10.1zM83.2 476.4h10.1v10.1h-10.1z"/>
+            </g>
+            <g class="ch__lines">
+            <path d="M95 108C95 203 395.0 159 395.0 253.6"/>
+            <path d="M285 108C285 203 408.3 159 408.3 253.6"/>
+            <path d="M475 108C475 203 421.6 159 421.6 253.6"/>
+            <path d="M665 108C665 203 434.9 159 434.9 253.6"/>
+            <path d="M95 606C95 511 395.0 447 395.0 351.6"/>
+            <path d="M285 606C285 511 408.3 447 408.3 351.6"/>
+            <path d="M475 606C475 511 421.6 447 421.6 351.6"/>
+            <path d="M665 606C665 511 434.9 447 434.9 351.6" stroke-dasharray="4 6"/>
+            </g>
+            
+            <circle class="ch__dot" r="4.5" style="offset-path:path('M95 108C95 203 395.0 159 395.0 253.6');--i:0"/>
+            <circle class="ch__dot" r="4.5" style="offset-path:path('M285 108C285 203 408.3 159 408.3 253.6');--i:1"/>
+            <circle class="ch__dot" r="4.5" style="offset-path:path('M475 108C475 203 421.6 159 421.6 253.6');--i:2"/>
+            <circle class="ch__dot" r="4.5" style="offset-path:path('M665 108C665 203 434.9 159 434.9 253.6');--i:3"/>
+            <circle class="ch__dot" r="4.5" style="offset-path:path('M95 606C95 511 395.0 447 395.0 351.6');--i:4"/>
+            <circle class="ch__dot" r="4.5" style="offset-path:path('M285 606C285 511 408.3 447 408.3 351.6');--i:5"/>
+            <circle class="ch__dot" r="4.5" style="offset-path:path('M475 606C475 511 421.6 447 421.6 351.6');--i:6"/>
+          </svg>
+          <div class="ch__kx" style="--x:54.95%;--y:42.03%"><svg viewBox="-36 -36 72 72" aria-hidden="true"><defs><linearGradient id="kxgrad-ch" gradientUnits="userSpaceOnUse" x1="-36" y1="-36" x2="36" y2="36"><stop offset="0" stop-color="#6B9FFF"/><stop offset="1" stop-color="#6BA5F2"/></linearGradient></defs><g stroke="url(#kxgrad-ch)" stroke-width="9.67" stroke-linecap="round" fill="none"><line class="orb__arm" style="--ox:3.5px;--oy:-3.5px" x1="15.322" y1="-15.322" x2="27.542" y2="-27.542"/><line class="orb__arm" style="--ox:3.5px;--oy:3.5px" x1="15.322" y1="15.322" x2="27.542" y2="27.542"/><line class="orb__arm" style="--ox:-3.5px;--oy:3.5px" x1="-15.322" y1="15.322" x2="-27.542" y2="27.542"/><line class="orb__arm" style="--ox:-3.5px;--oy:-3.5px" x1="-15.322" y1="-15.322" x2="-27.542" y2="-27.542"/></g><circle class="orb__dot" r="8.954" fill="url(#kxgrad-ch)"/></svg></div>
+          <p class="ch__here" style="--x:54.95%;--y:56.02%"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" fill="#f00"/><path d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z" fill="#fff"/></svg><span><b>Kontexus</b> Plattform und Standardmodell</span></p>
+          <ul class="ch__sys" aria-label="Angebundene Systeme, eine Auswahl">
+          <li style="--x:12.50%;--y:7.22%"><span class="atile atile--sq"><img src="/assets/icons-hd/bexio.svg" alt="" width="64" height="64"></span>bexio</li>
+          <li style="--x:37.50%;--y:7.22%"><span class="atile atile--sq"><img src="/assets/icons-hd/zefix.svg" alt="" width="64" height="64"></span>Handelsregister</li>
+          <li style="--x:62.50%;--y:7.22%"><span class="atile atile--sq"><img src="/assets/icons-hd/mwst.svg" alt="" width="64" height="64"></span>MWST</li>
+          <li style="--x:87.50%;--y:7.22%"><span class="atile"><img src="/assets/icons-hd/fundraiso.svg" alt="" width="64" height="64"></span>Fundraiso</li>
+          <li style="--x:12.50%;--y:88.89%"><span class="atile"><img src="/assets/icons-hd/microsoft_mail.svg" alt="" width="64" height="64"></span>Outlook</li>
+          <li style="--x:37.50%;--y:88.89%"><span class="atile"><img src="/assets/icons-hd/microsoft_files.svg" alt="" width="64" height="64"></span>SharePoint</li>
+          <li style="--x:62.50%;--y:88.89%"><span class="atile"><img src="/assets/icons-hd/microsoft_teams.svg" alt="" width="64" height="64"></span>Teams</li>
+          <li style="--x:87.50%;--y:88.89%"><span class="atile atile--plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>Ihr System</li>
           </ul>
         </div>
       </div>
@@ -269,6 +266,5 @@
   </div>
 </footer>
 <script src="/js/page.js?v=20261208d"></script>
-<script src="/js/alt.js?v=20261218b"></script>
 </body>
 </html>

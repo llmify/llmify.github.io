@@ -1,65 +1,43 @@
 /* chatgpt-alternative-schweiz/: the hero stage and the comparison. Loaded after page.css,
    only on that page. The rest of the topic-page styles (.alt__*) is in page.css. */
 
-/* ---------- head: one heading, one sentence, one button ---------- */
-.alt .alt__top { padding-top: 36px; }
-.vs__head { text-align: center; margin: 34px auto 0; }
-.alt .vs__head h1.section__title { font-size: clamp(2.1rem, 4vw, 3.25rem); line-height: 1.1; max-width: 20em; margin: 0 auto; text-wrap: balance; }
-.alt .vs__head .section__lead { max-width: 44em; margin: 20px auto 0; text-wrap: balance; }
-.vs__head .alt__ctas { justify-content: center; margin-top: 26px; }
-
-/* ---------- wall: one grid of 12 x 6 cells. The pale tiles of the background, the systems and
-   the Kontexus window all sit on it. --p is the cell; a tile fills 70 % of it and starts 15 %
-   from the left and 6 % from the top, the name of a system goes into the gap below. ---------- */
-.vs { container-type: inline-size; margin-top: 30px; }
-.vs__wall { --p: calc(100cqw / 12); position: relative; height: calc(6 * var(--p)); }
-.vs__wall::before { content: ""; position: absolute; inset: 0; background-size: var(--p) var(--p);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='15' y='6' width='70' height='70' rx='15.4' fill='%23fff' stroke='%23141822' stroke-opacity='.07'/%3E%3C/svg%3E");
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent), linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
-  -webkit-mask-composite: source-in; mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent), linear-gradient(to right, transparent, #000 10%, #000 90%, transparent); mask-composite: intersect; }
-.vs__sys { list-style: none; margin: 0; padding: 0; }
-.vs__sys li { position: absolute; left: calc(var(--c) * var(--p)); top: calc(var(--r) * var(--p)); width: var(--p); padding-top: calc(.06 * var(--p));
-  display: flex; flex-direction: column; align-items: center; gap: calc(.05 * var(--p)); font-size: .75rem; line-height: 1.2; color: var(--muted); white-space: nowrap; transition: color .3s; }
-.vs__sys .atile { width: calc(.7 * var(--p)); height: calc(.7 * var(--p)); transition: box-shadow .35s; }
-.vs__sys li.is-on { color: var(--text); font-weight: 600; }
-.vs__sys li.is-on .atile { box-shadow: 0 0 0 2px var(--accent), 0 0 0 7px rgba(54,116,217,.13), 0 14px 26px -12px rgba(54,116,217,.6); }
-.vs__sys .atile--plus { background: var(--bg); }
-
-.vs__tabs { position: absolute; left: calc(3 * var(--p)); width: calc(6 * var(--p)); top: calc(.06 * var(--p)); height: calc(.7 * var(--p)); display: flex; justify-content: center; align-items: center; gap: 4px; background: var(--bg); }
-.vs__tabs[hidden] { display: none; }
-.vs__tabs button { appearance: none; border: 1px solid transparent; background: none; cursor: pointer; padding: 11px 18px; border-radius: 999px; font: 500 .9375rem/1 var(--font); color: var(--muted); transition: background-color .2s, color .2s, border-color .2s; }
-.vs__tabs button:hover { color: var(--text); }
-.vs__tabs button[aria-selected="true"] { background: #fff; border-color: rgba(54,116,217,.5); color: var(--accent); }
-
-.vs__box { position: absolute; left: calc(3.15 * var(--p)); width: calc(5.7 * var(--p)); top: calc(1.06 * var(--p)); height: calc(4.7 * var(--p)); display: flex; flex-direction: column;
-  border-radius: 26px; background: #fff; box-shadow: 0 0 0 1px var(--tile-line), 0 34px 60px -38px rgba(20,24,34,.45); overflow: hidden; }
-.vs__ch { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 15px 22px; border-bottom: 1px solid var(--line-soft); }
-.vs__ch > img { height: 46px; width: auto; display: block; margin: -14px 0 -14px -7px; }   /* the file has a wide margin around the wordmark */
-.vs__ch span { display: flex; align-items: center; gap: 9px; font-size: .8125rem; font-weight: 500; line-height: 1.3; color: var(--text); }
-.vs__ch svg { width: 20px; height: 20px; border-radius: 5px; flex: none; }
-/* the three examples share one grid cell, so the window keeps its height when they change */
-.vs__cases { display: grid; flex: 1; min-height: 0; }
-.vs__case { grid-area: 1 / 1; display: flex; flex-direction: column; padding: 20px 22px 22px; }
-.vs__case[hidden] { display: flex; visibility: hidden; }
-.vs__ask { margin: 0 0 18px auto; max-width: 92%; padding: 11px 16px; border-radius: 16px; background: #f1f2f4; font: 500 .9688rem/1.45 "Manrope", var(--font); color: var(--text); }
-.vs__list { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 12px; }
-.vs__list li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 12px; align-items: start; font-size: .9375rem; line-height: 1.4; font-weight: 500; }
-.vs__list img { width: 26px; height: 26px; border-radius: 7px; object-fit: contain; }
-.vs__list small { display: block; font-size: .8125rem; font-weight: 400; color: var(--muted); }
-.vs__ok { margin-top: auto; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; border: 1px solid var(--line); }
-.vs__ok img { width: 30px; height: 30px; border-radius: 8px; flex: none; object-fit: contain; }
-.vs__ok b { flex: 1; font-weight: 600; font-size: .9375rem; line-height: 1.35; }
-.vs__ok span { flex: none; font-size: .8125rem; line-height: 1; padding: 9px 14px; border-radius: 999px; border: 1px solid var(--line); }
-.vs__ok .is-go { background: var(--text); border-color: var(--text); color: #fff; }
-
-/* the steps arrive one after the other when an example opens */
-.vs__case.is-in li, .vs__case.is-in .vs__ok { animation: vsIn .45s cubic-bezier(.2,.8,.2,1) both; }
-.vs__case.is-in li:nth-child(1) { animation-delay: .15s; }
-.vs__case.is-in li:nth-child(2) { animation-delay: .4s; }
-.vs__case.is-in li:nth-child(3) { animation-delay: .65s; }
-.vs__case.is-in .vs__ok { animation-delay: 1s; }
-@keyframes vsIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .vs__case.is-in li, .vs__case.is-in .vs__ok { animation: none; } .vs__sys .atile { transition: none; } }
+/* ---------- head: the text, and a map of Switzerland made of tiles ---------- */
+.alt .alt__top { padding-top: 30px; }
+.ch { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.32fr); gap: 40px; align-items: center; margin-right: -40px; }
+.alt .ch h1.section__title { font-size: clamp(2.1rem, 3.5vw, 3rem); line-height: 1.1; }
+.ch .section__lead { margin-top: 22px; }
+.ch .alt__ctas { margin-top: 30px; }
+.ch__map { position: relative; container-type: inline-size; aspect-ratio: 760 / 720; }
+.ch__svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ch__r { fill: var(--accent); stroke: var(--accent); stroke-width: 5; stroke-linejoin: round; opacity: var(--o); animation: chWave 7s ease-out infinite; animation-delay: calc(var(--d) * .11s); }
+@keyframes chWave { 0%, 22%, 100% { opacity: var(--o); } 9% { opacity: calc(var(--o) + .2); } }
+.ch__lines { fill: none; stroke: var(--accent); stroke-opacity: .55; stroke-width: 1.75; }
+/* a point runs from each system to Kontexus, one system after the other */
+.ch__dot { fill: var(--accent); stroke: #fff; stroke-width: 2; offset-distance: 0%; opacity: 0; animation: chRun 7.7s cubic-bezier(.5,0,.4,1) infinite; animation-delay: calc(var(--i) * 1.1s); }
+@keyframes chRun { 0% { offset-distance: 0%; opacity: 0; } 3% { opacity: 1; } 17% { opacity: 1; } 20%, 100% { offset-distance: 100%; opacity: 0; } }
+.ch__kx, .ch__here, .ch__sys li { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); }
+.ch__kx { width: 13cqw; height: 13cqw; border-radius: 22%; background: #fff; display: grid; place-items: center; box-shadow: 0 0 0 1.5px var(--accent), 0 0 0 7px rgba(255,255,255,.75), 0 24px 40px -14px rgba(54,116,217,.6); }
+.ch__kx svg { width: 64%; height: 64%; }
+.ch__here { margin: 0; display: flex; align-items: center; gap: 10px; padding: 9px 16px 9px 10px; border-radius: 14px; background: #fff; box-shadow: var(--tile-shadow); font-size: .875rem; line-height: 1.35; white-space: nowrap; color: var(--muted); }
+.ch__here svg { width: 26px; height: 26px; border-radius: 6px; flex: none; }
+.ch__here b { display: block; font-weight: 600; color: var(--text); }
+.ch__sys { list-style: none; margin: 0; padding: 0; }
+.ch__sys li { height: 62px; margin-top: 0; display: flex; flex-direction: column; align-items: center; gap: 7px; font-size: .8125rem; line-height: 1.2; font-weight: 500; color: var(--text); white-space: nowrap; }
+.ch__sys .atile { width: 62px; height: 62px; flex: none; }
+.ch__sys .atile--plus { background: var(--bg); }
+@media (prefers-reduced-motion: reduce) { .ch__r, .ch__dot { animation: none; } }
+@media (max-width: 1020px) {
+  .ch { grid-template-columns: minmax(0, 1fr); gap: 34px; margin-right: 0; }
+  .ch__map { width: 100%; max-width: 660px; margin: 0 auto; }
+}
+@media (max-width: 560px) {
+  .ch__map { aspect-ratio: 760 / 800; margin-top: 4px; }
+  .ch__sys li { height: 48px; font-size: .75rem; gap: 5px; }
+  .ch__sys .atile { width: 48px; height: 48px; }
+  .ch__here { font-size: .75rem; padding: 6px 11px 6px 7px; gap: 8px; border-radius: 11px; }
+  .ch__here svg { width: 22px; height: 22px; }
+  .ch__here { margin-top: 10px; }
+}
 
 /* ---------- comparison with ChatGPT and Microsoft 365 Copilot ---------- */
 .vs3 { padding: 8px 30px 14px; }
@@ -79,33 +57,7 @@
 .vs__src a:hover { text-decoration: underline; text-underline-offset: 2px; }
 
 
-/* below 1100 px the window needs its own height: tabs, window, then the systems on a grid of
-   6 (phones: 4) cells */
-@media (max-width: 1100px) {
-  .vs { max-width: 620px; margin-left: auto; margin-right: auto; }
-  .vs__wall { --p: calc(100cqw / 6); height: auto; }
-  .vs__wall::before { top: auto; height: calc(2 * var(--p)); -webkit-mask-image: none; mask-image: none; }
-  .vs__tabs, .vs__box, .vs__sys li { position: static; width: auto; height: auto; }
-  .vs__tabs { margin-bottom: 14px; }
-  .vs__box { margin-bottom: 22px; }
-  .vs__sys { position: relative; display: grid; grid-template-columns: repeat(6, var(--p)); grid-auto-rows: var(--p); }
-}
 @media (max-width: 760px) {
-  .vs__head { text-align: left; margin-top: 8px; }
-  .vs__head .alt__ctas { justify-content: flex-start; }
-  .vs__tabs { justify-content: flex-start; }
-  .vs__wall { --p: calc(100cqw / 4); }
-  .vs__wall::before { height: calc(3 * var(--p)); }
-  .vs__sys { grid-template-columns: repeat(4, var(--p)); }
-  .vs__ch { padding: 14px 16px; }
-  .vs__ch > img { height: 42px; }
-  .vs__ch { flex-wrap: wrap; row-gap: 10px; }
-  .vs__ch span { font-size: .75rem; }
-  .vs__case { padding: 16px; }
-  .vs__ask { max-width: 100%; }
-  .vs__ok { flex-wrap: wrap; }
-  .vs__ok b { flex: 1 1 60%; }
-  .vs__ok b + span { margin-left: auto; }
   .vs3 { padding: 4px 18px; }
   .vs3 colgroup, .vs3 thead { display: none; }
   .vs3 table, .vs3 tbody, .vs3 tr, .vs3 th, .vs3 td { display: block; }
