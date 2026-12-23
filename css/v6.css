@@ -130,12 +130,13 @@
 /* the section title: not shown (the hero says it, the blocks show it), kept for screen readers */
 .spin.is-on .spin__srhead { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
-/* block 4: Switzerland as dots, the flag tile at Bern, the leaf at the lower right */
+/* block 4: Switzerland in tiles, the flag tile and the leaf in a row under the map */
 .chmap { display: none; }
 .spin.is-on #souveraenitaet .card__vis { position: relative; }
-.spin.is-on .chmap { display: block; position: relative; width: 100%; aspect-ratio: 1.560; }
-.chdot { position: absolute; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%; background: #6B9FFF; }
-.spin.is-on .chdot.pop { transition: transform .7s cubic-bezier(.2,1.1,.35,1), opacity .2s ease; }
+.spin.is-on .chmap { display: block; position: relative; width: 100%; aspect-ratio: 30 / 19; }
+/* a tile: 0.74 of one of the 30 columns, its corners 0.16 of its side; its place and blue come from v6.js */
+.chtile { position: absolute; width: calc(74% / 30); aspect-ratio: 1; border-radius: 16%; }
+.spin.is-on .chtile.pop { transition: transform .7s cubic-bezier(.2,1.1,.35,1), opacity .2s ease; }
 .spin.is-on #souveraenitaet .miniwall { position: absolute; inset: 0; display: block; }
 .spin.is-on #souveraenitaet .miniwall > li { position: absolute; width: 58px; }
 /* the flag tile beside the leaf, in a row under the map, not on it */
@@ -212,7 +213,7 @@
 
 /* phones: the large pieces (windows, the request, the steps, the approval card) fade in
    from a little below instead of flying out of the X: across the width of a phone their
-   flight and spring made the screen seem to jump. The small ones (app tiles, map dots)
+   flight and spring made the screen seem to jump. The small ones (app tiles, map tiles)
    still come out of the X. Nothing overshoots on phones. */
 @media (max-width: 760px) {
   .spin.is-on .pop { transition: transform .5s cubic-bezier(.2,.8,.2,1), opacity .25s ease; }
@@ -221,10 +222,10 @@
   .spin.is-on #freigabe .ask.pop:not(.is-on) { transform: translateY(14px); }
 }
 
-/* phones: the map's dots fade in at their place instead of flying out of the X (some 300
-   dots in flight at once made the turning X stutter) */
+/* phones: the map's tiles fade in at their place instead of flying out of the X (some 300
+   tiles in flight at once made the turning X stutter) */
 @media (max-width: 760px) {
-  .spin.is-on .chdot.pop { transform: none; transition: opacity .4s ease; }
+  .spin.is-on .chtile.pop { transform: none; transition: opacity .4s ease; }
 }
 
 /* «Anmelden» (to the app, for existing customers): in the bar before the language switch;
