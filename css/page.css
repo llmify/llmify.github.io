@@ -115,6 +115,10 @@ main > .section:last-child { padding-bottom: var(--section); }
 .tile--sq .tile__face { background: transparent; border: 0; box-shadow: 0 1px 2px rgba(20,24,34,.08), 0 8px 18px -12px rgba(20,24,34,.35); }
 .tile--sq .tile__face img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
 .tile--flag .tile__face { background: transparent; border: 0; }
+/* the start page's connector tiles: a filled plate is drawn at 38 where a white tile has 42, the
+   logo on a white tile at 62 % (company-context, anbindungen/README.md) */
+#produkt .tile--sq .tile__face, #produkt .tile--sq::before { inset: calc(100% * 2 / 42); }
+#produkt .tile:not(.tile--sq) .tile__face img { width: 62%; height: 62%; }
 .tile__face svg.flag { width: 100%; height: 100%; display: block; }
 .tile--empty .tile__face { background: rgba(255,255,255,.4); border-color: rgba(20,24,34,.06); box-shadow: none; }
 /* the ring sits on a layer the size of the tile, outside its edge */
