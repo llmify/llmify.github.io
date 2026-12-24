@@ -4,7 +4,7 @@
 
 LLMify AG is based in Cham, Zug, Switzerland, and is recognised by ETH Zurich as *A Start-up Company of ETH Zurich* (since 20 May 2026). The product is Kontexus, described at https://llmify.ch/#produkt. The application itself runs at https://kontexus.ch, where the entry page is a sign-in form rather than a description.
 
-Last updated: 1 December 2026.
+Last updated: 24 December 2026.
 
 ## Product: Kontexus
 
@@ -50,7 +50,7 @@ These are demonstrations. Company names, people and amounts are invented.
 
 ## Swiss alternative to ChatGPT and Copilot
 
-https://llmify.ch/chatgpt-alternative-schweiz/ (German) compares Kontexus with chat assistants such as ChatGPT and Microsoft Copilot for Swiss companies: where the model runs and who operates it, the US CLOUD Act (it does not apply to the platform and the default model, which LLMify runs in Switzerland; it can apply to requests to a global frontier model of a US provider, if a customer additionally uses one, and to data held in connected services of US providers such as Microsoft 365; a customer who stays with the default model and connects no services of US providers uses Kontexus entirely outside the CLOUD Act), which applications Kontexus works in, approval before anything is sent, and prices.
+https://llmify.ch/chatgpt-alternative-schweiz/ (German) compares Kontexus with chat assistants such as ChatGPT and Microsoft Copilot for Swiss companies: where the model runs and who operates it, which US providers can be involved (LLMify AG, a Swiss company, runs the platform and the default open-weight model itself in Swiss data centres of Infomaniak, the default model without any US provider; US providers come in, for example, when a customer uses a model or a service of a US provider or switches on web search, and payment runs through Stripe; all providers are listed in the privacy policy, https://kontexus.ch/datenschutz), which applications Kontexus works in, approval before anything is sent, and prices.
 
 ## AI for bexio
 
