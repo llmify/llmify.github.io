@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/page.css?v=20261208f">
 
-<link rel="stylesheet" href="/css/connector.css?v=20261208b">
+<link rel="stylesheet" href="/css/connector.css?v=20261224a">
 <!-- ============================ end of template CSS ============================ -->
 <!-- One page per connector, in the words people search: «bexio KI», «KI-Assistent für bexio»,
      «bexio ChatGPT verbinden». Statements about the bexio connector come from the Kontexus
@@ -183,13 +183,14 @@
   </section>
 
   <!-- SLOT examples: three or four cards. Per card: source tile + label, result label,
-       title, text, request, three steps (icon + text), approval card -->
+       title, text, request, three steps (icon + text), approval card. The released app asks once
+       per entry and counts («1 von 14»): one entry per card, no totals over several -->
   <section class="section" id="beispiele">
     <div class="wrap">
       <div class="section__head">
         <p class="overline">Beispiele</p>
         <h2 class="section__title">Was Kontexus in bexio <span class="grad">für Sie erledigt.</span></h2>
-        <p class="section__lead">Die meiste Büroarbeit beginnt nicht in bexio, sondern in einem Mail, einem PDF oder einer Liste. Kontexus holt die Angaben dort und trägt sie in bexio ein.</p>
+        <p class="section__lead">Die meiste Büroarbeit beginnt nicht in bexio, sondern in einem Mail, einem PDF oder einer Liste. Kontexus holt die Angaben dort und trägt sie in bexio ein. Vor jedem Eintrag fragt er nach, so ist es voreingestellt. Sind es viele gleiche, lassen Sie die übrigen auf einmal zu.</p>
       </div>
       <div class="cx-exs">
 
@@ -208,7 +209,7 @@
               <li><img src="/assets/icons-hd/zefix.svg" alt="" width="20" height="20" loading="lazy">Neuen Lieferanten im Handelsregister geprüft</li>
             </ol>
             <div class="alt__ask2">
-              <div class="alt__askh"><img src="/assets/icons-hd/bexio.svg" alt="" width="22" height="22" loading="lazy"><div><b>14 Lieferantenrechnungen in bexio erfassen</b><span>14 Rechnungen, total CHF 18'420.35</span></div></div>
+              <div class="alt__askh"><img src="/assets/icons-hd/bexio.svg" alt="" width="22" height="22" loading="lazy"><div><b>Lieferantenrechnung in bexio erfassen</b><span>Muster Papier AG, CHF 1'284.50, fällig am 15. Januar</span></div><small class="cx-n">1 von 14</small></div>
               <div class="alt__askb"><span>Ablehnen</span><span class="is-go">Zulassen</span></div>
             </div>
           </div>
@@ -224,10 +225,10 @@
             <ol class="alt__steps">
               <li><img src="/assets/icons-hd/bexio.svg" alt="" width="20" height="20" loading="lazy">Offene Lieferantenrechnungen in bexio gelesen</li>
               <li><img src="/assets/icons-hd/bexio.svg" alt="" width="20" height="20" loading="lazy">Fälligkeiten und Skontofristen geprüft</li>
-              <li><img src="/assets/icons-hd/bexio.svg" alt="" width="20" height="20" loading="lazy">IBAN mit früheren Rechnungen verglichen</li>
+              <li><img src="/assets/icons-hd/bexio.svg" alt="" width="20" height="20" loading="lazy">IBAN verglichen: eine ist neu, Rechnung zurückgestellt</li>
             </ol>
             <div class="alt__ask2">
-              <div class="alt__askh"><img src="/assets/icons-hd/bexio.svg" alt="" width="22" height="22" loading="lazy"><div><b>6 Zahlungen in bexio bereitstellen</b><span>Total CHF 9'842.60, davon 2 mit Skonto. Eine Rechnung zurückgestellt: neue IBAN. Freigabe im E-Banking.</span></div></div>
+              <div class="alt__askh"><img src="/assets/icons-hd/bexio.svg" alt="" width="22" height="22" loading="lazy"><div><b>Zahlung in bexio bereitstellen</b><span>Muster Druck AG, CHF 1'470.00 nach 2 % Skonto. Freigabe im E-Banking.</span></div><small class="cx-n">1 von 6</small></div>
               <div class="alt__askb"><span>Ablehnen</span><span class="is-go">Zulassen</span></div>
             </div>
           </div>
@@ -269,7 +270,7 @@
               <li><img src="/assets/icons-hd/pdf.svg" alt="" width="20" height="20" loading="lazy">Bei einem Beleg nachgefragt: Konto unklar</li>
             </ol>
             <div class="alt__ask2">
-              <div class="alt__askh"><img src="/assets/icons-hd/bexio.svg" alt="" width="22" height="22" loading="lazy"><div><b>8 Belege in bexio verbuchen</b><span>Total CHF 612.45, jeder Beleg hängt an seiner Buchung</span></div></div>
+              <div class="alt__askh"><img src="/assets/icons-hd/bexio.svg" alt="" width="22" height="22" loading="lazy"><div><b>Spesenbeleg in bexio verbuchen</b><span>Restaurant Muster, CHF 86.50, mit Beleg an der Buchung</span></div><small class="cx-n">1 von 8</small></div>
               <div class="alt__askb"><span>Ablehnen</span><span class="is-go">Zulassen</span></div>
             </div>
           </div>
