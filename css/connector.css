@@ -57,7 +57,6 @@
 .cx-chat .alt__req, .cx-chat .alt__steps li, .cx-chat .alt__ask2 { animation: none; }
 .cx-chat .alt__req { background: #eef0f3; }
 .cx-chat .alt__ask2 { background: #fff; }
-.cx-n { margin-left: auto; flex: none; font-size: .75rem; line-height: 1.6; color: var(--muted); }   /* place in a row of cards, as in the app */
 .cx-more { margin-top: 20px; }
 
 /* --- factsheet: the pair of icons again, small, as its head --- */
