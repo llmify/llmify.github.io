@@ -21,12 +21,12 @@
   var CASES = [
     { id:'treuhand-kreditoren', title:'Treuhand', featured:true,
       prompt:'Erfassen Sie die Lieferantenrechnungen aus dem Posteingang in bexio.',
-      connectors:['microsoft_mail','mwst','bexio'],
+      connectors:['microsoft_mail','bexio'],
       steps:[
-        ['microsoft_mail','Rechnungen in Outlook gefunden','Posteingang seit 1. November: 14 Mails mit Rechnung als PDF-Anhang'],
-        ['mwst','MWST-Nummern und Kurse geprüft','14 Lieferanten im UID-Register gültig, 2 Rechnungen in EUR zum ESTV-Monatsmittelkurs umgerechnet'],
+        ['microsoft_mail','Rechnungen in Outlook gefunden','Posteingang seit 1. November: 15 Mails mit Rechnung als PDF-Anhang'],
+        ['bexio','Mit den Rechnungen in bexio abgeglichen','1 Rechnung ist in bexio schon erfasst, 14 sind neu'],
         ['bexio','Lieferantenrechnungen in bexio vorbereitet','14 Rechnungen bereit zum Erfassen, wartet auf Freigabe']],
-      result:"14 Rechnungen über total CHF 18'420.35 sind vorbereitet, 2 davon aus EUR umgerechnet. Alle Lieferanten haben eine gültige MWST-Nummer. Soll ich sie in bexio erfassen?" },
+      result:"14 Rechnungen über total CHF 18'420.35 sind vorbereitet. Eine weitere ist in bexio schon erfasst, die lasse ich weg. Soll ich die 14 erfassen?" },
     { id:'vertrieb-teams', title:'Vertrieb', featured:true,
       prompt:'Sandra fragt in Teams nach dem Stand bei der Meier AG. Antworten Sie ihr mit den Angaben aus Salesforce.',
       connectors:['microsoft_teams','salesforce'],
