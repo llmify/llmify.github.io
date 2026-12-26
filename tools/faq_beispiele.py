@@ -23,7 +23,7 @@ OUTRO = 'Bevor Kontexus in eine Anwendung schreibt oder etwas versendet, fragt e
 
 # What Kontexus does in each case, naming the applications (DE; translations in tools/i18n/)
 DOES = {
-    'treuhand-kreditoren': "Kontexus sucht die Rechnungen im Outlook-Posteingang, prüft MWST-Nummern und Wechselkurse und bereitet die Lieferantenrechnungen in bexio vor.",
+    'treuhand-kreditoren': "Kontexus sucht die Rechnungen im Outlook-Posteingang, schaut in bexio nach, welche schon erfasst sind, und bereitet die übrigen als Lieferantenrechnungen in bexio vor.",
     'vertrieb-teams': "Kontexus liest die Frage in Microsoft Teams, holt den Stand der Opportunity aus Salesforce und bereitet die Antwort im Teams-Kanal vor.",
     'finanzen-vr': "Kontexus berechnet die Saldenliste aus bexio, erstellt die Diagramme und baut daraus eine PowerPoint-Präsentation.",
     'termin-projektteam': "Kontexus schlägt das Projektteam im Microsoft-Verzeichnis nach, sucht freie Zeiten im Outlook-Kalender und bereitet die Einladung in Outlook vor.",

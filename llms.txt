@@ -31,7 +31,7 @@ Indicative prices, excluding VAT. Registration at https://kontexus.ch.
 
 The home page plays short examples of requests and the steps Kontexus takes, among them:
 
-- entering supplier invoices from the Outlook inbox into bexio, with VAT numbers checked in the UID register and EUR amounts converted at the Swiss Federal Tax Administration's monthly average rate;
+- entering supplier invoices from the Outlook inbox into bexio, after checking which of them are already recorded there;
 - answering a colleague's question in Teams with figures from Salesforce;
 - preparing the Q3 figures for a board meeting;
 - finding a meeting slot with a project team in Outlook and sending the invitation after approval;
