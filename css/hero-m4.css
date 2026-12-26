@@ -36,9 +36,10 @@
   /* «Betrieben in der Schweiz» at the bottom edge of the first screen, not right under the
      example: the example keeps room for the longest answer, and that room read as a gap
      above the line */
-  body #usecases .hero.is-stack .hero__inner { position: relative; padding-bottom: 72px; }
+  body #usecases .hero.is-stack .hero__inner { position: relative; }
   body #usecases .hero.is-stack .origin { position: absolute; left: 0; right: 0; bottom: 28px; margin: 0; }
-  body #usecases .hero.is-stack .hero__inner { padding: 24px 20px 36px; }
+  /* 72px at the bottom: the room of the Swiss line, so the longest answer never comes close to it */
+  body #usecases .hero.is-stack .hero__inner { padding: 24px 20px 72px; }
   body #usecases .hero.is-stack .logo { width: 220px; margin-bottom: 22px; }
   body #usecases .hero.is-stack .tagline { font-size: clamp(2rem, 9.6vw, 2.6rem); line-height: 1.04; margin: 0 0 14px; }
   body #usecases .hero.is-stack .sub { max-width: none; font-size: 1.0625rem; line-height: 1.5; }
